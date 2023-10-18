@@ -50,7 +50,7 @@ export default {
       navMenutype:'Dropdown',
       drawer: false,
       direction: 'ltr',
-      showNavMenu: false,
+      showNavMenu: true,
     }
   },
   watch:{
@@ -74,6 +74,9 @@ export default {
   },
   methods:{
     clickdrawerMenu(showNavMenu, data) {
+      if(!showNavMenu) {
+        window.history.pushState(null,'',`/project/landing`)
+      }
       this.showNavMenu = showNavMenu
       console.log(showNavMenu, data)
     },
