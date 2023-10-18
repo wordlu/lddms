@@ -112,19 +112,26 @@ const state = {
       props:{}
     },
     {
+      name: "project",
+      entry: "http://localhost:9082/apps/project/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
       name: "dataSet",
       entry: "http://localhost:9080/apps/dataSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
     },
-    {
-      name: "script",
-      entry: "http://localhost:9082/apps/script",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
+    // {
+    //   name: "script",
+    //   entry: "http://localhost:9082/apps/script",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
     {
       name: "dataShow",
       entry: "http://localhost:8083/apps/dataShow",
@@ -606,6 +613,7 @@ const actions = {
           }
           return pageRouter;
         }
+        debugger
         // @wodelu: TODO
         if(client.client_name == 'daily-report'){
           accessRoutes.push(

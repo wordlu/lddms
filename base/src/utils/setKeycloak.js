@@ -7,8 +7,8 @@ let keycloakInfo = {
   // client_name:'cexun',
   // client_id: '6aacd8288b2a4761bfff76107d418f6f',
 
-  // client_name:'label',
-  // client_id: '6aacd8288b2a4761bfff76107d418f6flabel',
+  // client_name:'bosch-label',
+  // client_id: '6aacd8288b2a4761bfff76107d418f6fboschlabel',
 
   // client_name:'label_base',
   // client_id: '6aacd8288b2a4761bfff76107d418f6f',

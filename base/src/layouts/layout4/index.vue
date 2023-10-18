@@ -2,7 +2,7 @@
   <div id="Layout2">
     <div id="topBar">
       <div class="login-nav-left">
-        <drawerMenu />
+        <drawerMenu @clickdrawerMenu="clickdrawerMenu"/>
         <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       </div>
       <!-- <Dropdown /> -->
@@ -23,7 +23,7 @@
       <!-- <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" /> -->
     <!-- </div> -->
     <div id="main">
-      <navMenu :activeRouter="activeRouter" ></navMenu>
+      <navMenu :activeRouter="activeRouter" v-if="showNavMenu"></navMenu>
       <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
         <section id="Appmicro"></section>
         <router-view />
@@ -50,6 +50,7 @@ export default {
       navMenutype:'Dropdown',
       drawer: false,
       direction: 'ltr',
+      showNavMenu: false,
     }
   },
   watch:{
@@ -72,6 +73,10 @@ export default {
     this.account = Cookies.get('account');
   },
   methods:{
+    clickdrawerMenu(showNavMenu, data) {
+      this.showNavMenu = showNavMenu
+      console.log(showNavMenu, data)
+    },
     clickAccount(){
       if(this.showDropdown){
         this.showDropdown = false

@@ -17,7 +17,7 @@
                 src="https://img.alicdn.com/imgextra/i1/O1CN01lY2l6J25ONacWY28W_!!6000000007516-2-tps-64-64.png" alt=""
                 class="title-icon">首页</div>
               <div class="products">
-                <div class="item zh_CN" data-key="di-beta" data-spm-anchor-id="a2o97_shanghai.welcome.0.i9.571531daDIIPGH">
+                <div class="item zh_CN" @click="clickdrawerMenu(false, '概览')">
                   <div class="info">
                     <span class="product-name">概览</span>
                   </div>
@@ -31,7 +31,7 @@
                 src="https://img.alicdn.com/imgextra/i1/O1CN012T9dBM1NPRPlQAVwr_!!6000000001562-2-tps-64-64.png" alt=""
                 class="title-icon">IAM</div>
               <div class="products">
-                <div class="item zh_CN" data-key="di-beta" data-spm-anchor-id="a2o97_shanghai.welcome.0.i9.571531daDIIPGH">
+                <div class="item zh_CN">
                   <div class="info">
                     <span class="product-name">工作空间列表</span>
                   </div>
@@ -46,7 +46,7 @@
                 </div>
                 <div class="item zh_CN" data-key="upload-and-download">
                   <div class="info">
-                    <span class="product-name">权限管理</span>
+                    <span class="product-name" @click="clickdrawerMenu(true, '权限管理')">权限管理</span>
                   </div>
                   <span class="oper">
                   </span>
@@ -89,6 +89,14 @@ export default {
   created(){
   },
   methods:{
+    clickdrawerMenu(showNavMenu, data) {
+      this.$emit('clickdrawerMenu', showNavMenu, data)
+      this.drawer = false
+    },
+    handleClose() {
+      console.log("close drawer")
+      this.drawer = false
+    },
   }
 }
 </script>
