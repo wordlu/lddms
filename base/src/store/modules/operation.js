@@ -1,0 +1,688 @@
+import { ssoLogin, login, counters } from '@/api/user'
+import { getToken } from '@/utils/auth'
+import router, { resetRouter } from '@/router'
+import Cookies from 'js-cookie'
+import axios from 'axios';
+import jsonApiStore from '@/jsonapi/lib/store'
+import { api } from '@/jsonapi/api'
+import $systemApi from '@/jsonapi/system'
+import $pyQt from '@/pyQt/main'
+import Layout1 from '@/layout'
+import Layout2 from '@/layouts/layout2'
+import Layout3 from '@/layouts/layout3'
+import Layout4 from '@/layouts/layout4'
+import i18n from '@/lang'
+import Vue from 'vue'
+import { error } from 'jquery';
+import keycloakInfo from '@/utils/setKeycloak'
+
+
+
+const state = {
+  token: getToken(),
+  name: '',
+  avatar: '',
+  introduction: '',
+  roles: [],
+  menuList:[],
+  isNewTask:false,
+  counters:[],
+  System_id:null,
+  webConfigure:{},
+  communication:'',
+  microApp:[],
+  registerMicroApps:[ //修改子框架
+    {
+      name: "dm",
+      entry: "http://localhost:9527/DataCollection_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: "/DataCollection_FrontEnd",
+      props:{}
+    },
+    {
+      name: "ps",
+      entry: "http://localhost:9533",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "sm",
+      entry: "/Scene_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "kpi",
+      entry: "http://localhost:9566/Kpi_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: ["/kpi"],
+      props:{}
+    },
+    {
+      name: "pt",
+      entry: "/Perception_training_management/",
+      container: "#Appmicro",
+      activeRule: ["/pt"],
+      props:{}
+    },
+    {
+      name: "pm_cexun",
+      entry: "/cexun_pipeline_front_end/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "pm_common",
+      entry: "/common_pipeline_frontend/",
+      container: "#Appmicro",
+      type:'pipeline',
+      defaultRule:'/sm/pipelineManage',
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "version",
+      entry: "/Version_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: ["/project/versionManage"],
+      props:{}
+    },
+    {
+      name: "dailyReport",
+      entry: "http://localhost:9333/DailyReport_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "lable",//标注
+      entry: "http://localhost:9985/Labeling_Platform/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "landing",
+      entry: "http://localhost:9081/apps/landing/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataSet",
+      entry: "http://localhost:9080/apps/dataSet",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "script",
+      entry: "http://localhost:9082/apps/script",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataShow",
+      entry: "http://localhost:8083/apps/dataShow",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "sceneLibrary",
+      entry: "http://localhost:8084/apps/sceneLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "kpiManage",
+      entry: "http://localhost:8084/apps/kpiManage/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "preprocessed",
+      entry: "http://localhost:9085/apps/preprocessed/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "connector",
+      entry: "http://localhost:8085/apps/connector",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },{
+      name: "tagLibrary",
+      entry: "http://localhost:8086/apps/tagLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },{
+      // 算法感知评测
+      name: "scriptPerceptualEvaluation",
+      entry: "http://localhost:8087/apps/scriptPerceptualEvaluation",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 步骤列表
+      name: "stepList",
+      entry: "http://localhost:8088/apps/stepList/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 人员管理
+      name: "manpowerSet",
+      entry: "http://localhost:8090/apps/manpowerSet",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 項目配置
+      name: "projectConfig",
+      entry: "http://localhost:8089/apps/projectConfig",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 数据集
+      name: "datasetStep",
+      entry: " http://localhost:8091/apps/datasetStep",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 任务管理
+      name: "taskManage",
+      entry: "http://localhost:8092/apps/taskManage",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 工效统计
+      name: "ergonomicStatistic",
+      entry: "http://localhost:8093/apps/ergonomicStatistic",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+  ],
+  localeData_route_zh:{
+    route:{}
+  },
+  localeData_route_en:{
+    route:{}
+  },
+  communicationInfo:[],//显示隐藏相关
+  Layouts:{
+    layout1:Layout1,
+    layout2:Layout2,
+    layout3:Layout3,
+    layout4:Layout4,
+  }
+}
+
+const mutations = {
+  SET_MICROAPP: (state, microApp) => {
+    state.microApp = microApp
+  },
+  SET_TOKEN: (state, token) => {
+    state.token = token
+  },
+  SET_INTRODUCTION: (state, introduction) => {
+    state.introduction = introduction
+  },
+  SET_NAME: (state, name) => {
+    state.name = name
+  },
+  SET_AVATAR: (state, avatar) => {
+    state.avatar = avatar
+  },
+  SET_ROLES: (state, roles) => {
+    state.roles = roles
+  },
+  SET_MENULIST:(state,menuList)=>{
+    state.menuList = menuList
+  },
+  IS_NEW_TASK:(state,NewTask)=>{
+    state.isNewTask = NewTask
+  },
+  SET_COUNTERS_INFO:(state,counters)=>{
+    state.get_counters_info = counters
+  },
+  SET_SYSTEM_ID:(state,counters)=>{
+    state.get_counters_info = counters
+  },
+  SET_WEB_CONFIGURE:(state,config)=>{
+    state.webConfigure = config
+  },
+  SET_COMMUNICATION:(state,config)=>{
+    state.communication = config
+  },
+  SET_COMMUNICATIONINFO:(state,config)=>{
+    state.communicationInfo = config
+  },
+}
+
+const actions = {
+  // 用户登录
+  login({ commit }, params) {
+    let { account , password , department , systemId } = params
+    return new Promise((resolve, reject) => {
+      ssoLogin({ 
+        // account: account,
+        // password:password,
+        // department:department
+        client_id: keycloakInfo.client_name,
+        username: account,
+        password: password
+      }).then(response => {
+        const data = response
+        const options = {
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        //标注需要
+        // Cookies.set('account', data.account, options)
+        // Cookies.set('Token', data.token, options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
+        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        Cookies.set('roles', currentRoles, options)
+        Cookies.set('account', data.auth_info.preferred_username, options)
+        Cookies.set('Token', data.access_token, options)
+        Cookies.set('refresh_token', data.refresh_token, options)
+        Cookies.set('systemId', systemId, options)
+ 
+        Cookies.set('account', data.auth_info.preferred_username)
+        Cookies.set('Token', data.access_token)
+        Cookies.set('refresh_token', data.refresh_token)
+        Cookies.set('systemId', systemId)
+        Cookies.set('roles', currentRoles)
+
+
+        resolve(data)
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  },
+  // 用户登录
+  ssrlogin({ commit }, params) {
+    let { code , redirect_uri , systemId } = params
+    return new Promise((resolve, reject) => {
+      ssoLogin({ 
+        code: code,
+        redirect_uri:redirect_uri,
+        client_id: keycloakInfo.client_name
+      }).then(response => {
+        const data = response
+        const options = {
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        console.log("wodelu: ssologin")
+
+        //标注需要
+        // Cookies.set('account', data.account, options)
+        // Cookies.set('Token', data.token, options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
+
+        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        Cookies.set('roles', currentRoles, options)
+        Cookies.set('account', data.auth_info.preferred_username, options)
+        Cookies.set('Token', data.access_token, options)
+        Cookies.set('refresh_token', data.refresh_token, options)
+        Cookies.set('systemId', systemId, options)
+ 
+        Cookies.set('account', data.auth_info.preferred_username)
+        Cookies.set('Token', data.access_token)
+        Cookies.set('refresh_token', data.refresh_token)
+        Cookies.set('systemId', systemId)
+
+        Cookies.set('roles', currentRoles)
+        
+        resolve(data)
+      }).catch(error => {
+        console.log("wodelu:login")
+        reject(error)
+      })
+    })
+  },
+  pageCounter({ commit }, pageInfo){
+    const { pageName, pageUrl } = pageInfo
+    return new Promise((resolve, reject) => {
+      counters({name:pageName}).then(response=>{
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  },
+  // 获取用户信息
+  getInfo({ commit, state }) {
+    return new Promise((resolve, reject) => {
+      commit('SET_ROLES', Cookies.get('roles'))
+      resolve(Cookies.get('roles'))
+    })
+  },
+  // user logout
+  logout({ commit, state, dispatch }) {
+    return new Promise((resolve, reject) => {
+      const options = {
+        // domain: ".192.168.2.30.nip.io",
+        domain: ".10.86.14.200.nip.io",
+        path: "/",
+      }
+      Cookies.remove('Token',options)
+      Cookies.remove('refresh_token',options)
+      Cookies.remove('systemId',options)
+      Cookies.remove('roles',options)
+
+      Cookies.remove('Token')
+      Cookies.remove('refresh_token')
+      Cookies.remove('systemId')
+      Cookies.remove('roles')
+    resolve('logout')
+    })
+  },
+  // 重置登录状态
+  resetToken({ commit },refresh_token) {
+    return new Promise((resolve, reject) => {
+      ssoLogin({ refresh_token: refresh_token }).then(response => {
+        console.log("wodelu:refresh_token")
+        const data = response
+        //获取权限信息存入本地
+        localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
+        const roles= localStorage.getItem('roles')
+        const options = {
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.set('name',data.name,options)
+        Cookies.set('creater_id',data.creater_id,options)
+        //获取token
+        Cookies.set('Token', data.access_token,options)
+        Cookies.set('update_time',data.update_time,options)
+        Cookies.set('refresh_token', data.refresh_token,options)
+
+        Cookies.set('name',data.name)
+        Cookies.set('creater_id',data.creater_id)
+        //获取token
+        Cookies.set('Token', data.access_token)
+        Cookies.set('update_time',data.update_time)
+        Cookies.set('refresh_token', data.refresh_token)
+        //同步到全局变量
+        commit('SET_ROLES', JSON.parse(roles))
+        commit('SET_TOKEN', data.access_token)
+        location.reload()
+        resolve(JSON.parse())
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  },
+  // dynamically modify permissions
+  changeRoles({ commit, dispatch }) {
+    return new Promise(async resolve => {
+      await dispatch('resetToken',Cookies.get('refresh_token'))
+
+      const roles = localStorage.getItem('roles')
+
+      resetRouter()
+
+      // generate accessible routes map based on roles
+      const accessRoutes = await dispatch('permission/generateRoutes', roles, { root: true })
+
+      // dynamically add accessible routes
+      router.addRoutes(accessRoutes)
+
+      // reset visited views and cached views
+      dispatch('tagsView/delAllViews', null, { root: true })
+
+      resolve('权限重置')
+    })
+  },
+  //获取前端配置
+  getConfigure({ commit, dispatch }){
+    return new Promise(async (resolve,reject) => {
+      axios('/front_end_configure/').then(res=>{
+        commit('SET_WEB_CONFIGURE', res.data)
+        const options = {
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data),options)
+        resolve(res.data)
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  },
+  //获取前端配置
+  getConfigure_sql({ commit, dispatch },systemId){
+    return new Promise(async (resolve,reject) => {
+      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
+      $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
+        const client = res.client;
+        const accessRoutes = [];
+        const micro_app = res.client.micro_app;
+        let setApps=[];
+        let special=[];
+        let layout;
+        for(let key in state.Layouts){
+          if(key == client.layout[0].layout_name){
+            layout = state.Layouts[key];
+          }
+        }
+        for(let i=0;i<micro_app.length;i++){
+          let development;
+          let isfind = false;
+          setApps[i] = new Object();
+          setApps[i].name = micro_app[i].app_name;
+          if(process.env.NODE_ENV === 'development'){
+            state.registerMicroApps.forEach((item)=>{
+              if(item.name == micro_app[i].app_name){
+                setApps[i].entry = item.entry;
+                development = item;
+                isfind = true;
+              }
+            })
+          }else{
+            setApps[i].entry = "/apps" + micro_app[i].entry;
+          }
+          setApps[i].proxy = micro_app[i].proxy;
+          setApps[i].container = "#Appmicro";
+          setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
+          setApps[i].props = new Object();
+          setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
+          // 动态生成共享api
+          jsonApiStore.prefixs.forEach((item)=>{
+            setApps[i].props[`${item.api}`] = new api({alias:item.alias})
+          })
+          setApps[i].props.pyQt = $pyQt;
+          
+          setApps[i].props.menuList = state.menuList;
+          setApps[i].props.icons = Vue.prototype.$icons;
+          setApps[i].props.filter = Vue.prototype.$filter;
+          // 增加显示隐藏设置的config
+          setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
+        }
+        
+        for(let i=0;i<setApps.length;i++){
+          for(let j=0;j<special.length;j++){
+            if(setApps[i].name == special[j].page_code.split('_')[1]){
+              setApps[i].activeRule.push(`/${special[j].menu_code}${special[j].route.indexOf(':') != -1?special[j].route.split(':')[0]:special[j].route}`)
+            }
+          }
+        }
+
+        commit('SET_MICROAPP', setApps)
+
+        async function setRouterPrefix(menu){
+          let activeRule = []
+          for(let i=0;i<menu.length;i++){
+            for(let j=0;j<menu[i].page.length;j++){
+              if(menu[i].page[j].page_code.indexOf('_') != -1){
+                menu[i].page[j].menu_code = menu[i].menu_code
+                special.push(menu[i].page[j])
+              }else{
+                activeRule.push(`/${menu[i].menu_code}${menu[i].page[j].route.indexOf(':') != -1?menu[i].page[j].route.split(':')[0]:menu[i].page[j].route}`)
+              }
+            }
+          }
+          return activeRule;
+        }
+
+        async function setMicroRouter(menu){
+          let router = []
+          
+          for(let i=0;i<menu.length;i++){
+            if(menu[i].page.length > 0){
+              let tmp ={
+                path:`/${menu[i].menu_code}`,
+                meta: {
+                  title: menu[i].menu_code,
+                  icon: menu[i].menu_code,
+                  cat: menu[i].cat,
+                  policy: menu[i].menu_policy
+                },
+                name:menu[i].menu_code,
+                children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
+              }
+              state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
+              state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
+              router.push(tmp)
+              setAccessRoutes(JSON.parse(JSON.stringify(tmp)))
+            }
+          }
+          return router;
+        }
+
+        function setAccessRoutes(tmp){
+          tmp.component = layout
+          for(let i=0;i<tmp.children.length;i++){
+            delete tmp.children[i].component;
+          }
+          if(tmp.meta.cat == 'menu'){
+            
+            state.menuList.push(tmp)
+          }
+          accessRoutes.push(tmp)
+        }
+        
+        function setPage(pages,menu_code,cat){
+          let pageRouter = []
+          for(let i=0;i<pages.length;i++){
+            pageRouter.push(
+              {
+                path:`/${menu_code}${pages[i].route}`,
+                component_path: `@${pages[i].uri}`,
+                name: `${pages[i].page_code}`,
+                meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false , cat:cat },
+                hidden:pages[i].hidden == 1?false:true,
+              }
+            )
+            state.localeData_route_zh.route[pages[i].page_code] = pages[i].page_cn_name;
+            state.localeData_route_en.route[pages[i].page_code] = pages[i].page_name;
+          }
+          return pageRouter;
+        }
+        // @wodelu: TODO
+        if(client.client_name == 'daily-report'){
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: '/dailyReport-role/index',
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
+        else{
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: accessRoutes[0].children[0].path,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
+        console.log(accessRoutes,'accessRoutes')
+        await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
+        await i18n.mergeLocaleMessage('en', state.localeData_route_en)
+        resolve(accessRoutes)
+      }).catch((err)=>{
+        const options = {
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.remove('Token',options)
+        Cookies.remove('refresh_token',options)
+        Cookies.remove('systemId',options)
+        Cookies.remove('roles',options)
+        
+        Cookies.remove('Token')
+        Cookies.remove('refresh_token')
+        Cookies.remove('systemId')
+        Cookies.remove('roles')
+        // location.href = this.$keycloak.logout
+      })
+    })
+  },
+  getCommandInfo({ commit, dispatch }){
+    return new Promise(async (resolve,reject) => {
+      $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
+        commit('SET_COMMUNICATIONINFO',res.data)
+        resolve(res.data)
+      }).catch((error)=>{
+        reject(error)
+      })
+    })
+  },
+  setMicroApps({ commit, dispatch },setApps){
+    return new Promise(async resolve => {
+
+    })
+  },
+  //获取子应用的返回值
+  getCommunication({ commit, dispatch },info){
+    return new Promise(async resolve => {
+      const { msg } = info
+      if(msg == 'closeSelectedTag'){
+        await dispatch('tagsView/delView', router.currentRoute, { root: true })
+        commit('SET_COMMUNICATION', msg)
+      }
+      resolve()
+    })
+  }
+}
+
+export default {
+  namespaced: true,
+  state,
+  mutations,
+  actions
+}
