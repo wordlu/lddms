@@ -55,7 +55,7 @@ class system extends ResultModel{
           RelatedUrl+=`/${Related[i]}`
         }
       }
-      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}?roles=${roles}&client=${client_name}`:`${module}/${id}?roles=${roles}&client=${client_name}`)
+      await store.dispatch(option,Related?`${module}${RelatedUrl}?roles=${roles}&client=${client_name}`:`${module}/${id}?roles=${roles}&client=${client_name}`)
       .then(res=>{
         resolve(res._jv.json.data)
       }).catch(error=>{
