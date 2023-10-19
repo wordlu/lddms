@@ -111,11 +111,11 @@ export default {
     ])
   },
   created(){
-    debugger
+    
     // this.defaultActive = this.$route.path
     // this.getAllMenu()
     this.defaultActive = this.subMenu[0].menuItem[0].index
-    window.history.pushState(null,'',`/project/projectlist`)
+    // window.history.pushState(null,'',`/project/projectlist`)
   },
   methods: {
     setIsCollapse() {

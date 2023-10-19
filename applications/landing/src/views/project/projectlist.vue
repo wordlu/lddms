@@ -3,62 +3,8 @@
     <!-- header 信息 -->
     <div class="Home-page-details">
       <b class="welcome">
-        欢迎进入亮道在线数据闭环解决方案平台
+        概览
       </b>
-      <span class="welcome-list">
-        {{ jsonData.projectIntroduction }}
-      </span>
-    </div>
-    <!-- 项目列表 -->
-    <div class="project-list">
-      <!-- 左边部分 表头+列表 -->
-      <div class="project-list-left">
-        <!-- 表头 -->
-        <div class="list-header">
-          <div class="left">
-            <svg-icon icon-class="projectList" class="projectListSvg"/>
-            <span class="list-header-title">项目列表</span>
-          </div>
-          <!-- 操作按钮 -->
-          <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet"/>
-          </div>
-        </div>
-        <!-- 列表 -->
-        <div class="list-container">
-          <div v-for="(item,index) in projectList"  class="project-item" :key="index">
-            <!-- 背景 -->
-            <svg-icon icon-class="projectHomeCard" style="width:282px;height:140px"/>
-            <!-- 项目详情 -->
-            <div class="project-item-info" @click="toProjectInfo(item)">
-              <!-- name -->
-              <div class="project-item-info-name">
-                {{ item.name }}
-              </div>
-              <!-- 时间 -->
-              <div class="project-item-info-date">
-                {{ formatter(item.created,"yyyy-MM-dd hh:mm:ss") }}
-              </div>
-              <!-- 所有者 -->
-              <div class="project-item-info-owner">
-                <svg-icon icon-class="projectHomeOwner" style="width:20px;height:20px;margin-right: 4px;"/>
-                {{ item.owner }}
-              </div>
-            </div>
-            <!-- 操作按钮 -->
-            <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px"/>
-          </div>
-
-          <div class="add-project-item" @click="addProject">
-            <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
-          </div>
-        </div>
-      </div>
-      <!-- 右边部分 日志栏 -->
-      <div class="project-list-right">
-        <div>{{ jsonData.companyIntroduction }}</div>
-        <div>{{ jsonData.moreInfo }}{{ jsonData.email }}, {{ jsonData.phone }}.</div>
-      </div>
     </div>
   </div>
 </template>
@@ -70,21 +16,6 @@ import { fetchComponentsAction } from '@/api/flow';
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
-
-// function encodeUtf8(text) {
-//     const code = encodeURIComponent(text);
-//     const bytes = [];
-//     for (var i = 0; i < code.length; i++) {
-//         const c = code.charAt(i);
-//         if (c === '%') {
-//             const hex = code.charAt(i + 1) + code.charAt(i + 2);
-//             const hexVal = parseInt(hex, 16);
-//             bytes.push(hexVal);
-//             i += 2;
-//         } else bytes.push(c.charCodeAt(0));
-//     }
-//     return bytes;
-// }
 
 async function getComponentsAction(name) {
   const data = {

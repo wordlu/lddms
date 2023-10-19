@@ -106,14 +106,14 @@ const state = {
     },
     {
       name: "landing",
-      entry: "http://localhost:9081/apps/landing/",
+      entry: "http://localhost:9081/apps/landing",
       container: "#Appmicro",
       activeRule: [],
       props:{}
     },
     {
       name: "project",
-      entry: "http://localhost:9082/apps/project/",
+      entry: "http://localhost:9082/apps/project",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -613,7 +613,6 @@ const actions = {
           }
           return pageRouter;
         }
-        debugger
         // @wodelu: TODO
         if(client.client_name == 'daily-report'){
           accessRoutes.push(
@@ -631,7 +630,7 @@ const actions = {
             {
               path: '/',
               component: layout,
-              redirect: accessRoutes[0].children[0].path,
+              redirect: '/project/landing',
               hidden:true,
               name:'Dashboard'
             }
