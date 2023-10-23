@@ -71,15 +71,15 @@ export default {
           title: '访问管理',
           menuItem: [
             {
-              index: 'projectlist',
+              index: 'userlist',
               title: '用户',
             },
             {
-              index: 'projectlist2',
+              index: 'roles',
               title: '角色',
             },
             {
-              index: 'projectlist3',
+              index: 'policies',
               title: '策略',
             }
           ]

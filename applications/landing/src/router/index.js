@@ -9,7 +9,7 @@ const routerHistory = createWebHistory()
 
 const routes = [
   {
-    path: '/project',
+    path: '/dmsshell',
     component: layout,
     children:[
       {

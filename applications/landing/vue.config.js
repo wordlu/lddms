@@ -7,7 +7,7 @@ function resolve(dir) {
   return path.join(__dirname, dir)
 }
 module.exports = defineConfig({
-  publicPath: `/apps/landing`,
+  publicPath: `/apps/dmsshell`,
   transpileDependencies: true,
   lintOnSave:false,
   devServer:{

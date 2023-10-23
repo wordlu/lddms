@@ -75,7 +75,7 @@ export default {
   methods:{
     clickdrawerMenu(showNavMenu, data) {
       if(!showNavMenu) {
-        window.history.pushState(null,'',`/project/landing`)
+        window.history.pushState(null,'',`/dmsshell/landing`)
       }
       this.showNavMenu = showNavMenu
       console.log(showNavMenu, data)

@@ -2,7 +2,7 @@
   <div id="Layout2">
     <div id="topBar">
       <img class="login" :src="require('@/assets/images/Union.png')" alt="">
-      <Dropdown v-if="activeRouter !== '/project/landing' && navMenutype == 'Dropdown'"/>
+      <Dropdown v-if="activeRouter !== '/landing/landing' && navMenutype == 'Dropdown'"/>
       <div class="userSet" @click="clickAccount">
         <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
         <span class="account">
@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="breadcrumb">
-      <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/landing'"/>
+      <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/landing/landing'"/>
     </div>
     <div id="main">
       <navMenu :activeRouter="activeRouter" v-if="navMenutype == 'navMenu'"></navMenu>
