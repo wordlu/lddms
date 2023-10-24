@@ -82,7 +82,6 @@ export default {
   },
   methods:{
     clickdrawerMenu(showNavMenu, data) {
-      debugger
       if(!showNavMenu) {
         window.history.pushState(null,'',`/dmsshell/landing`)
       }

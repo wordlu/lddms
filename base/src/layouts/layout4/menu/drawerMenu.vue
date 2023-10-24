@@ -91,7 +91,6 @@ export default {
   },
   methods:{
     clickdrawerMenu(showNavMenu, data) {
-      debugger
       if (data === '权限管理') {
         window.history.pushState(null,'',`/dmsshell/userlist`)
       } else {
