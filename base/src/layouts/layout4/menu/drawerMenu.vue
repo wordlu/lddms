@@ -1,74 +1,75 @@
 <template>
   <div id="dms-drawerMenu">
     <!-- <el-button icon="el-icon-menu" " size="medium"></el-button> -->
-    <i class="el-icon-s-unfold drawer-icon" @click="drawer = !drawer"></i>
+    <i class="el-icon-s-unfold drawer-icon" @click="drawer = true" v-show="drawer == false"></i>
+    <i class="el-icon-s-fold drawer-icon"  @click="drawer = false" v-show="drawer == true"></i>    
+    <div class="border-right"></div>
     <el-drawer
-      title="全部产品"
       class="menu-drawer"
+      :with-header="false"
       :visible.sync="drawer"
       :direction="direction"
+      :size="672"
       :modal="false"
       :before-close="handleClose">
       <div class="container">
         <div class="col">
-          <div class="category-item">
-            <div class="title zh_CN">
-              <img
-                src="https://img.alicdn.com/imgextra/i1/O1CN01lY2l6J25ONacWY28W_!!6000000007516-2-tps-64-64.png" alt=""
-                class="title-icon">首页</div>
+          <!-- <div class="category-item">
+            <div class="title ">首页</div>
               <div class="products">
-                <div class="item zh_CN" @click="clickdrawerMenu(false, '概览')">
+                <div class="item " @click="clickdrawerMenu(false, '概览')">
                   <div class="info">
+                    <i class="el-icon-first-aid-kit"></i>
                     <span class="product-name">概览</span>
                   </div>
-                  <span class="oper"></span>
+                  <i class="el-icon-right"></i>
                 </div>
               </div>
-          </div>
+          </div> -->
           <div class="category-item">
-            <div class="title zh_CN">
-              <img
-                src="https://img.alicdn.com/imgextra/i1/O1CN012T9dBM1NPRPlQAVwr_!!6000000001562-2-tps-64-64.png" alt=""
-                class="title-icon">IAM</div>
+            <div class="title ">IAM</div>
               <div class="products">
-                <div class="item zh_CN">
+                <div class="item ">
                   <div class="info">
+                    <i class="el-icon-first-aid-kit"></i>
                     <span class="product-name">工作空间列表</span>
                   </div>
-                  <span class="oper"></span>
+                  <i class="el-icon-right"></i>
                 </div>
-                <div class="item zh_CN" data-key="upload-and-download">
+                <div class="item " data-key="upload-and-download">
                   <div class="info">
+                    <i class="el-icon-first-aid-kit"></i>
                     <span class="product-name">项目列表</span>
                   </div>
-                  <span class="oper">
-                  </span>
+                  <i class="el-icon-right"></i>
+
                 </div>
-                <div class="item zh_CN" data-key="upload-and-download">
+                <div class="item " data-key="upload-and-download">
                   <div class="info">
+                    <i class="el-icon-first-aid-kit"></i>
                     <span class="product-name" @click="clickdrawerMenu(true, '权限管理')">权限管理</span>
                   </div>
-                  <span class="oper">
-                  </span>
+                  <i class="el-icon-right"></i>
+
                 </div>
               </div>
           </div>
           <div class="category-item">
-            <div class="title zh_CN"><img
-                src="https://img.alicdn.com/imgextra/i3/O1CN01UiOrzI1mvpohzNXTN_!!6000000005017-2-tps-64-64.png" alt=""
-                class="title-icon">数据中心</div>
+            <div class="title ">数据中心</div>
             <div class="products">
-              <div class="item zh_CN" data-key="data-layer">
+              <div class="item " data-key="data-layer">
                 <div class="info">
+                  <i class="el-icon-first-aid-kit"></i>
                   <span class="product-name">存储管理</span>
                   </div>
-                    <span class="oper"></span>
+                  <i class="el-icon-right"></i>
               </div>
-              <div class="item zh_CN" data-key="data-dsd">
+              <div class="item " data-key="data-dsd">
                 <div class="info">
+                  <i class="el-icon-first-aid-kit"></i>
                   <span class="product-name">数据标签管理</span>
                 </div>
-                <span class="oper"></span>
+                <i class="el-icon-right"></i>
               </div>
             </div>
           </div>
@@ -102,17 +103,28 @@ export default {
 </script>
 <style lang="scss">
 #dms-drawerMenu {
+  display: flex;
+
   .drawer-icon {
     margin-right: 10px;
-    font-size: 32px;
+    font-size: 24px;
     color: #ff9230;
     cursor: pointer;
+  }
+
+  .border-right {
+    width: 1px;
+    height: 24px;
+    background: #E1E3EB;
+    margin-right: 16px;
   }
 
   .menu-drawer {
 
     .el-drawer__open .el-drawer.ltr {
       border: solid 1px var(--el-menu-border-color);
+      border-radius: 0px 12px 12px 0px;
+      background: #2D2F39;
     }
 
     .container {
@@ -126,63 +138,76 @@ export default {
     .col {
         height: 100%;
         box-sizing: border-box;
+        margin: 24px 0;
 
         .category-item {
             width: 100%;
-            position: relative;
             display: flex;
+            flex-direction: column;
+            align-items: flex-start;
 
             .title {
-              width: 160px;
               font-size: 14px;
               padding-top: 10px;
               line-height: 40px;
-
-              .title-icon {
-                width: 32px;
-                height: 32px;
-                display: inline-block;
-                vertical-align: middle;
-                margin-right: 6px;
-              }
+              color: #FF7900;
             }
 
             .products:after {
                 content: "";
                 width: 100%;
                 height: 0;
-                border-bottom: 1px solid #e4e6f2;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.04);
                 position: relative;
                 bottom: -10px;
+                margin-top: 24px;
             }
 
             .products {
               float: none;
-              width: 537px;
+              // width: 537px;
               display: flex;
               flex-wrap: wrap;
               align-content: space-between;
               padding: 10px 0;
+              color: #E1E3EB;
+              /* General/text-md/CN-Medium */
+              font-family: PingFang SC;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: 22px;
 
               .item:hover {
-                color: #ff9230;
+                // color: #ff9230;
+                border-radius: 8px;
+                background: rgba(68, 71, 86, 0.8);
+
+                .el-icon-right {
+                  display: flex;
+                }
               }
 
               .item {
-                padding: 0 0 0 8px;
+                padding: 0 8px;
                 overflow: hidden;
                 position: relative;
-                flex: 0 0 33.33%;
-                width: 100%;
-                height: 40px;
+                color: #E1E3EB;
+                margin: 0 5px;
+                width: 180px;
+                height: 48px;
                 line-height: 40px;
-                // color: #fff;
                 box-sizing: border-box;
                 cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                .el-icon-right {
+                  display: none;
+                }
 
                 .info {
-                    // color: #fff;
-                    height: 100%;
                     display: block;
                     float: left;
                     white-space: nowrap;
@@ -198,7 +223,7 @@ export default {
                         vertical-align: middle;
                         display: inline-block;
                         float: none;
-                        margin-left: 8px;
+                        // margin-left: 8px;
                         text-overflow: ellipsis;
                         white-space: nowrap;
                         overflow: hidden;

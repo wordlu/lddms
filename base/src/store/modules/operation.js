@@ -112,15 +112,8 @@ const state = {
       props:{}
     },
     {
-      name: "project",
-      entry: "http://localhost:9082/apps/project",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
       name: "dmsshelliam",
-      entry: "http://localhost:8080/apps/dmsshelliam",
+      entry: "http://localhost:9082/apps/dmsshelliam",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -132,13 +125,6 @@ const state = {
       activeRule: [],
       props:{}
     },
-    // {
-    //   name: "script",
-    //   entry: "http://localhost:9082/apps/script",
-    //   container: "#Appmicro",
-    //   activeRule: [],
-    //   props:{}
-    // },
     {
       name: "dataShow",
       entry: "http://localhost:8083/apps/dataShow",
