@@ -3,15 +3,12 @@ const path = require('path')
 const packageName = require('./package.json').name;
 const port = process.env.port || process.env.npm_config_port || 9081 // dev port
 
-function resolve(dir) {
-  return path.join(__dirname, dir)
-}
 module.exports = defineConfig({
-  publicPath: `/apps/dmsshelliam`,
   transpileDependencies: true,
+  lintOnSave: false,
+  publicPath: `/apps/dmsshell`,
   lintOnSave:false,
   devServer:{
-    port: port,
     headers: {
       'Access-Control-Allow-Origin': '*',
     },
@@ -39,12 +36,12 @@ module.exports = defineConfig({
     // set svg-sprite-loader
     config.module
       .rule('svg')
-      .exclude.add(resolve('src/icons'))
+      .exclude.add(path.resolve('src/icons'))
       .end()
     config.module
       .rule('icons')
       .test(/\.svg$/)
-      .include.add(resolve('src/icons'))
+      .include.add(path.resolve('src/icons'))
       .end()
       .use('svg-sprite-loader')
       .loader('svg-sprite-loader')

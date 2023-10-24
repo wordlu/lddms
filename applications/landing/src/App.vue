@@ -5,7 +5,7 @@
 </template>
 <script setup>
 
-console.log('landing App vue 执行了')
+console.log('dmsshell App vue 执行了')
 
 </script>
 <style lang="scss">

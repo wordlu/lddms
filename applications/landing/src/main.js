@@ -20,7 +20,7 @@ function render(props) {
   instance.config.globalProperties.$menuList = menuList
   
   instance.config.globalProperties.$filter = filter
-  instance.mount('#landing')
+  instance.mount('#dmsshell')
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath

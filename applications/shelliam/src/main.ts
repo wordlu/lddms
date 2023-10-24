@@ -1,51 +1,51 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import routers from './router'
-import store from '@/store'
-// import '@/icons'  // 导入图标资源
-import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
-
 import ElementPlus from 'element-plus'
-// import '@/styles/element.scss'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import 'element-plus/dist/index.css'
+import routers from './router/index'
+import store from './vuex/store'
 
-let instance
-let router
-function render(props) {
+let instance:any = null
+let router = null
+function render(props:any) {
   const { dmsApi, labelCaApi, filter , menuList } = props
   router = routers
-  instance = createApp(App).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance = createApp(App).use(store).use(router).use(ElementPlus)
   instance.config.globalProperties.$api = dmsApi
   instance.config.globalProperties.$labelCaApi = labelCaApi
   instance.config.globalProperties.$menuList = menuList
-  
   instance.config.globalProperties.$filter = filter
-  instance.mount('#dmsshelliam')
-}
-// @ts-ignore
-if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
-  // @ts-ignore
-  __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__;
+  instance.mount('#dmsshell')
 }
 
-export async function bootstrap(props) {
+if ((window as any).__POWERED_BY_QIANKUN__) {
+  __webpack_public_path__ = (window as any).__INJECTED_PUBLIC_PATH_BY_QIANKUN__;
+}
+
+// 独立运行时
+if (!(window as any).__POWERED_BY_QIANKUN__) {
+  render({});
+}
+
+
+export async function bootstrap(props:any) {
   console.log('[vue] vue app bootstraped');
 };
 
 // to do
-export async function mount(props) {
+export async function mount(props:any) {
   console.log('加载了')
   render(props)
 }
 
-export async function unmount(props) {
+export async function unmount(props:any) {
   instance.unmount()
   instance._container.innerHTML = '';
   instance=null;
   router=null;
 }
 
-export async function update(props) {
+export async function update(props:any) {
   render(props);
   console.log('执行了 update')
 }

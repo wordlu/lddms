@@ -106,7 +106,7 @@ const state = {
     },
     {
       name: "dmsshell",
-      entry: "http://localhost:9081/apps/dmsshell",
+      entry: "http://localhost:8080/apps/dmsshell",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -583,7 +583,6 @@ const actions = {
             delete tmp.children[i].component;
           }
           if(tmp.meta.cat == 'menu'){
-            
             state.menuList.push(tmp)
           }
           accessRoutes.push(tmp)

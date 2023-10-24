@@ -1,4 +1,4 @@
-# shell-iam
+# shelliam
 
 ## Project setup
 ```

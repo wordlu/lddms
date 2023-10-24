@@ -14,7 +14,7 @@
       :before-close="handleClose">
       <div class="container">
         <div class="col">
-          <!-- <div class="category-item">
+          <div class="category-item">
             <div class="title ">首页</div>
               <div class="products">
                 <div class="item " @click="clickdrawerMenu(false, '概览')">
@@ -25,11 +25,11 @@
                   <i class="el-icon-right"></i>
                 </div>
               </div>
-          </div> -->
+          </div>
           <div class="category-item">
             <div class="title ">IAM</div>
               <div class="products">
-                <div class="item ">
+                <div class="item">
                   <div class="info">
                     <i class="el-icon-first-aid-kit"></i>
                     <span class="product-name">工作空间列表</span>
@@ -91,7 +91,13 @@ export default {
   },
   methods:{
     clickdrawerMenu(showNavMenu, data) {
-      this.$emit('clickdrawerMenu', showNavMenu, data)
+      debugger
+      if (data === '权限管理') {
+        window.history.pushState(null,'',`/dmsshell/userlist`)
+      } else {
+        window.history.pushState(null,'',`/dmsshell/landing`)
+      }
+      // this.$emit('clickdrawerMenu', showNavMenu, data)
       this.drawer = false
     },
     handleClose() {

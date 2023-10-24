@@ -23,7 +23,7 @@
       <!-- <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" /> -->
     <!-- </div> -->
     <div id="main">
-      <navMenu :activeRouter="activeRouter" v-if="showNavMenu"></navMenu>
+      <navMenu :activeRouter="activeRouter" v-if="!pathnameArr.includes(window.location.pathname)"></navMenu>
       <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
         <section id="Appmicro"></section>
         <router-view />
@@ -33,6 +33,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
 import Cookies from 'js-cookie'
 import Breadcrumb from '@/components/Breadcrumb'
 import Dropdown from '@/components/Dropdown/Dropdown.vue'
@@ -41,6 +42,11 @@ import drawerMenu from './menu/drawerMenu.vue'
 export default {
   components:{
     Breadcrumb , Dropdown , navMenu, drawerMenu
+  },
+  computed: {
+    ...mapGetters([
+      'menuList'
+    ])
   },
   data(){
     return{
@@ -51,6 +57,8 @@ export default {
       drawer: false,
       direction: 'ltr',
       showNavMenu: true,
+      pathnameArr: ['/dmsshell/landing'],
+      window: window
     }
   },
   watch:{
@@ -74,6 +82,7 @@ export default {
   },
   methods:{
     clickdrawerMenu(showNavMenu, data) {
+      debugger
       if(!showNavMenu) {
         window.history.pushState(null,'',`/dmsshell/landing`)
       }
