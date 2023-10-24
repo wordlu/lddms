@@ -8,47 +8,60 @@ import PolicyDetail from '../components/PolicyDetail/Component.vue'
 import RoleList from '../components/RoleList/Component.vue'
 import RoleDetail from '../components/RoleDetail/Component.vue'
 import RoleCreation from '../components/RoleCreation/Component.vue'
+import layout from '../layout/Component.vue'
+
+const routerHistory = createWebHistory()
+
+const routes = [
+  {
+    path: '/dmsshelliam',
+    component: layout,
+    children: [
+      // {
+      //     path:'/',
+      //     // component:Login,
+      //     component:Home,
+      // },
+      {
+          path:'/userlist',
+          name: 'UserList',
+          component:UserList,
+      },
+      {
+          path:'/usercreation',
+          component:UserCreation,
+      },
+      {
+          path:'/userdetail/:id',
+          component:UserDetail,
+      },
+      {
+          path:'/policies',
+          component:PolicyList,
+      },
+      {
+          path:'/policydetail/:id',
+          component:PolicyDetail,
+      },
+      {
+          path:'/roles',
+          component:RoleList,
+      },
+      {
+          path:'/roledetail/:id',
+          component:RoleDetail,
+      },
+      {
+          path:'/rolecreation',
+          component:RoleCreation,
+      },
+    ]
+  },
+]
 
 const router = createRouter({
-    history:createWebHistory(),
-    routes:[
-        {
-            path:'/',
-            // component:Login,
-            component:Home,
-        },
-        {
-            path:'/dmsshelliam/userlist',
-            component:UserList,
-        },
-        {
-            path:'/usercreation',
-            component:UserCreation,
-        },
-        {
-            path:'/userdetail/:id',
-            component:UserDetail,
-        },
-        {
-            path:'/dmsshelliam/policies',
-            component:PolicyList,
-        },
-        {
-            path:'/policydetail/:id',
-            component:PolicyDetail,
-        },
-        {
-            path:'/roles',
-            component:RoleList,
-        },
-        {
-            path:'/roledetail/:id',
-            component:RoleDetail,
-        },
-        {
-            path:'/rolecreation',
-            component:RoleCreation,
-        },
-    ]
+  history: routerHistory,
+  routes
 })
-export default router
+
+export default router;

@@ -5,6 +5,7 @@
 </template>
 
 <script lang="ts">
+
 /* eslint-disable */
 // @ts-nocheck
 import { Vue } from 'vue-class-component';
@@ -23,7 +24,7 @@ const debounce = (fn, delay) => {
     }, delay)
   }
 }
-
+console.log('shelliam App vue 执行了')
 const _ResizeObserver = window.ResizeObserver
 window.ResizeObserver = class ResizeObserver extends _ResizeObserver {
   constructor(callback) {
