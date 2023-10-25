@@ -43,7 +43,7 @@ export default {
               title: '用户',
             },
             {
-              index: 'roles',
+              index: 'rolelist',
               title: '角色',
             },
             {

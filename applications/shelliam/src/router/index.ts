@@ -23,31 +23,31 @@ const router = createRouter({
               component:UserList,
           },
           {
-              path:'/usercreation',
+              path:'usercreation',
               component:UserCreation,
           },
           {
-              path:'/userdetail/:id',
+              path:'userdetail/:id',
               component:UserDetail,
           },
           {
-              path:'/policies',
+              path:'policies',
               component:PolicyList,
           },
           {
-              path:'/policydetail/:id',
+              path:'policydetail/:id',
               component:PolicyDetail,
           },
           {
-              path:'/roles',
+              path:'rolelist',
               component:RoleList,
           },
           {
-              path:'/roledetail/:id',
+              path:'roledetail/:id',
               component:RoleDetail,
           },
           {
-              path:'/rolecreation',
+              path:'rolecreation',
               component:RoleCreation,
           },
         ]

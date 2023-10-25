@@ -1,36 +1,32 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
             <el-breadcrumb-item>用户</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>Users({{count}})</b>
-                        <p>An IAM user is an identity with long-term credentials that is used to interact with Amazon Web Services in an account.</p>
+                        <b class="title">用户<span class="count">({{count}})</span></b>
+                        <p class="desc">IAM 用户是具有长期凭证的身份，用于与账户中的 亮道科技 进行交互。</p>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="danger" class="info-btn" @click="create">创建用户</el-button>
-                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove">删除</el-button>
-                        <el-button type="info" plain class="info-btn" @click="queryUserData(current)">刷新</el-button>
+                        <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建用户</el-button>
+                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
+                        <el-button type="info" plain class="info-btn" @click="queryUserData(current)" :icon="Refresh">刷新</el-button>
                     </div>
                 </div>
             </div>
             <div class="mid-panel">
-                <el-input v-model="search" class="search-bar" @change="change">
-                    <template #prepend>
-                        <el-button :icon="Search" />
-                    </template>
-                </el-input>
+                <el-input v-model="search" class="search-bar" placeholder="搜索用户名称" @change="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
+                        <el-button type="text" :icon="ArrowRightBold"  @click="nextPage"/>
                     </div>
                     <el-text size="large">{{ current }}</el-text>
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
+                        <el-button type="text" :icon="ArrowLeftBold"  @click="prevPage"/>
                     </div>
                 </div>
             </div>
@@ -47,7 +43,7 @@
                     <el-table-column property="id" label="ID" width="300" />
                     <el-table-column property="username" label="用户名" width="300" >
                         <template #default="scope">
-                            <el-button link @click="rowClicked(scope.row)">{{ scope.row.username }}</el-button>
+                            <el-button style="text-decoration: underline; color: #606266;" link type="primary" @click="rowClicked(scope.row)">{{ scope.row.username }}</el-button>
                         </template>
                     </el-table-column>
                     <el-table-column property="enabled" label="是否活跃" width="120" />
@@ -62,7 +58,7 @@
 </template>
 
 <script lang="ts" setup>
-import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue"
+import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Refresh, Delete } from "@element-plus/icons-vue"
 import axios from "axios"
 import  { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
@@ -75,7 +71,7 @@ interface Row {
     emailVerified: boolean,
 }
 const count = ref(0)
-const step = ref(15)
+const step = ref(10)
 const search = ref('')
 const current = ref(1)
 const data = ref<Row[]>([])
@@ -100,7 +96,7 @@ const handleSelectionChange = (val: Row[]) => {
 
 const rowClicked = (row: Row) => {
     console.log(row)
-    window.location = "/userdetail/" + row.id
+    window.history.pushState(null,'',`/dmsshell/userdetail/${row.id}`)
 }
 
 onMounted(() => {
@@ -130,7 +126,7 @@ const queryUserData = (page: number) => {
 }
 
 const create = () => {
-    window.location = "/usercreation"
+  window.history.pushState(null,'',`/dmsshell/usercreation`)
 }
 
 const change = () => {
@@ -174,7 +170,7 @@ const remove = () => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        // border: 1px solid grey;
     }
 
     .mid-panel {
@@ -183,7 +179,7 @@ const remove = () => {
         
         .search-bar {
             max-width: 300px;
-            padding: 10px
+            padding: 10px;
         }
 
         .mid-group {
@@ -192,6 +188,10 @@ const remove = () => {
             display: flex;
             flex-direction: row-reverse;
             margin: 0 15px;
+
+            .el-button--text {
+              color: #ff9230;
+            }
 
             button {
                 margin: 0 15px
@@ -214,6 +214,20 @@ const remove = () => {
                 display: flex;
                 flex-direction: column;
 
+                .title {
+                  padding: 4px 0;
+                }
+
+                .count {
+                  color: #687078;
+                  margin-left: 4px;
+                }
+
+                .desc {
+                  color: #545b64;
+                  font-size: 12px;
+                }
+
                 b {
                     display: flex;
                 }
@@ -230,6 +244,11 @@ const remove = () => {
                 display: flex;
                 flex-direction: row-reverse;
 
+                .el-button--primary {
+                  background: #ff9230;
+                  border: none;
+                }
+
                 .info-btn {
                     margin: 5px;
                 }
@@ -241,7 +260,7 @@ const remove = () => {
     .list {
         // height: 100px;
         flex-grow: 1;
-        border: 1px solid gray;
+        // border: 1px solid gray;
 
         .list-panel {
             margin: 10px;

@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/userlist' }">IAM</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/userlist' }">用户</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">用户</el-breadcrumb-item>
             <el-breadcrumb-item>创建用户</el-breadcrumb-item>
         </el-breadcrumb>
         <el-form  ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
