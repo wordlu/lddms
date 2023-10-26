@@ -117,7 +117,7 @@ export default {
   .navMenu-icon {
     margin-bottom: 20px;
     position: absolute;
-    // color: #ff9230;
+    // color: #FF7900;
     font-size: 24px;
     margin-left: 20px;
     cursor: pointer;

@@ -1,25 +1,26 @@
 <template>
-    <div class="container">
+    <div class="panel-container">
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>角色</b>
+                        <b>用户角色</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="info" plain class="info-btn" >添加角色</el-button>
-                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled">删除</el-button>
-                        <el-button type="info" plain class="info-btn" >刷新</el-button>
+                        <el-button type="primary" class="info-btn" @click="dialogTableVisible = true">添加角色</el-button>
+                        <el-button type="info" plain class="info-btn" @click="delRoleSubmit" :disabled="isDeleteBtnDisabled">删除</el-button>
+                        <el-button type="info" plain class="info-btn"  @click="refreshData">刷新</el-button>
                     </div>
                 </div>
             </div>
             <div class="mid-panel">
-                <el-input v-model="search" class="search-bar">
+                <!-- <el-input v-model="search" class="search-bar">
                     <template #prepend>
                         <el-button :icon="Search" />
                     </template>
-                </el-input>
-                <div class="mid-group">
+                </el-input> -->
+                <el-input v-model="search" class="search-bar" placeholder="搜索角色名称" @change="change" :prefix-icon="Search"/>
+                <!-- <div class="mid-group">
                     <div class="ver-mid">
                         <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
                     </div>
@@ -27,74 +28,243 @@
                     <div class="ver-mid">
                         <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="list">
-            <div class="list-panel">
-                <el-table
-                    ref="multipleTableRef"
-                    :data="tableData"
-                    style="width: 100%"
-                    @selection-change="handleSelectionChange"
-                >
-                    <el-table-column type="selection" width="55" />
-                    <el-table-column property="name" label="角色名称" width="300" >
-                        <template #default="scope">
-                            <el-button link >{{ scope.row.name }}</el-button>
-                        </template>
-                    </el-table-column>
-                    <el-table-column label="创建时间时间" >
-                        <template #default="scope">{{ scope.row.date }}</template>
-                    </el-table-column>
-                </el-table>
-            </div>
+          <div class="list-panel">
+              <el-table
+                  ref="multipleTableRef"
+                  :data="tableData"
+                  style="width: 100%"
+                  @selection-change="handleSelectionChange"
+              >
+                  <el-table-column type="selection" width="55" />
+                  <el-table-column property="name" label="客户端名称"  >
+                      <template #default="scope">
+                          <el-button link >{{ scope.row.clientId }}</el-button>
+                      </template>
+                  </el-table-column>
+                  <el-table-column property="name" label="角色名称" >
+                      <template #default="scope">
+                          <el-button link >{{ scope.row.name }}</el-button>
+                      </template>
+                  </el-table-column>
+                  <el-table-column label="创建时间" >
+                      <template #default="scope">{{ scope.row.date }}</template>
+                  </el-table-column>
+              </el-table>
+          </div>
         </div>
+        
+        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色">
+          <el-table
+              ref="multipleAddRoleTableRef"
+              :data="gridData"
+              :height="400"
+              style="width: 100%"
+              @selection-change="handleAddRoleSelectionChange"
+          >
+              <el-table-column type="selection" width="55" />
+              <el-table-column property="name" label="客户端名称"  >
+                  <template #default="scope">
+                      <el-button link >{{ scope.row.clientId }}</el-button>
+                  </template>
+              </el-table-column>
+              <el-table-column property="name" label="角色名称" >
+                  <template #default="scope">
+                      <el-button link >{{ scope.row.name }}</el-button>
+                  </template>
+              </el-table-column>
+              <el-table-column label="创建时间" >
+                  <template #default="scope">{{ scope.row.date }}</template>
+              </el-table-column>
+          </el-table>
+          <template #footer>
+            <span class="dialog-footer">
+              <el-button @click="dialogTableVisible = false">取消</el-button>
+              <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
+                确认
+              </el-button>
+            </span>
+          </template>
+        </el-dialog>
 
     </div>
 </template>
 
 <script lang="ts" setup>
 import  { ref } from "vue"
-import { ElTable } from 'element-plus'
+import { ElTable, ElMessage } from 'element-plus'
 // @ts-ignore 
 import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+import { useRoute } from 'vue-router'
+import axios from "axios"
+import jsCookie from 'js-cookie'
 
 interface Role {
+  id: string
   name: string
   date: string
+  clientDataId: string
+  clientId: string
 }
+const route = useRoute();
+
+const dialogTableVisible = ref(false)
 
 const current = ref(1)
 const search = ref('')
+const tableData = ref<any>([])
+const gridData = ref<any>([])
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
+const multipleAddRoleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Role[]>([])
+const multipleAddRoleSelection = ref<Role[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
+const isSubmitBtnDisabled = ref<boolean>(true)
 
 const handleSelectionChange = (val: Role[]) => {
     multipleSelection.value = val
-    if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-    else isDeleteBtnDisabled.value = false
+    if (multipleSelection.value.length === 1) isDeleteBtnDisabled.value = false
+    else isDeleteBtnDisabled.value = true
 }
 
-const nextPage = () => {
-
+const handleAddRoleSelectionChange = (val: Role[]) => {
+  multipleAddRoleSelection.value = val
+    if (multipleAddRoleSelection.value.length === 1) isSubmitBtnDisabled.value = false
+    else isSubmitBtnDisabled.value = true
 }
 
-const prevPage = () => {
-
+//刷新数据
+const refreshData = () => {
+  getUserRoles()
+  getAllRoles()
+  multipleTableRef.value && multipleTableRef.value.clearSelection()
+  multipleAddRoleTableRef.value && multipleAddRoleTableRef.value.clearSelection()
 }
 
-const tableData = [
-    {
-        name: "abcde",
-        date: "2023-1-19"
-    }
-]
+//删除角色
+const delRoleSubmit = () => {
+  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
+  const params = {
+    "role_id": `${multipleSelection.value[0].id}`,
+    "action": "unbond"
+  }
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  axios.put(`${url}`, params, {
+      headers: headers
+  }).then((res) => {
+    getUserRoles()
+    dialogTableVisible.value = false
+    multipleTableRef.value.clearSelection()
+    ElMessage({
+      message: '删除角色成功',
+      type: 'success',
+    })
+  }).catch((err) => {
+    ElMessage({
+      message: '删除角色失败',
+      type: 'error',
+    })
+  })
+}
+
+//添加角色
+const addRoleSubmit = () => {
+  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleAddRoleSelection.value[0].clientDataId}`
+  const params = {
+    "role_id": `${multipleAddRoleSelection.value[0].id}`,
+    "action": "bond"
+  }
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  axios.put(`${url}`, params, {
+      headers: headers
+  }).then((res) => {
+    getUserRoles()
+    dialogTableVisible.value = false
+    multipleAddRoleTableRef.value.clearSelection()
+    ElMessage({
+      message: '添加角色成功',
+      type: 'success',
+    })
+  }).catch((err) => {
+    ElMessage({
+      message: '添加角色失败',
+      type: 'error',
+    })
+  })
+}
+
+//查询用户绑定的角色
+const getUserRoles = () => {
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/roles`, {
+    headers: headers
+  }).then((res) => {
+    const rolesArr = res.data.filter((it:any) => it.roles && it.roles.length > 0)
+    const roles = rolesArr.map((it:any) => {
+      const rolesdata = it.roles.map((item:any) => {
+        item.clientId = it.clientId
+        item.clientDataId = it.id
+        return item
+      })
+      return rolesdata
+    })
+    tableData.value = roles.flat()
+  })
+}
+
+//查询所有角色
+const getAllRoles = () => {
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/roles`, {
+    headers: headers
+  }).then((res) => {
+    const rolesArr = res.data.filter((it:any) => it.roles && it.roles.length > 0)
+    const roles = rolesArr.map((it:any) => {
+      const rolesdata = it.roles.map((item:any) => {
+        item.clientId = it.clientId
+        item.clientDataId = it.id
+        return item
+      })
+      return rolesdata
+    })
+    gridData.value = roles.flat()
+  })
+}
+
+getUserRoles()
+getAllRoles()
 
 </script>
 
 <style lang="scss" scoped>
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
+}
 .user-tabs > .el-tabs__content {
   padding: 32px;
   color: #6b778c;
@@ -108,10 +278,10 @@ const tableData = [
     justify-content: space-around;    
 }
 
-.container {
+.panel-container {
     display:flex;
     flex-direction: column;
-    margin: 0 30px;
+    margin: 0;
 
     .bread-font {
         font-weight: 700;
@@ -191,7 +361,7 @@ const tableData = [
     }
 
     .list {
-        border-top: 1px solid gray;
+        // border-top: 1px solid gray;
         margin-top: 10px;
     }
 }

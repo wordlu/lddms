@@ -31,6 +31,8 @@ import axios from "axios"
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref, reactive } from "vue"
 import type { FormRules } from "element-plus"
+import jsCookie from 'js-cookie'
+import { ElMessage } from 'element-plus'
 
 interface Row {
     username: '',
@@ -78,19 +80,29 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
     try {
+        const headers = {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Ld-Project": window.server.client_name,
+          "Authorization": jsCookie.get('Token')
+        }
         axios.post("http://sso.10.86.14.200.nip.io/api/access-policy/users", {
                 username: form.username,
                 email: form.email,
                 password: form.password
 
             }, {
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                }
+                headers: headers
             }).then((res) => {
                 console.log(res)
-                window.location = "/userlist"
+                // window.location = "/userlist"
+                window.history.pushState(null,'',`/dmsshell/userlist`)
+            }).catch(err => {
+              const {response: {data: {errorMessage}}} = err
+              ElMessage({
+                message: errorMessage ? errorMessage : '添加失败',
+                type: 'error',
+              })
             })
     } catch (error) {
         console.log(error)
@@ -98,7 +110,8 @@ const creation = () => {
 }
 
 const cancel = () => {
-    window.location = "/userlist"
+    // window.location = "/userlist"
+    window.history.pushState(null,'',`/dmsshell/userlist`)
 }
 
 </script>
@@ -108,6 +121,11 @@ const cancel = () => {
     display: flex;
     flex-direction: column;
     justify-content: space-around;    
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .container {
@@ -122,7 +140,7 @@ const cancel = () => {
     .form {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        // border: 1px solid grey;
         // display: flex;
         // flex-direction: row;
     }

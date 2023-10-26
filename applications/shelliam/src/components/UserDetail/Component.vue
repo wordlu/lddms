@@ -3,17 +3,17 @@
         <el-breadcrumb :separator-icon="ArrowRight">
             <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
             <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">用户</el-breadcrumb-item>
-            <el-breadcrumb-item>{{ $route.params.id }}</el-breadcrumb-item>
+            <el-breadcrumb-item>{{ userDetails ? userDetails.username : '' }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>{{ $route.params.id }}</b>
+                        <b>{{ userDetails ? userDetails.username : ''}}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" >删除</el-button>
-                        <el-button type="info" plain class="info-btn" >重制密码</el-button>
+                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
+                        <el-button type="info" plain class="info-btn" @click="resetPassword">重制密码</el-button>
                     </div>
                 </div>
             </div>
@@ -21,7 +21,7 @@
         <div class="summary">
             <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
                 <el-tab-pane label="角色" name="roles"><UserRoles></UserRoles></el-tab-pane>
-                <el-tab-pane label="权限" name="policies"><UserPolicies></UserPolicies></el-tab-pane>
+                <el-tab-pane label="权限" disabled name="policies"><UserPolicies></UserPolicies></el-tab-pane>
             </el-tabs>
         </div>
     </div>
@@ -30,24 +30,105 @@
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref } from "vue"
+import axios from "axios"
 import type { TabsPaneContext } from 'element-plus'
+import { ElMessageBox, ElMessage } from 'element-plus'
 import UserRoles from "./UserRoles.vue"
 import UserPolicies from "./UserPolicies.vue"
+import { useRoute } from 'vue-router'
+import jsCookie from 'js-cookie'
 
-// interface User {
-//   name: string
-//   policies: string
-//   roles: string
-//   date: string
-// }
+interface User {
+  name: string
+  policies: string
+  roles: string
+  date: string
+}
+const route = useRoute();
 
 const activeName = ref<string>("roles")
+const userDetails = ref<any>(null)
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     console.log(tab, event)
     activeName.value = tab.paneName 
 }
 
+const resetPasswordSubmit = (value:string) => {
+  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/password`
+  const params = {
+    "temporary": false,
+    "password": value
+  }
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  axios.put(`${url}`, params, {
+      headers: headers
+  }).then((res) => {
+    ElMessage({
+      message: '重置密码成功',
+      type: 'success',
+    })
+  }).catch((err) => {
+    ElMessage({
+      message: '重置密码失败',
+      type: 'error',
+    })
+  })
+}
+
+const resetPassword = () => {
+  ElMessageBox.prompt('请输入新密码', '重置密码', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    inputErrorMessage: '请输入新密码',
+    inputValidator: (value) => {
+      if (!value) return false
+      return true
+    }
+  }).then(({ value }) => {
+    resetPasswordSubmit(value)
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
+
+const remove = () => {
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  try {
+    axios.delete(`http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}`, {
+      headers: headers
+    }).then((res) => {
+      window.history.pushState(null,'',`/dmsshell/userlist`)
+    })
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+const getUserDetail = () => {
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Ld-Project": window.server.client_name,
+    "Authorization": jsCookie.get('Token')
+  }
+  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}`, {headers}).then((res) => {
+    userDetails.value = res.data.user_info
+    console.log(userDetails)
+  })
+}
+getUserDetail()
 </script>
 
 <style lang="scss" scoped>
@@ -56,6 +137,11 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
   color: #6b778c;
   font-size: 32px;
   font-weight: 600;
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .ver-mid {
@@ -120,7 +206,7 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
     .summary {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        // border: 1px solid gray;
         display: flex;
         flex-direction: column;
     }

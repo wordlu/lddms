@@ -113,7 +113,7 @@ export default {
   .drawer-icon {
     margin-right: 10px;
     font-size: 24px;
-    color: #ff9230;
+    color: #FF7900;
     cursor: pointer;
   }
 
@@ -184,7 +184,7 @@ export default {
               line-height: 22px;
 
               .item:hover {
-                // color: #ff9230;
+                // color: #FF7900;
                 border-radius: 8px;
                 background: rgba(68, 71, 86, 0.8);
 

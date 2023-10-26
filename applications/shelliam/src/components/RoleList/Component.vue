@@ -118,7 +118,9 @@ const handleSelectionChange = (val: Row[]) => {
 
 const rowClicked = (row: Row) => {
     console.log(row)
-    window.location = "/roledetail/" + row.name 
+    // window.location = "/roledetail/" + row.name 
+    window.history.pushState(null,'',`/dmsshell/roledetail/${row.name}`)
+
 }
 
 const queryRoleData = (id: string) => {
@@ -160,7 +162,8 @@ const selectChange = () => {
 }
 
 const create = () => {
-    window.location = "/rolecreation"
+    // window.location = "/rolecreation"
+    window.history.pushState(null,'',`/dmsshell/rolecreation`)
 }
 
 const remove = () => {

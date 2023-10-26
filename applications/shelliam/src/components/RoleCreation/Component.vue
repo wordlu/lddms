@@ -5,7 +5,6 @@
             <el-breadcrumb-item :to="{ path: '/roles' }">角色</el-breadcrumb-item>
             <el-breadcrumb-item>创建角色</el-breadcrumb-item>
         </el-breadcrumb>
-            <!-- :rules="rules"  -->
         <el-form  ref="formRef" :model="form" 
             label-width="120px" 
             class="form" status-icon>
@@ -38,7 +37,7 @@
 import axios from "axios"
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref, reactive, onMounted } from "vue"
-// import type { FormRules } from "element-plus"
+import jsCookie from 'js-cookie'
 
 interface Row {
     name: '',
@@ -62,28 +61,20 @@ const form = reactive<Row>({
     clientId: '',
 })
 
-// const rules = reactive<FormRules<Row>>({
-//     username: [
-//         { required: true, message: 'Please input Activity name', trigger: 'blur' },
-//         { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-//     ],
-//     email: [
-//         { required: true, message: 'Please input Activity name', trigger: 'blur' },
-//         { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-//     ],
-//     password: [
-//         { required: true, message: 'Please input Activity name', trigger: 'blur' },
-//         { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-//     ],
-// })
-
 onMounted(() => {
     try {
+
+        const headers = {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Ld-Project": window.server.client_name,
+          "Authorization": jsCookie.get('Token')
+        }
         axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/clients", {
-            params: {
-                
-            }}).then((res) => {
-                options.value = res.data.map((x) => { return { id: x.id, value: x.clientId, label: x.clientId}})
+            params: {},
+            headers: headers
+          }).then((res) => {
+                options.value = res.data.map((x:any) => { return { id: x.id, value: x.clientId, label: x.clientId}})
                 select.value = options.value[0].value
                 form.clientId = options.value[0].id
             })
@@ -117,7 +108,8 @@ const creation = () => {
                 }
             }).then((res) => {
                 console.log(res)
-                window.location = "/roles"
+                // window.location = "/roles"
+                window.history.pushState(null,'',`/dmsshell/roles`)
             })
     } catch (error) {
         console.log(error)
@@ -130,7 +122,8 @@ const selectChange = () => {
 }
 
 const cancel = () => {
-    window.location = "/userlist"
+    // window.location = "/userlist"
+    window.history.pushState(null,'',`/dmsshell/userlist`)
 }
 
 </script>

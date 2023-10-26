@@ -62,13 +62,15 @@ import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Refresh, Dele
 import axios from "axios"
 import  { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
+import jsCookie from 'js-cookie'
+// import http from '@/api/http';
 
 interface Row {
-    id: string,
-    username: string,
-    createdTimestamp: number,
-    enabled: boolean,
-    emailVerified: boolean,
+  id: string,
+  username: string,
+  createdTimestamp: number,
+  enabled: boolean,
+  emailVerified: boolean,
 }
 const count = ref(0)
 const step = ref(10)
@@ -105,21 +107,32 @@ onMounted(() => {
 
 const queryUserData = (page: number) => {
     try {
+        const params = {
+            offset: step.value * page,
+            limit: step.value,
+            name: search.value
+        }
+        const headers = {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Ld-Project": window.server.client_name,
+          "Authorization": jsCookie.get('Token')
+        }
         axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/users", {
-            params: {
-                offset: step.value * page,
-                limit: step.value,
-                name: search.value
-            }}).then((res) => {
-                if (res.data.length !== 0) {
-                    current.value = page
-                    count.value = res.data.length
-                    data.value = res.data
-                } else {
-                    // TODO: bug
-                }
-                console.log(res)
-            })
+          params: params, 
+          headers: headers
+        }).then((res) => {
+            if (res.data.length !== 0) {
+                current.value = page
+                count.value = res.data.length
+                data.value = res.data
+            } else {
+                current.value = 1
+                count.value = 0
+                data.value = []
+            }
+            console.log(res)
+        })
     } catch (error) {
         console.log(error)
     }
@@ -136,11 +149,19 @@ const change = () => {
 const remove = () => {
     const ids = multipleSelection.value.map(x => x.id)
     console.log(ids)
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Ld-Project": window.server.client_name,
+      "Authorization": jsCookie.get('Token')
+    }
     try {
         axios.delete("http://sso.10.86.14.200.nip.io/api/access-policy/users", {
             params: {
                 ids: ids.join(',')
-            }}).then((res) => {
+            },
+            headers: headers
+        }).then((res) => {
                 console.log(res)
                 queryUserData(current.value)
             })
@@ -190,7 +211,7 @@ const remove = () => {
             margin: 0 15px;
 
             .el-button--text {
-              color: #ff9230;
+              color: #FF7900;
             }
 
             button {
@@ -245,7 +266,7 @@ const remove = () => {
                 flex-direction: row-reverse;
 
                 .el-button--primary {
-                  background: #ff9230;
+                  background: #FF7900;
                   border: none;
                 }
 

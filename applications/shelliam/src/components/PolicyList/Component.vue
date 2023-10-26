@@ -94,8 +94,10 @@ const handleSelectionChange = (val: Row[]) => {
 }
 
 const rowClicked = (row: Row) => {
-    console.log(row)
-    window.location = "/policydetail/" + row.name
+    // console.log(row)
+    // window.location = "/policydetail/" + row.name
+    window.history.pushState(null,'',`/dmsshell/policydetail/${row.name}`)
+
 }
 
 let tableData: Row[] = [

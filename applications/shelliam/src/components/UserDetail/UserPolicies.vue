@@ -95,6 +95,11 @@ const tableData = [
 </script>
 
 <style lang="scss" scoped>
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
+}
 .user-tabs > .el-tabs__content {
   padding: 32px;
   color: #6b778c;
