@@ -97,7 +97,6 @@ const handleSelectionChange = (val: Row[]) => {
 }
 
 const rowClicked = (row: Row) => {
-    console.log(row)
     window.history.pushState(null,'',`/dmsshell/userdetail/${row.id}`)
 }
 

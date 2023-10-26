@@ -1,17 +1,18 @@
 <template>
-    <div class="container" :style="style">
+    <div class="json-container" :style="style">
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>策略描述的权限</b>
+                        <div class="title">策略描述的权限</div>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="info" class="info-btn" @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
+                        <el-button type="primary" class="info-btn" @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
                     </div>
                 </div>
             </div>
         </div>
+        {{ props.json }}
         <div class=ace>
             <div ref="editorRef" class="editor" ></div>
         </div>
@@ -65,10 +66,15 @@ const editorRef = ref()
 </script>
 
 <style lang="scss" scoped>
-.container {
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
+}
+.json-container {
     display:flex;
     flex-direction: column;
-    margin: 0 30px;
+    // margin: 0 30px;
 
     .panel {
         margin-top: 15px;
@@ -82,17 +88,19 @@ const editorRef = ref()
         flex-direction: row;
 
         .info {
-            padding: 10px;
+            // padding: 10px;
             width: 100%;
             display: flex;
             flex-direction: row;
+            align-items: center;
 
             .info-detail {
                 display: flex;
                 flex-direction: column;
 
-                b {
-                    display: flex;
+                .title {
+                  font-size: 18px;
+                  font-weight: 600;
                 }
 
                 p {

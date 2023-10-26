@@ -1,36 +1,37 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
             <el-breadcrumb-item>权限</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>Policies ({{count}})</b>
-                        <p>An IAM user is an identity with long-term credentials that is used to interact with Amazon Web Services in an account.</p>
+                       <b class="title">策略<span class="count">({{count}})</span></b>
+                        <p class="desc">策略是可对权限进行定义的对象。</p>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="danger" class="info-btn">创建策略</el-button>
-                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled">删除</el-button>
-                        <el-button type="info" plain class="info-btn" >刷新</el-button>
+                        <el-button type="primary" class="info-btn" @click="create"  :icon="Plus">创建策略</el-button>
+                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
+                        <el-button type="info" plain class="info-btn" @click="RefreshData" :icon="Refresh">刷新</el-button>
                     </div>
                 </div>
             </div>
             <div class="mid-panel">
-                <el-input v-model="search" class="search-bar">
+                <!-- <el-input v-model="search" class="search-bar">
                     <template #prepend>
                         <el-button :icon="Search" />
                     </template>
-                </el-input>
+                </el-input> -->
+                <el-input v-model="search" class="search-bar" placeholder="搜索用户名称" @change="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
+                        <el-button type="text" :icon="ArrowRightBold"  @click="nextPage"/>
                     </div>
                     <el-text size="large">{{ current }}</el-text>
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
+                        <el-button type="text" :icon="ArrowLeftBold"  @click="prevPage"/>
                     </div>
                 </div>
             </div>
@@ -39,19 +40,19 @@
             <div class="list-panel">
                 <el-table
                     ref="multipleTableRef"
-                    :data="tableData"
+                    :data="data"
                     style="width: 100%"
                     @selection-change="handleSelectionChange"
                 >
                     <el-table-column type="selection" width="55" />
-                    <el-table-column property="name" label="策略名" width="120" >
+                    <el-table-column property="name" label="策略名">
                         <template #default="scope">
                             <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
                         </template>
                     </el-table-column>
-                    <el-table-column label="注册时间" width="120">
+                    <!-- <el-table-column label="注册时间" width="120">
                         <template #default="scope">{{ scope.row.date }}</template>
-                    </el-table-column>
+                    </el-table-column> -->
                     <el-table-column property="description" label="描述" />
                 </el-table>
             </div>
@@ -60,11 +61,14 @@
 </template>
 
 <script lang="ts" setup>
-import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue"
+import  {  ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Refresh, Delete } from "@element-plus/icons-vue"
 import  { ref } from "vue"
+import axios from "axios"
+import jsCookie from 'js-cookie'
 import { ElTable } from 'element-plus'
 
 interface Row {
+  id: string
   name: string
   policyCount: number
   roleCount: number
@@ -73,17 +77,21 @@ interface Row {
 
 const count = ref(5)
 const search = ref('')
+const step = ref(10)
 const current = ref(1)
+const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Row[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
 
 const nextPage = () => {
+  queryPolicyData(current.value + 1)
 
 }
 
 const prevPage = () => {
+  queryPolicyData(current.value - 1)
 
 }
 
@@ -94,20 +102,76 @@ const handleSelectionChange = (val: Row[]) => {
 }
 
 const rowClicked = (row: Row) => {
-    // console.log(row)
-    // window.location = "/policydetail/" + row.name
-    window.history.pushState(null,'',`/dmsshell/policydetail/${row.name}`)
+    window.history.pushState(null,'',`/dmsshell/policydetail/${row.id}`)
 
 }
 
-let tableData: Row[] = [
-  {
-    name: 'Tom',
-    policyCount: 4,
-    roleCount: 8,
-    date: "2023-10-10"
-  },
-]
+const queryPolicyData = (page: number) => {
+    try {
+        const params = {
+            offset: step.value * page,
+            limit: step.value,
+            name: search.value
+        }
+        const headers = {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Ld-Project": window.server.client_name,
+          "Authorization": jsCookie.get('Token')
+        }
+        axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/policies", {
+          params: params, 
+          headers: headers
+        }).then((res) => {
+            if (res.data.length !== 0) {
+                current.value = page
+                count.value = res.data.length
+                data.value = res.data
+            } else {
+                current.value = 1
+                count.value = 0
+                data.value = []
+            }
+            console.log(res)
+        })
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+const create = () => {
+  window.history.pushState(null,'',`/dmsshell/policycreation`)
+}
+
+const change = () => {
+  queryPolicyData(0)
+}
+
+const remove = () => {
+    const ids = multipleSelection.value.map(x => x.id)
+    console.log(ids)
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Ld-Project": window.server.client_name,
+      "Authorization": jsCookie.get('Token')
+    }
+    try {
+        axios.delete("http://sso.10.86.14.200.nip.io/api/access-policy/policies", {
+            params: {
+                ids: ids.join(',')
+            },
+            headers: headers
+        }).then((res) => {
+                console.log(res)
+                queryPolicyData(current.value)
+            })
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+queryPolicyData(0)
 
 </script>
 
@@ -130,7 +194,7 @@ let tableData: Row[] = [
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        // border: 1px solid grey;
     }
 
     .mid-panel {
@@ -148,6 +212,10 @@ let tableData: Row[] = [
             display: flex;
             flex-direction: row-reverse;
             margin: 0 15px;
+
+            .el-button--text {
+              color: #FF7900;
+            }
 
             button {
                 margin: 0 15px
@@ -170,6 +238,20 @@ let tableData: Row[] = [
                 display: flex;
                 flex-direction: column;
 
+                .title {
+                  padding: 4px 0;
+                }
+
+                .count {
+                  color: #687078;
+                  margin-left: 4px;
+                }
+
+                .desc {
+                  color: #545b64;
+                  font-size: 12px;
+                }
+
                 b {
                     display: flex;
                 }
@@ -186,6 +268,11 @@ let tableData: Row[] = [
                 display: flex;
                 flex-direction: row-reverse;
 
+                .el-button--primary {
+                  background: #FF7900;
+                  border: none;
+                }
+
                 .info-btn {
                     margin: 5px;
                 }
@@ -197,7 +284,7 @@ let tableData: Row[] = [
     .list {
         // height: 100px;
         flex-grow: 1;
-        border: 1px solid gray;
+        // border: 1px solid gray;
 
         .list-panel {
             margin: 10px;
