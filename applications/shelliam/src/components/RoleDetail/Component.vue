@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/userlist' }">IAM</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/roles' }">角色</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/rolelist' }">角色</el-breadcrumb-item>
             <el-breadcrumb-item>{{ $route.params.id }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
@@ -12,7 +12,7 @@
                         <b>{{ $route.params.id }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" >删除</el-button>
+                        <el-button type="primary" class="info-btn"  @click="remove">删除</el-button>
                         <!-- <el-button type="info" plain class="info-btn" >重制密码</el-button> -->
                     </div>
                 </div>
@@ -29,7 +29,10 @@
 
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
-import  { ref } from "vue"
+import jsCookie from 'js-cookie'
+import { useRouter } from 'vue-router'
+import axios from "axios"
+import  { ref, reactive } from "vue"
 // import type { TabsPaneContext } from 'element-plus'
 import RolePolicy from "./RolePolicy.vue"
 
@@ -41,6 +44,29 @@ import RolePolicy from "./RolePolicy.vue"
 // }
 
 const activeName = ref<string>("policies")
+const router = useRouter()
+const query = reactive(router.currentRoute.value.query)
+
+const remove = () => {
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Ld-Project": window.server.client_name,
+      "Authorization": jsCookie.get('Token')
+    }
+    try {
+        axios.delete(`http://sso.10.86.14.200.nip.io/api/access-policy/clients/${query.clientId}/roles`, {
+          params: {
+              ids: query.roleId
+          },
+          headers: headers
+        }).then((res) => {
+          window.history.pushState(null,'',`/dmsshell/rolelist`)
+        })
+    } catch (error) {
+        console.log(error)
+    }
+}
 
 </script>
 
@@ -50,6 +76,11 @@ const activeName = ref<string>("policies")
   color: #6b778c;
   font-size: 32px;
   font-weight: 600;
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .ver-mid {
@@ -114,7 +145,7 @@ const activeName = ref<string>("policies")
     .summary {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        // border: 1px solid gray;  
         display: flex;
         flex-direction: column;
     }

@@ -4,7 +4,7 @@
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>用户角色</b>
+                        <b>角色</b>
                     </div>
                     <div class="info-btn-group">
                         <el-button type="primary" class="info-btn" @click="dialogTableVisible = true">添加角色</el-button>

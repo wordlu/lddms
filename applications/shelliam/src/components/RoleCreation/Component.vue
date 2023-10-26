@@ -1,11 +1,11 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/userlist' }">IAM</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/roles' }">角色</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/rolelist' }">角色</el-breadcrumb-item>
             <el-breadcrumb-item>创建角色</el-breadcrumb-item>
         </el-breadcrumb>
-        <el-form  ref="formRef" :model="form" 
+        <el-form  ref="formRef" :model="form"
             label-width="120px" 
             class="form" status-icon>
             
@@ -26,8 +26,8 @@
                 </el-select>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" @click="submitForm(formRef)">Create</el-button>
-                <el-button @click="cancel">Cancel</el-button>
+                <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
+                <el-button @click="cancel">取消</el-button>
             </el-form-item>
         </el-form>
     </div>
@@ -98,18 +98,19 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
     try {
+        const headers = {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Ld-Project": window.server.client_name,
+          "Authorization": jsCookie.get('Token')
+        }
         axios.post("http://sso.10.86.14.200.nip.io/api/access-policy/clients/" + form.clientId + "/roles", {
                 "name": form.name,
                 "description": form.description
             }, {
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                }
+                headers: headers
             }).then((res) => {
-                console.log(res)
-                // window.location = "/roles"
-                window.history.pushState(null,'',`/dmsshell/roles`)
+                window.history.pushState(null,'',`/dmsshell/rolelist`)
             })
     } catch (error) {
         console.log(error)
@@ -122,8 +123,7 @@ const selectChange = () => {
 }
 
 const cancel = () => {
-    // window.location = "/userlist"
-    window.history.pushState(null,'',`/dmsshell/userlist`)
+    window.history.pushState(null,'',`/dmsshell/rolelist`)
 }
 
 </script>
@@ -133,6 +133,11 @@ const cancel = () => {
     display: flex;
     flex-direction: column;
     justify-content: space-around;    
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .container {
@@ -147,7 +152,7 @@ const cancel = () => {
     .form {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        // border: 1px solid grey;
         // display: flex;
         // flex-direction: row;
     }

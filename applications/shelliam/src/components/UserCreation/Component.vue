@@ -19,8 +19,8 @@
                 <el-input type="password" v-model="form.sec" />
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" @click="submitForm(formRef)">Create</el-button>
-                <el-button @click="cancel">Cancel</el-button>
+                <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
+                <el-button @click="cancel">取消</el-button>
             </el-form-item>
         </el-form>
     </div>

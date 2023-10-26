@@ -156,7 +156,7 @@ getUserDetail()
     margin: 0 30px;
 
     .bread-font {
-        font-weight: 700;
+      font-weight: 700;
     }
 
     .panel {
