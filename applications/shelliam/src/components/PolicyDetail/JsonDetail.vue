@@ -4,7 +4,7 @@
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <div class="title">策略描述的权限</div>
+                        <div class="title">此策略中定义的权限</div>
                     </div>
                     <div class="info-btn-group">
                         <el-button type="primary" class="info-btn" @click="$emit('onsave', editorInstance.outContent())">保存</el-button>

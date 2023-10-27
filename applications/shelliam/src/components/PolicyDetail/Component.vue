@@ -52,6 +52,7 @@ import  { ArrowRight } from "@element-plus/icons-vue"
 import JsonDetail from "./JsonDetail.vue"
 import  { ref } from "vue"
 import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import jsCookie from 'js-cookie'
 import axios from "axios"
 
@@ -59,8 +60,57 @@ const policyDetails = ref<any>({})
 const route = useRoute();
 const text = ref<string>("")
 
+const isJSON = (str) => {
+    if (typeof str == 'string') {
+        try {
+            var obj=JSON.parse(str);
+            if(typeof obj == 'object' && obj ){
+                return true;
+            }else{
+              ElMessage({
+                message: '请输入json格式的权限',
+                type: 'error',
+              })
+              return false;
+            }
+
+        } catch(e) {
+          ElMessage({
+            message: '请输入json格式的权限',
+            type: 'error',
+          })
+            return false;
+        }
+    }
+    ElMessage({
+      message: '请输入json格式的权限',
+      type: 'error',
+    })
+}
+
 const onsave = (edt: string) => {
-    console.log(edt)
+  try {
+      const isjson = isJSON(edt)
+      if (!isjson) return;
+      const headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Ld-Project": window.server.client_name,
+        "Authorization": jsCookie.get('Token')
+      }
+      const params = {
+        "name": policyDetails.value.name,
+        "description": policyDetails.value.description,
+        "statements": JSON.parse(edt)
+    }
+      axios.put(`http://sso.10.86.14.200.nip.io/api/access-policy/policies/${route.params.id}`, params, {
+              headers: headers
+          }).then((res) => {
+              window.history.pushState(null,'',`/dmsshell/policies`)
+          })
+  } catch (error) {
+      console.log(error)
+  }
 }
 
 const getPolicyDetail = () => {

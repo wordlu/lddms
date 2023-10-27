@@ -3,19 +3,9 @@
         <el-breadcrumb :separator-icon="ArrowRight">
             <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
             <el-breadcrumb-item :to="{ path: '/dmsshell/policies' }">策略</el-breadcrumb-item>
-            <el-breadcrumb-item>{{ policyDetails ? policyDetails.name : '' }}</el-breadcrumb-item>
+            <el-breadcrumb-item>创建策略</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
-            <div class="title-panel">
-                <div class="info">
-                    <div class="info-detail">
-                        <b>{{ policyDetails ? policyDetails.name : '' }}</b>
-                    </div>
-                    <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
-                    </div>
-                </div>
-            </div>
         </div>
         <div class="summary">
             <div class="title-pane">
@@ -30,14 +20,6 @@
                   <el-input v-model="policyDetails.description" />
                 </el-form-item>
               </el-form>
-                <!-- <div class="row-pane">
-                    <el-text size="large">策略名称</el-text>
-                    <el-input v-model="data.name" size="large"/>
-                </div>
-                <div class="row-pane">
-                    <el-text size="large">策略描述</el-text>
-                    <el-input v-model="data.desc" size="large"/>
-                </div> -->
             </div>
         </div>
 
@@ -51,31 +33,76 @@
 import  { ArrowRight } from "@element-plus/icons-vue"
 import JsonDetail from "./JsonDetail.vue"
 import  { ref } from "vue"
+import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
 import axios from "axios"
 
 const policyDetails = ref<any>({})
 const route = useRoute();
-const text = ref<string>("")
+const text = ref<string>(JSON.stringify({
+        "Statement": [
+            {
+                "sid": new Date().getTime().toString(),
+                "effect": "Allow",
+                "action": [],
+                "resource": []
+            }
+        ]
+    }))
+
+const isJSON = (str:string) => {
+    if (typeof str == 'string') {
+        try {
+            var obj=JSON.parse(str);
+            if(typeof obj == 'object' && obj ){
+                return true;
+            }else{
+              ElMessage({
+                message: '请输入json格式的权限',
+                type: 'error',
+              })
+              return false;
+            }
+
+        } catch(e) {
+          ElMessage({
+            message: '请输入json格式的权限',
+            type: 'error',
+          })
+            return false;
+        }
+    }
+    ElMessage({
+      message: '请输入json格式的权限',
+      type: 'error',
+    })
+}
 
 const onsave = (edt: string) => {
-    console.log(edt)
+  try {
+        const isjson = isJSON(edt)
+        if (!isjson) return;
+        const headers = {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Ld-Project": window.server.client_name,
+          "Authorization": jsCookie.get('Token')
+        }
+        const params = {
+          "name": policyDetails.value.name,
+          "description": policyDetails.value.description,
+          "statements": JSON.parse(edt)
+      }
+        axios.post("http://sso.10.86.14.200.nip.io/api/access-policy/policies", params, {
+                headers: headers
+            }).then((res) => {
+                window.history.pushState(null,'',`/dmsshell/policies`)
+            })
+    } catch (error) {
+        console.log(error)
+    }
 }
-
-const getPolicyDetail = () => {
-  const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Ld-Project": window.server.client_name,
-    "Authorization": jsCookie.get('Token')
-  }
-  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/policies/${route.params.id}`, {headers}).then((res) => {
-    policyDetails.value = res.data
-    text.value = JSON.stringify(res.data.statements)
-  })
-}
-getPolicyDetail()
 
 </script>
 
