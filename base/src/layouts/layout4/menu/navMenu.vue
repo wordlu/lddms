@@ -39,15 +39,15 @@ export default {
           title: '访问管理',
           menuItem: [
             {
-              index: 'userlist',
+              index: '/dmsshell/userlist',
               title: '用户',
             },
             {
-              index: 'rolelist',
+              index: '/dmsshell/rolelist',
               title: '角色',
             },
             {
-              index: 'policies',
+              index: '/dmsshell/policies',
               title: '策略',
             }
           ]
@@ -113,6 +113,15 @@ export default {
   min-height: 400px;
   .el-menu-vertical-demo {
     height: 100%;
+
+    .el-submenu__title {
+      display: flex;
+      align-items: center;
+    }
+
+    .el-menu-item.is-active {
+      color: #FF7900;
+    }
   }
   .navMenu-icon {
     margin-bottom: 20px;

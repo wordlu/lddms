@@ -4,11 +4,13 @@ import UserList from '../components/UserList/Component.vue'
 import UserDetail from '../components/UserDetail/Component.vue'
 import UserCreation from '../components/UserCreation/Component.vue'
 import PolicyList from '../components/PolicyList/Component.vue'
+import PolicyCreation from '../components/PolicyCreation/Component.vue'
 import PolicyDetail from '../components/PolicyDetail/Component.vue'
 import RoleList from '../components/RoleList/Component.vue'
 import RoleDetail from '../components/RoleDetail/Component.vue'
 import RoleCreation from '../components/RoleCreation/Component.vue'
 import layout from '../layout/Component.vue'
+import policy from './../../../landing/src/components/d3BaseChartFilter/render-policy/policy';
 
 const router = createRouter({
     history:createWebHistory(),
@@ -37,6 +39,10 @@ const router = createRouter({
           {
               path:'policydetail/:id',
               component:PolicyDetail,
+          },
+          {
+            path:'policycreation',
+            component:PolicyCreation,
           },
           {
               path:'rolelist',

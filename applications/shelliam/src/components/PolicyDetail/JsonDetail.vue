@@ -12,7 +12,6 @@
                 </div>
             </div>
         </div>
-        {{ props.json }}
         <div class=ace>
             <div ref="editorRef" class="editor" ></div>
         </div>
@@ -20,7 +19,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, onBeforeUnmount, ref, computed } from "vue"
+import { onMounted, onBeforeUnmount, ref, computed, watch } from "vue"
 import PhCodeEditorHandler from '../lib/codeeditorhandler'
 // @ts-ignore 
 import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
@@ -36,6 +35,13 @@ const emit = defineEmits(['onsave']) // eslint-disable-line
 let style = computed(() => {
     return "height: " + props.height + "px;"
 })
+
+watch(
+    () => props.json,
+    (newProps) => {
+      editorInstance.setContent(newProps)
+    }
+);
 
 let editorInstance: any = null
 onMounted(() => {

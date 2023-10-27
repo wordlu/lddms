@@ -47,6 +47,10 @@ export default class PhCodeEditorHandler {
         return this.editor.getValue()
     }
 
+    setContent(data) {
+      this.editor.setValue(data)
+    }
+
     gotoLine(lineNumber) {
         this.editor.gotoLine(lineNumber)
     }
