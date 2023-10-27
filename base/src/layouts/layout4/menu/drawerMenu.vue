@@ -96,7 +96,7 @@ export default {
       } else if(data === '存储管理') {
         window.history.pushState(null,'',`/datastore/storage`)
       } else {
-        window.history.pushState(null,'',`/dmsshell/landing`)
+        window.history.pushState(null,'',`/landing/landing`)
       }
       // this.$emit('clickdrawerMenu', showNavMenu, data)
       this.drawer = false

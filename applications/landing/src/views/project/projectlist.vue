@@ -1,6 +1,5 @@
 <template>
   <div id="project_home">
-    <!-- header 信息 -->
     <div class="Home-page-details">
       <b class="welcome">
         概览
@@ -9,113 +8,25 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance } from 'vue'
-import { useRouter , useRoute } from 'vue-router'
-import { fetchComponentsAction } from '@/api/flow';
-
-const { proxy } = getCurrentInstance()
-
-const router = useRouter()
-
-async function getComponentsAction(name) {
-  const data = {
-    LDProject: encodeURI(name)
-  }
-  const res = await fetchComponentsAction(data)
-  return res.frontend
-}
-
-async function toProjectInfo(row){ 
-  jsCookie.set('projectName',row.name);
-  jsCookie.set('projectId',row.id);
-  const frontendArray = await getComponentsAction(row.name)
-  jsCookie.set('frontendArray', frontendArray.toString());
-  proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
-  if(row.type == 'navMenu'){
-    // 左侧菜单
-    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
-    // window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
-  }else{
-    // 顶部导航菜单
-    window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
-  }
-}
-</script>
-<script>
-import { h, ref } from 'vue'
-import { ElMessageBox, ElSwitch } from 'element-plus'
-import jsonData from '@/assets/pageConfig'
-import jsCookie from 'js-cookie';
-import { contactMessageBox } from "@/utils/messageBox"
-export default {
-  data(){
-    return{
-      projectList:[]
-    }
-  },
-  created(){
-    this.getList()
-  },
-  methods:{
-    clickProjectHomeSet() {
-      contactMessageBox((err)=>{console.log(err)})
-    },
-    formatter(thistime, fmt) {
-      if (!thistime) return '--';
-      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : '';
-      let $this = new Date(thistime);
-      let o = {
-        'M+': $this[`get${isUTC}Month`]() + 1,
-        'd+': $this[`get${isUTC}Date`](),
-        'h+': $this[`get${isUTC}Hours`](),
-        'm+': $this[`get${isUTC}Minutes`](),
-        's+': $this[`get${isUTC}Seconds`](),
-        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
-        'S': $this[`get${isUTC}Milliseconds`]()
-      }
-      if (/(y+)/.test(fmt)) {
-        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
-      }
-      for (var k in o) {
-        if (new RegExp('(' + k + ')').test(fmt)) {
-          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
-        }
-      }
-      return fmt;
-    },
-    getList(){
-      // 标注需要：label查list
-      this.$labelCaApi['findAll']('projects',{}).then(res=>{
-      // 标注：base、cx查list
-      // this.$api['findAll']('projects',{}).then(res=>{
-        this.projectList = res.data
-      }).catch(error=>{
-        console.log(error)
-      })
-    },
-    addProject(){
-      contactMessageBox((err)=>{console.log(err)})
-    }
-  }
-}
 </script>
 
 <style lang="scss">
-// UI 设计图比例 1440px 900px
 
-$sizeToPc:12px;
+$sizeToPc: 12px;
 
-#project_home{
+#project_home {
   width: 100%;
   height: calc(100vh - 130px);
   min-width: 600px;
   overflow: auto;
   display: flex;
   flex-direction: column;
-  .Home-page-details{
+
+  .Home-page-details {
     padding: 40px 120px 64px;
     background: #F3F4F7;
-    .welcome{
+
+    .welcome {
       height: 48px;
       //styleName: Title/text-5xl/I-EL-Medium;
       font-family: Poppins;
@@ -125,14 +36,15 @@ $sizeToPc:12px;
       letter-spacing: 0em;
       text-align: left;
     }
-    .welcome-list{
+
+    .welcome-list {
       height: auto;
       // width: 480px;
       border-radius: nullpx;
       display: block;
       margin-top: 12px;
       color: #5A5E72;
-      
+
       //styleName: General/text-md/I-EL-Regular;
       font-family: Roboto;
       font-size: 14px;
@@ -141,39 +53,44 @@ $sizeToPc:12px;
       letter-spacing: 0em;
       text-align: left;
 
-      .phone-number{
-        color: #FF7900!important;
+      .phone-number {
+        color: #FF7900 !important;
       }
     }
   }
 
-  .project-list{
+  .project-list {
     width: 100%;
     flex: 1;
     padding: 40px 120px 15px 96px;
     display: flex;
-    
-    .project-list-left{
+
+    .project-list-left {
       width: 75%;
-      .list-header{
-        padding:  14px 0;
+
+      .list-header {
+        padding: 14px 0;
         display: flex;
         justify-content: space-between;
-        border-bottom:1px solid rgba(11, 12, 14, 0.08);
+        border-bottom: 1px solid rgba(11, 12, 14, 0.08);
         margin-left: 24px;
-        .left{
+
+        .left {
           display: flex;
           align-items: center;
         }
-        .right{
-          cursor:pointer;
+
+        .right {
+          cursor: pointer;
         }
-        .projectListSvg{
+
+        .projectListSvg {
           width: 24px;
           height: 24px;
           margin-right: 11px;
         }
-        .list-header-title{
+
+        .list-header-title {
           width: 80px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
@@ -187,29 +104,31 @@ $sizeToPc:12px;
         }
       }
 
-      .list-container{
+      .list-container {
         padding: 24.5px 0;
         display: flex;
         flex-wrap: wrap;
-        .project-item{
-          width:282px;
-          height:140px;
+
+        .project-item {
+          width: 282px;
+          height: 140px;
           background: linear-gradient(259.28deg, #FFC123 0%, #FF3232 100%);
           border-radius: 12px;
           margin-left: 24px;
           margin-bottom: 10px;
           position: relative;
-          cursor:pointer;
+          cursor: pointer;
           box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
 
-          .project-item-info{
+          .project-item-info {
             position: absolute;
-            width:282px;
-            height:140px;
+            width: 282px;
+            height: 140px;
             left: 0;
             top: 0;
             padding: 16px;
-            .project-item-info-name{
+
+            .project-item-info-name {
               font-family: 'Poppins';
               font-style: normal;
               font-weight: 600;
@@ -217,7 +136,8 @@ $sizeToPc:12px;
               line-height: 28px;
               color: #FFFFFF;
             }
-            .project-item-info-date{
+
+            .project-item-info-date {
               margin-top: 4px;
               font-family: 'Poppins';
               font-style: normal;
@@ -226,7 +146,8 @@ $sizeToPc:12px;
               line-height: 22px;
               color: rgba(255, 255, 255, 0.75);
             }
-            .project-item-info-owner{
+
+            .project-item-info-owner {
               display: flex;
               align-items: center;
               font-family: 'Inter';
@@ -239,7 +160,7 @@ $sizeToPc:12px;
             }
           }
 
-          .projectHomeMore{
+          .projectHomeMore {
             position: absolute;
             right: 23px;
             top: 30.25px;
@@ -248,13 +169,13 @@ $sizeToPc:12px;
           }
         }
 
-        .project-item:hover{
+        .project-item:hover {
           box-shadow: 0px 0px 1px rgba(155, 153, 153, 0.884), 0px 8px 16px rgba(167, 163, 163, 0.979);
         }
 
-        .add-project-item{
-          width:282px;
-          height:140px;
+        .add-project-item {
+          width: 282px;
+          height: 140px;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -262,18 +183,18 @@ $sizeToPc:12px;
           background: #F9F9FB;
           margin-left: 18px;
           /* Light/Depth-Z300 */
-          cursor:pointer;
+          cursor: pointer;
           box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
           border-radius: 12px
         }
 
-        .add-project-item:hover{
+        .add-project-item:hover {
           background: #f1f1f3;
         }
       }
     }
 
-    .project-list-right{
+    .project-list-right {
       padding: 24px;
       width: calc(25% - 24px);
       background: #F9F9FB;
@@ -288,13 +209,14 @@ $sizeToPc:12px;
   }
 }
 
-.el-message-box{
+.el-message-box {
   width: 480px;
   // height: 200px;
   font-size: 14px;
   box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
-  border-radius: 12px!important;
-  .el-message-box__title{
+  border-radius: 12px !important;
+
+  .el-message-box__title {
     font-family: 'Noto Sans SC';
     font-style: normal;
     font-weight: 600;
@@ -302,40 +224,45 @@ $sizeToPc:12px;
     line-height: 28px;
     color: #313235;
   }
-  .el-message-box__btns{
+
+  .el-message-box__btns {
     padding-top: 16px;
-    .el-button--primary{
-      background-color: #FF7900!important;
-      border-color: #FF7900!important;
-      color: #ffffff!important;
+
+    .el-button--primary {
+      background-color: #FF7900 !important;
+      border-color: #FF7900 !important;
+      color: #ffffff !important;
     }
-    .el-button{
+
+    .el-button {
       background: #F3F4F7;
       color: #2D2F39;
     }
-    .el-button:hover{
+
+    .el-button:hover {
       color: #2D2F39;
       border-color: #DCDFE6;
     }
-    .el-button--primary:hover{
+
+    .el-button--primary:hover {
       color: #ffffff;
     }
   }
 }
 
 @media (max-width:1440px) {
-  #project_home{
-    .project-list-left{
+  #project_home {
+    .project-list-left {
       width: 100%;
-      .list-container{
+
+      .list-container {
         display: flex;
         flex-wrap: wrap;
-        .project-item{
+
+        .project-item {
           margin-bottom: 10px;
         }
       }
     }
   }
-}
-
-</style>
+}</style>
