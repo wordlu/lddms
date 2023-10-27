@@ -60,7 +60,7 @@
               <div class="item " data-key="data-layer">
                 <div class="info">
                   <i class="el-icon-first-aid-kit"></i>
-                  <span class="product-name">存储管理</span>
+                  <span class="product-name" @click="clickdrawerMenu(true, '存储管理')">存储管理</span>
                   </div>
                   <i class="el-icon-right"></i>
               </div>
@@ -93,6 +93,8 @@ export default {
     clickdrawerMenu(showNavMenu, data) {
       if (data === '权限管理') {
         window.history.pushState(null,'',`/dmsshell/userlist`)
+      } else if(data === '存储管理') {
+        window.history.pushState(null,'',`/datastore/storage`)
       } else {
         window.history.pushState(null,'',`/dmsshell/landing`)
       }

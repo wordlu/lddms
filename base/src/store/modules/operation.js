@@ -221,6 +221,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 数据存储
+      name: "datastore",
+      entry: "http://localhost:8094/apps/datastore",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
