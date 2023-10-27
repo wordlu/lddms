@@ -2,7 +2,7 @@
   <div id="Layout2">
     <div id="topBar">
       <div class="login-nav-left">
-        <drawerMenu @clickdrawerMenu="clickdrawerMenu"/>
+        <drawerMenu/>
         <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       </div>
       <!-- <Dropdown /> -->
@@ -23,7 +23,7 @@
       <!-- <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" /> -->
     <!-- </div> -->
     <div id="main">
-      <navMenu :activeRouter="activeRouter" v-if="!pathnameArr.includes(window.location.pathname)"></navMenu>
+      <navMenu :activeRouter="activeRouter" v-if="showNavMenuGet()"></navMenu>
       <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
         <section id="Appmicro"></section>
         <router-view />
@@ -39,6 +39,7 @@ import Breadcrumb from '@/components/Breadcrumb'
 import Dropdown from '@/components/Dropdown/Dropdown.vue'
 import navMenu from './menu/navMenu.vue'
 import drawerMenu from './menu/drawerMenu.vue'
+import { debounce } from '@/utils'
 export default {
   components:{
     Breadcrumb , Dropdown , navMenu, drawerMenu
@@ -57,7 +58,7 @@ export default {
       drawer: false,
       direction: 'ltr',
       showNavMenu: true,
-      pathnameArr: ['/dmsshell/landing'],
+      pathnameArr: ['dmsshell'],
       window: window
     }
   },
@@ -81,12 +82,11 @@ export default {
     this.account = Cookies.get('account');
   },
   methods:{
-    clickdrawerMenu(showNavMenu, data) {
-      if(!showNavMenu) {
-        window.history.pushState(null,'',`/dmsshell/landing`)
+    showNavMenuGet() {
+      if (window.location.pathname.indexOf('dmsshell') > -1) {
+        return true;
       }
-      this.showNavMenu = showNavMenu
-      console.log(showNavMenu, data)
+      return false;
     },
     clickAccount(){
       if(this.showDropdown){

@@ -41,6 +41,7 @@ import axios from "axios"
 const policyDetails = ref<any>({})
 const route = useRoute();
 const text = ref<string>(JSON.stringify({
+        "Version":"xxx",
         "Statement": [
             {
                 "sid": new Date().getTime().toString(),

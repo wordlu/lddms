@@ -113,6 +113,28 @@ const onsave = (edt: string) => {
   }
 }
 
+const remove = () => {
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Ld-Project": window.server.client_name,
+      "Authorization": jsCookie.get('Token')
+    }
+    try {
+        axios.delete("http://sso.10.86.14.200.nip.io/api/access-policy/policies", {
+            params: {
+                ids: route.params.id
+            },
+            headers: headers
+        }).then((res) => {
+                console.log(res)
+                window.history.pushState(null,'',`/dmsshell/policies`)
+            })
+    } catch (error) {
+        console.log(error)
+    }
+}
+
 const getPolicyDetail = () => {
   const headers = {
     "Content-Type": "application/json",

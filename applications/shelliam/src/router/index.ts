@@ -10,7 +10,6 @@ import RoleList from '../components/RoleList/Component.vue'
 import RoleDetail from '../components/RoleDetail/Component.vue'
 import RoleCreation from '../components/RoleCreation/Component.vue'
 import layout from '../layout/Component.vue'
-import policy from './../../../landing/src/components/d3BaseChartFilter/render-policy/policy';
 
 const router = createRouter({
     history:createWebHistory(),
