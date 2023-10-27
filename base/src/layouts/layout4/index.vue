@@ -1,5 +1,5 @@
 <template>
-  <div id="Layout2">
+  <div id="Layout4">
     <div id="topBar">
       <div class="login-nav-left">
         <drawerMenu/>
@@ -104,7 +104,7 @@ export default {
 </script>
 
 <style lang="scss">
-#Layout2{
+#Layout4{
   width: 100%;
   height: 100%;
   .breadcrumb{
@@ -213,7 +213,8 @@ export default {
       }
     }
     #containerMenu{
-      width: calc(100vw - 200px);
+      // width: calc(100vw - 200px);
+      width: 100%;
       #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
         width: 100%;
         height: 100%;
