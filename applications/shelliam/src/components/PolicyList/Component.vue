@@ -47,7 +47,7 @@
                     <el-table-column type="selection" width="55" />
                     <el-table-column property="name" label="策略名">
                         <template #default="scope">
-                            <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
+                            <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
                         </template>
                     </el-table-column>
                     <!-- <el-table-column label="注册时间" width="120">
@@ -144,6 +144,10 @@ const create = () => {
 }
 
 const change = () => {
+  queryPolicyData(0)
+}
+
+const RefreshData = () => {
   queryPolicyData(0)
 }
 

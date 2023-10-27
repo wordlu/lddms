@@ -15,7 +15,7 @@
           @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
       </el-submenu>
     </el-menu>
-    <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i>
+    <!-- <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i> -->
   </div>
 </template>
 
@@ -52,24 +52,24 @@ export default {
             }
           ]
         },
-        {
-          index: '2',
-          title: '访问监控',
-          menuItem: [
-            {
-              index: 'projectlist3',
-              title: '访问分析',
-            },
-            {
-              index: 'projectlist4',
-              title: '活动报告',
-            },
-            {
-              index: 'projectlist4',
-              title: '风险警报',
-            }
-          ]
-        }
+        // {
+        //   index: '2',
+        //   title: '访问监控',
+        //   menuItem: [
+        //     {
+        //       index: 'projectlist3',
+        //       title: '访问分析',
+        //     },
+        //     {
+        //       index: 'projectlist4',
+        //       title: '活动报告',
+        //     },
+        //     {
+        //       index: 'projectlist4',
+        //       title: '风险警报',
+        //     }
+        //   ]
+        // }
       ],
     };
   },
