@@ -112,8 +112,8 @@ const state = {
       props:{}
     },
     {
-      name: "dmsshelliam",
-      entry: "http://localhost:9082/apps/dmsshelliam",
+      name: "landing",
+      entry: "http://localhost:9081/apps/landing",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -630,7 +630,7 @@ const actions = {
             {
               path: '/',
               component: layout,
-              redirect: '/dmsshell/landing',
+              redirect: '/dmsshell/userlist',
               hidden:true,
               name:'Dashboard'
             }
