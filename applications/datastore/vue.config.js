@@ -14,11 +14,12 @@ module.exports = defineConfig({
     },
     open: true,
     proxy: {
-      '/api': {
-        target: 'http://ca.dms.10.86.46.254.nip.io',
-        ws: true,
-        changeOrigin: true,
-      },
+      // '/api': {
+      //   target: 'http://ca.dms.ld.10.86.14.200.sslip.io', 
+      //   changeOrigin: true,
+      //   secure: true,
+      //   rewrite: (path) => path.replace(/^\/api/, '')
+      // }
     },
     client:{
       overlay:false
@@ -32,22 +33,22 @@ module.exports = defineConfig({
       chunkLoadingGlobal: `webpackJsonp_${packageName}`
     },
   },
-  chainWebpack: config => {
-    // set svg-sprite-loader
-    config.module
-      .rule('svg')
-      .exclude.add(path.resolve('src/icons'))
-      .end()
-    config.module
-      .rule('icons')
-      .test(/\.svg$/)
-      .include.add(path.resolve('src/icons'))
-      .end()
-      .use('svg-sprite-loader')
-      .loader('svg-sprite-loader')
-      .options({
-        symbolId: 'icon-[name]'
-      })
-      .end()
-  }
+  // chainWebpack: config => {
+  //   // set svg-sprite-loader
+  //   config.module
+  //     .rule('svg')
+  //     .exclude.add(path.resolve('src/icons'))
+  //     .end()
+  //   config.module
+  //     .rule('icons')
+  //     .test(/\.svg$/)
+  //     .include.add(path.resolve('src/icons'))
+  //     .end()
+  //     .use('svg-sprite-loader')
+  //     .loader('svg-sprite-loader')
+  //     .options({
+  //       symbolId: 'icon-[name]'
+  //     })
+  //     .end()
+  // }
 })

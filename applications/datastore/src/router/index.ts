@@ -1,10 +1,10 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
+import storage from '../views/storage.vue'
+import objects from '../views/objects.vue'
+import buckets from '../views/buckets.vue'
+import tags from '../views/tags.vue'
 
 const routes: Array<RouteRecordRaw> = [
-  // {
-  //   path: '/',
-  //   redirect:'/datastore/storage'
-  // },
   {
     path:'/datastore',
     name:'datastore',
@@ -12,22 +12,22 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: 'storage',
         name: 'storage',
-        component: () => import('../views/storage.vue')
+        component:storage
       },
       {
         path: 'storage/buckets/:id',
         name: 'buckets',
-        component: () => import('../views/buckets.vue')
+        component: buckets
       },
       {
         path: 'storage/buckets/:id/:objectId',
         name: 'objects',
-        component: () => import('../views/objects.vue')
+        component: objects
       },
       {
         path: 'storage/buckets/:id/:objectId/:name',
         name: 'tags',
-        component: () => import('../views/tags.vue')
+        component: tags
       }
     ]
   }
