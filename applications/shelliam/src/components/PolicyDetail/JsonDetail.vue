@@ -1,5 +1,5 @@
 <template>
-    <div class="json-container" :style="style">
+    <div class="json-container">
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
@@ -80,6 +80,7 @@ const editorRef = ref()
 .json-container {
     display:flex;
     flex-direction: column;
+    height: calc(100vh - 380px);
     // margin: 0 30px;
 
     .panel {
