@@ -49,7 +49,7 @@
                     <el-table-column property="enabled" label="是否活跃" width="120" />
                     <el-table-column property="emailVerified" label="是否验证" width="120" />
                     <el-table-column label="注册时间" >
-                        <template #default="scope">{{ scope.row.createdTimestamp }}</template>
+                        <template #default="scope">{{ formatter(scope.row.createdTimestamp,"yyyy-MM-dd hh:mm:ss") }}</template>
                     </el-table-column>
                 </el-table>
             </div>
@@ -168,6 +168,31 @@ const remove = () => {
         console.log(error)
     }
 }
+
+const formatter = (thistime:any, fmt:string) => {
+      if (!thistime) return '--'
+      // const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      const isUTC = ""
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    }
 
 </script>
 
