@@ -15,7 +15,7 @@
           @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
       </el-submenu>
     </el-menu>
-    <!-- <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i> -->
+    <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i>
   </div>
 </template>
 
@@ -51,25 +51,7 @@ export default {
               title: '策略',
             }
           ]
-        },
-        // {
-        //   index: '2',
-        //   title: '访问监控',
-        //   menuItem: [
-        //     {
-        //       index: 'projectlist3',
-        //       title: '访问分析',
-        //     },
-        //     {
-        //       index: 'projectlist4',
-        //       title: '活动报告',
-        //     },
-        //     {
-        //       index: 'projectlist4',
-        //       title: '风险警报',
-        //     }
-        //   ]
-        // }
+        }
       ],
     };
   },
@@ -124,11 +106,10 @@ export default {
     }
   }
   .navMenu-icon {
-    margin-bottom: 20px;
+    bottom: 20px;
     position: absolute;
-    // color: #FF7900;
     font-size: 24px;
-    margin-left: 20px;
+    left: 20px;
     cursor: pointer;
   }
 

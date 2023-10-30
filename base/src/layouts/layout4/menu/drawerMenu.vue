@@ -14,76 +14,17 @@
       :before-close="handleClose">
       <div class="container">
         <div class="col">
-          <div class="category-item">
-            <div class="title ">首页</div>
+          <div class="category-item" v-for="category in categoryArray" :key="category.title">
+            <div class="title ">{{ category.title }}</div>
               <div class="products">
-                <div class="item " @click="clickdrawerMenu(false, '概览')">
+                <div class="item "  v-for="item in category.productArray" :key="item.title" @click="clickdrawerMenu(item.url)">
                   <div class="info">
                     <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name">概览</span>
+                    <span class="product-name">{{ item.title }}</span>
                   </div>
                   <i class="el-icon-right"></i>
                 </div>
               </div>
-          </div>
-          <div class="category-item">
-            <div class="title ">IAM</div>
-              <div class="products">
-                <div class="item">
-                  <div class="info">
-                    <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name"  @click="clickdrawerMenu(true, '工作空间列表')">工作空间列表</span>
-                  </div>
-                  <i class="el-icon-right"></i>
-                </div>
-                <div class="item " data-key="upload-and-download">
-                  <div class="info">
-                    <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name"  @click="clickdrawerMenu(true, '项目列表')">项目列表</span>
-                  </div>
-                  <i class="el-icon-right"></i>
-
-                </div>
-                <div class="item " data-key="upload-and-download">
-                  <div class="info">
-                    <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name" @click="clickdrawerMenu(true, '权限管理')">权限管理</span>
-                  </div>
-                  <i class="el-icon-right"></i>
-
-                </div>
-              </div>
-          </div>
-          <div class="category-item">
-            <div class="title ">数据中心</div>
-            <div class="products">
-              <div class="item " data-key="data-layer">
-                <div class="info">
-                  <i class="el-icon-first-aid-kit"></i>
-                  <span class="product-name" @click="clickdrawerMenu(true, '存储管理')">存储管理</span>
-                  </div>
-                  <i class="el-icon-right"></i>
-              </div>
-              <div class="item " data-key="data-dsd">
-                <div class="info">
-                  <i class="el-icon-first-aid-kit"></i>
-                  <span class="product-name">数据标签管理</span>
-                </div>
-                <i class="el-icon-right"></i>
-              </div>
-            </div>
-          </div>
-          <div class="category-item">
-            <div class="title ">算法管理</div>
-            <div class="products">
-              <div class="item " data-key="data-layer">
-                <div class="info">
-                  <i class="el-icon-first-aid-kit"></i>
-                  <span class="product-name" @click="clickdrawerMenu(true, '算法库研发')">算法库研发</span>
-                  </div>
-                  <i class="el-icon-right"></i>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -97,25 +38,49 @@ export default {
     return{
       drawer: false,
       direction: 'ltr',
+      categoryArray: [
+        {
+          title: '首页',
+          productArray: [{
+            title: '概览',
+            url: '/landing/landing'
+          }]
+        }, {
+          title: 'IAM',
+          productArray: [{
+            title: '工作空间列表',
+            url: '/landing/spaces'
+          }, {
+            title: '项目列表',
+            url: '/landing/projects'
+          }, {
+            title: '权限管理',
+            url: '/dmsshell/userlist'
+          }]
+        }, {
+          title: '数据中心',
+          productArray: [{
+            title: '存储管理',
+            url: '/datastore/storage'
+          }, {
+            title: '数据标签管理',
+            url: '/landing/landing'
+          }]
+        }, {
+          title: '算法管理',
+          productArray: [{
+            title: '算法库研发',
+            url: '/landing/landing'
+          }]
+        },
+      ]
     }
   },
   created(){
   },
   methods:{
-    clickdrawerMenu(showNavMenu, data) {
-      if (data === '权限管理') {
-        window.history.pushState(null,'',`/dmsshell/userlist`)
-      } else if(data === '存储管理') {
-        window.history.pushState(null,'',`/datastore/storage`)
-      } else if(data === '工作空间列表') {
-        window.history.pushState(null,'',`/landing/spaces`)
-      } else if(data === '项目列表') {
-        window.history.pushState(null,'',`/landing/projects`)
-      } else if(data === '算法库研发') {
-        window.history.pushState(null,'',`/landing/projects`)
-      } else {
-        window.history.pushState(null,'',`/landing/landing`)
-      }
+    clickdrawerMenu(url) {
+      window.history.pushState(null,'',url)
       this.drawer = false
     },
     handleClose() {
