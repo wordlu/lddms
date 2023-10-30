@@ -112,8 +112,22 @@ service.interceptors.response.use(
         }
       });
     }else if(res.error_code == 400){
+      if (res.error_message.indexOf('not allowed to enter the system')!=-1) {
+        res.error_message = '无权限进入此系统'
+      }
+
       MessageBox.alert(res.error_message.indexOf("for key 'email'")!=-1?'该账户邮箱存在重复注册，请联系管理员解决':res.error_message, '登录提示', {
-        confirmButtonText: '确定'
+        confirmButtonText: '确定',
+        callback: action => {
+          store.dispatch('operation/logout').then(() => {
+
+            // location.reload()
+            // resetTokenExpire = 0
+          })
+          if(process.env.NODE_ENV !== "development"){
+            location.href = keycloakInfo.logout
+          }
+        }
       });
     }else if(res.error_code == 409){
       MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {

@@ -11,6 +11,8 @@ import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import Layout3 from '@/layouts/layout3'
 import Layout4 from '@/layouts/layout4'
+import store from '@/store'
+import { Message } from "element-ui";
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
@@ -31,79 +33,7 @@ const state = {
   webConfigure:{},
   communication:'',
   microApp:[],
-  registerMicroApps:[ //修改子框架
-    {
-      name: "dm",
-      entry: "http://localhost:9527/DataCollection_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: "/DataCollection_FrontEnd",
-      props:{}
-    },
-    {
-      name: "ps",
-      entry: "http://localhost:9533",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "sm",
-      entry: "/Scene_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "kpi",
-      entry: "http://localhost:9566/Kpi_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: ["/kpi"],
-      props:{}
-    },
-    {
-      name: "pt",
-      entry: "/Perception_training_management/",
-      container: "#Appmicro",
-      activeRule: ["/pt"],
-      props:{}
-    },
-    {
-      name: "pm_cexun",
-      entry: "/cexun_pipeline_front_end/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "pm_common",
-      entry: "/common_pipeline_frontend/",
-      container: "#Appmicro",
-      type:'pipeline',
-      defaultRule:'/sm/pipelineManage',
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "version",
-      entry: "/Version_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: ["/project/versionManage"],
-      props:{}
-    },
-    {
-      name: "dailyReport",
-      entry: "http://localhost:9333/DailyReport_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "lable",//标注
-      entry: "http://localhost:9985/Labeling_Platform/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
+  registerMicroApps:[
     {
       name: "dmsshell",
       entry: "http://localhost:8080/apps/dmsshell",
@@ -114,109 +44,6 @@ const state = {
     {
       name: "landing",
       entry: "http://localhost:9081/apps/landing",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "dataSet",
-      entry: "http://localhost:9080/apps/dataSet",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "dataShow",
-      entry: "http://localhost:8083/apps/dataShow",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "sceneLibrary",
-      entry: "http://localhost:8084/apps/sceneLibrary",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "kpiManage",
-      entry: "http://localhost:8084/apps/kpiManage/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "preprocessed",
-      entry: "http://localhost:9085/apps/preprocessed/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "connector",
-      entry: "http://localhost:8085/apps/connector",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },{
-      name: "tagLibrary",
-      entry: "http://localhost:8086/apps/tagLibrary",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },{
-      // 算法感知评测
-      name: "scriptPerceptualEvaluation",
-      entry: "http://localhost:8087/apps/scriptPerceptualEvaluation",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      // 步骤列表
-      name: "stepList",
-      entry: "http://localhost:8088/apps/stepList/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      // 标注 人员管理
-      name: "manpowerSet",
-      entry: "http://localhost:8090/apps/manpowerSet",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      // 标注 項目配置
-      name: "projectConfig",
-      entry: "http://localhost:8089/apps/projectConfig",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      // 标注 数据集
-      name: "datasetStep",
-      entry: " http://localhost:8091/apps/datasetStep",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      // 标注 任务管理
-      name: "taskManage",
-      entry: "http://localhost:8092/apps/taskManage",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      // 标注 工效统计
-      name: "ergonomicStatistic",
-      entry: "http://localhost:8093/apps/ergonomicStatistic",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -310,7 +137,20 @@ const actions = {
         // Cookies.set('account', data.account, options)
         // Cookies.set('Token', data.token, options)
         // Cookies.set('roles', data.role_ids.join(','), options)
-        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        // const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
+        if(!currentAccess){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '该账号没有该系统的权限',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('该账号没有该系统的权限')
+        }
+        const currentRoles = currentAccess.roles.toString()
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', data.access_token, options)
@@ -352,7 +192,21 @@ const actions = {
         // Cookies.set('Token', data.token, options)
         // Cookies.set('roles', data.role_ids.join(','), options)
 
-        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        // const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
+        if(!currentAccess){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '该账号没有该系统的权限',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('该账号没有该系统的权限')
+        }
+        const currentRoles = currentAccess.roles.toString()
+        
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', data.access_token, options)
