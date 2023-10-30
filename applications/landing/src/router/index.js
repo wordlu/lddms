@@ -1,10 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import layout from '../layout'
-import projectList from '../views/project/projectlist'
-import projectInfo from '../views/projectInfo/info'
-import projectFlow from '../views/flow/index'
-import projectFlowHistory from '../views/flow/history'
-
+import landing from '../views/project/landing'
+import projects from '../views/project/projects'
+import spaces from '../views/project/spaces'
 const routerHistory = createWebHistory()
 
 const routes = [
@@ -14,24 +12,34 @@ const routes = [
     children:[
       {
         path: 'landing',
-        name: 'projectList',
-        component: projectList
+        name: 'landing',
+        component: landing
       },
       {
-        path: 'projectInfo/:id',
-        name: 'projectInfo',
-        component: projectInfo
+        path: 'projects',
+        name: 'projects',
+        component: projects
       },
       {
-        path: 'projectFlow/:id',
-        name: 'projectFlow',
-        component: projectFlow
-      },
-      {
-        path: 'projectFlowHistory/:id',
-        name: 'projectFlowHistory',
-        component: projectFlowHistory
+        path: 'spaces',
+        name: 'spaces',
+        component: spaces
       }
+      // {
+      //   path: 'projectInfo/:id',
+      //   name: 'projectInfo',
+      //   component: projectInfo
+      // },
+      // {
+      //   path: 'projectFlow/:id',
+      //   name: 'projectFlow',
+      //   component: projectFlow
+      // },
+      // {
+      //   path: 'projectFlowHistory/:id',
+      //   name: 'projectFlowHistory',
+      //   component: projectFlowHistory
+      // }
     ]
   },
 ]

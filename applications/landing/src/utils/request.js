@@ -7,7 +7,11 @@
   const service = axios.create({
     // baseurl: process.env.VUE_APP_BASE_API, // url = base url + request url
     withCredentials: true, // send cookies when cross-domain requests
-    timeout: 5000000 // request timeout
+    timeout: 5000000, // request timeout
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    },
+    baseURL:'http://dms.10.86.14.200.nip.io/api/shell/models',
   })
   service.interceptors.request.use( config => {
     let token =  Cookies.get('Token');

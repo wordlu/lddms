@@ -32,14 +32,14 @@
                 <div class="item">
                   <div class="info">
                     <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name">工作空间列表</span>
+                    <span class="product-name"  @click="clickdrawerMenu(true, '工作空间列表')">工作空间列表</span>
                   </div>
                   <i class="el-icon-right"></i>
                 </div>
                 <div class="item " data-key="upload-and-download">
                   <div class="info">
                     <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name">项目列表</span>
+                    <span class="product-name"  @click="clickdrawerMenu(true, '项目列表')">项目列表</span>
                   </div>
                   <i class="el-icon-right"></i>
 
@@ -95,6 +95,10 @@ export default {
         window.history.pushState(null,'',`/dmsshell/userlist`)
       } else if(data === '存储管理') {
         window.history.pushState(null,'',`/datastore/storage`)
+      } else if(data === '工作空间列表') {
+        window.history.pushState(null,'',`/landing/spaces`)
+      } else if(data === '项目列表') {
+        window.history.pushState(null,'',`/landing/projects`)
       } else {
         window.history.pushState(null,'',`/landing/landing`)
       }
