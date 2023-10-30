@@ -40,7 +40,7 @@ const store = {
       note:"前端数据库配置接口前缀"
     },
     {
-      prefix:"http://sso.10.86.14.200.nip.io/api/ld_front/micro_frontend",
+      prefix:`http://${window.server.ssoPrefix}/api/ld_front/micro_frontend`,
       alias:'ssoSystem',
       api:'ssoSystemApi',
       note:"sso前端数据库配置接口前缀"

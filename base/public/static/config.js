@@ -1,5 +1,6 @@
 window.server = {
   client_name:'shell',
-  client_id: 'b75a838696eff2702ddec0a4a29d2lddms',
-  keycloakInfoIp: 'http://keycloak.10.86.14.200.nip.io'
+  keycloakInfoIp: 'http://keycloak.10.86.14.200.nip.io',
+  domain: '.10.86.14.200.nip.io',
+  ssoPrefix: 'sso.10.86.14.200.nip.io',
 }
