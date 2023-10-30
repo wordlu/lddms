@@ -73,6 +73,18 @@
               </div>
             </div>
           </div>
+          <div class="category-item">
+            <div class="title ">算法管理</div>
+            <div class="products">
+              <div class="item " data-key="data-layer">
+                <div class="info">
+                  <i class="el-icon-first-aid-kit"></i>
+                  <span class="product-name" @click="clickdrawerMenu(true, '算法库研发')">算法库研发</span>
+                  </div>
+                  <i class="el-icon-right"></i>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </el-drawer>
@@ -99,10 +111,11 @@ export default {
         window.history.pushState(null,'',`/landing/spaces`)
       } else if(data === '项目列表') {
         window.history.pushState(null,'',`/landing/projects`)
+      } else if(data === '算法库研发') {
+        window.history.pushState(null,'',`/landing/projects`)
       } else {
         window.history.pushState(null,'',`/landing/landing`)
       }
-      // this.$emit('clickdrawerMenu', showNavMenu, data)
       this.drawer = false
     },
     handleClose() {
