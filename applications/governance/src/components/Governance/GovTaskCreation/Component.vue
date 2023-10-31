@@ -88,7 +88,7 @@ const cancel = () => {
     .form {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        border: 1px solid transparent;
         // display: flex;
         // flex-direction: row;
     }

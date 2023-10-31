@@ -78,7 +78,7 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        // border: 1px solid grey;
+        // border: 1px solid transparent;
     }
 
     .title-panel {
@@ -122,7 +122,7 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
     .summary {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        border: 1px solid transparent;
         display: flex;
         flex-direction: column;
     }

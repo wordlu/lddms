@@ -1,19 +1,31 @@
 <template>
-  <div id="dms-navMenu">
+  <div id="dms-navMenu" v-show="subMenu.length > 0">
     <!-- <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
       <el-menu-item v-for="(sub_item,sub_index) in subMenu" :key="sub_index" :index="sub_item.path" @click="setPath(sub_item)">{{generateTitle(sub_item.meta.title,sub_item.meta)}}</el-menu-item>
     </el-menu> -->
-    <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
-      <el-submenu v-for="(subMenuItem,sub_index) in subMenu" :key="sub_index"  :index="subMenuItem.index">
-        <template slot="title">
-          <i class="el-icon-location"></i>
-          <span slot="title">{{ subMenuItem.title }}</span>
-        </template>
+    <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse" :default-openeds="opends">
+      <template v-for="(subMenuItem,sub_index) in subMenu" >
+        <el-submenu :key="sub_index"  :index="subMenuItem.index" v-if="subMenuItem.type === 'elSubmenu'">
+          <template slot="title">
+            <i class="el-icon-s-order"></i>
+            <span slot="title">{{ subMenuItem.title }}</span>
+          </template>
+          <el-menu-item 
+            v-for="(subMenuItemData, subMenuIndex) in subMenuItem.menuItem" 
+            :key="subMenuIndex"  :index="subMenuItemData.index"  
+            @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
+        </el-submenu>
         <el-menu-item 
-          v-for="(subMenuItemData, subMenuIndex) in subMenuItem.menuItem" 
-          :key="subMenuIndex"  :index="subMenuItemData.index"  
-          @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
-      </el-submenu>
+            v-if="subMenuItem.type === 'elMenuItem'"
+            :key="sub_index"  :index="subMenuItem.index"
+            @click="setPath(subMenuItem)">
+            <template slot="title">
+              <i class="el-icon-s-order" style="color: #909399;"></i>
+              <span slot="title">{{ subMenuItem.title }}</span>
+            </template>
+        </el-menu-item>
+      </template>
+      
     </el-menu>
     <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i>
   </div>
@@ -33,10 +45,42 @@ export default {
     return {
       isCollapse: false,
       defaultActive:'',
-      subMenu: [
-        {
+      subMenu: [],
+      opends: ['1']
+    };
+  },
+  computed: {
+    ...mapGetters([
+      'menuList'
+    ])
+  },
+  watch:{
+    activeRouter(n,o){
+      this.getAllMenu()
+    }
+  },
+  created(){
+    this.defaultActive = this.$route.path
+    this.getAllMenu()
+  },
+  methods: {
+    setIsCollapse() {
+      this.isCollapse = !this.isCollapse
+    },
+    setPath(item){
+      console.log(this.defaultActive,'this.defaultActive')
+    },
+    getAllMenu() {
+      // const frontendArray = Cookies.get('frontendArray').split(',')
+      // // this.subMenu = this.menuList.map(it => it.children).flat()
+      // this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
+      
+      // @wodelu: TODO-菜单权限
+      if (window.location.pathname.indexOf('dmsshell') > -1) {
+        this.subMenu = [{
           index: '1',
           title: '访问管理',
+          type: 'elSubmenu',
           menuItem: [
             {
               index: '/dmsshell/userlist',
@@ -51,32 +95,24 @@ export default {
               title: '策略',
             }
           ]
-        }
-      ],
-    };
-  },
-  computed: {
-    ...mapGetters([
-      'menuList'
-    ])
-  },
-  created(){
-    // this.defaultActive = this.$route.path
-    // this.getAllMenu()
-    this.defaultActive = this.subMenu[0].menuItem[0].index
-    // window.history.pushState(null,'',`/project/projectlist`)
-  },
-  methods: {
-    setIsCollapse() {
-      this.isCollapse = !this.isCollapse
-    },
-    setPath(item){
-      console.log(this.defaultActive,'this.defaultActive')
-    },
-    getAllMenu() {
-      const frontendArray = Cookies.get('frontendArray').split(',')
-      // this.subMenu = this.menuList.map(it => it.children).flat()
-      this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
+        }]
+      } else if (window.location.pathname.indexOf('governance') > -1) {
+        this.subMenu = [{
+          index: '/governance/overview',
+          title: '简介',
+          type: 'elMenuItem',
+        },{
+          index: '/governance/tasks',
+          title: '治理任务',
+          type: 'elMenuItem',
+        },{
+          index: '/governance/proposals',
+          title: '治理方案',
+          type: 'elMenuItem',
+        }]
+      } else {
+        this.subMenu = []
+      }
     },
     handleOpen(key, keyPath) {
       console.log(key, keyPath);

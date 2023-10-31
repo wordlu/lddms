@@ -59,11 +59,11 @@
                     <el-table-column property="trigger" label="触发器" width="120" />
                     <el-table-column property="proposal" label="方案" width="120" />
                     <el-table-column property="status" label="状态" width="120" />
-                    <el-table-column label="开始时间" width="120">
-                        <template #default="scope">{{ scope.row.start }}</template>
+                    <el-table-column label="开始时间" >
+                        <template #default="scope">{{ formatter(scope.row.start, "yyyy-MM-dd hh:mm:ss") }}</template>
                     </el-table-column>
                     <el-table-column label="结束时间" >
-                        <template #default="scope">{{ scope.row.end }}</template>
+                        <template #default="scope">{{ formatter(scope.row.end, "yyyy-MM-dd hh:mm:ss") }}</template>
                     </el-table-column>
                 </el-table>
             </div>
@@ -74,6 +74,8 @@
 <script lang="ts" setup>
 import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue"
 import axios from "axios"
+import gostore from '@/services/governance-store'
+import { findAll } from '@/api/jsonApi'
 import  { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
 
@@ -126,23 +128,42 @@ onMounted(() => {
 
 const queryGovTasksData = (page: number) => {
     try {
-        data.value = [{
-            id: "LD12345678",
-            name: "alfred",
-            desc: "alfred test",
-            tags: ["a", "b"],
-            trigger: "trigger",
-            reason: "alfred test",
-            proposal: "proposal",
-            status: "success",
-            runId: "7890",
-            start: new Date,
-            end: new Date
-        }]
-
+      findAll('tasks',{}).then((res: any)=>{
+        gostore.reset()
+        gostore.sync(res.data)
+        data.value = gostore.findAll('tasks')
+        console.log(gostore.findAll('tasks'))
+      }).catch((err: any)=>{
+        console.log(err,'err')
+      })
     } catch (error) {
         console.log(error)
     }
+}
+
+const formatter = (thistime:any, fmt:string) => {
+  if (!thistime) return '--'
+  const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+  // const isUTC = ""
+  let $this = new Date(thistime)
+  let o = {
+    'M+': $this[`get${isUTC}Month`]() + 1,
+    'd+': $this[`get${isUTC}Date`](),
+    'h+': $this[`get${isUTC}Hours`](),
+    'm+': $this[`get${isUTC}Minutes`](),
+    's+': $this[`get${isUTC}Seconds`](),
+    'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+    'S': $this[`get${isUTC}Milliseconds`]()
+  }
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+  }
+  for (var k in o) {
+    if (new RegExp('(' + k + ')').test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+    }
+  }
+  return fmt
 }
 
 const change = () => {
@@ -179,7 +200,7 @@ const remove = () => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        border: 1px solid transparent;
     }
 
     .mid-panel {
@@ -246,7 +267,7 @@ const remove = () => {
     .list {
         // height: 100px;
         flex-grow: 1;
-        border: 1px solid gray;
+        border: 1px solid transparent;
 
         .list-panel {
             margin: 10px;

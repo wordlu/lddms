@@ -49,7 +49,7 @@ const url = ref("https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0j
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        border: 1px solid transparent;
     }
 
     .mid-panel {

@@ -23,7 +23,8 @@
       <!-- <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" /> -->
     <!-- </div> -->
     <div id="main">
-      <navMenu :activeRouter="activeRouter" v-if="showNavMenuGet()"></navMenu>
+      <!-- v-if="showNavMenuGet()" -->
+      <navMenu :activeRouter="activeRouter"></navMenu>
       <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
         <section id="Appmicro"></section>
         <router-view />
@@ -82,12 +83,12 @@ export default {
     this.account = Cookies.get('account');
   },
   methods:{
-    showNavMenuGet() {
-      if (window.location.pathname.indexOf('dmsshell') > -1) {
-        return true;
-      }
-      return false;
-    },
+    // showNavMenuGet() {
+    //   if (window.location.pathname.indexOf('dmsshell') > -1) {
+    //     return true;
+    //   }
+    //   return false;
+    // },
     clickAccount(){
       if(this.showDropdown){
         this.showDropdown = false

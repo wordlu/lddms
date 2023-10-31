@@ -74,7 +74,7 @@ const props = defineProps({
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        // border: 1px solid grey;
+        // border: 1px solid transparent;
     }
 
     .mid-panel {
@@ -122,7 +122,7 @@ const props = defineProps({
 
     .summary {
         margin-top: 15px;
-        border: 1px soild gray;
+        border: 1px soild transparent;
         display: flex;
         flex-direction: column;
     }
