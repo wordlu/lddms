@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
             <el-breadcrumb-item :to="{ path: '/dmsshell/policies' }">策略</el-breadcrumb-item>
             <el-breadcrumb-item>{{ policyDetails ? policyDetails.name : '' }}</el-breadcrumb-item>
        </el-breadcrumb>

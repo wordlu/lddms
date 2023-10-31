@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
             <el-breadcrumb-item>角色</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
@@ -9,7 +9,7 @@
                 <div class="info">
                     <div class="info-detail">
                         <b class="title">角色<span class="count">({{count}})</span></b>
-                        <p class="desc">IAM 角色是您可以创建的身份，该身份具有特定权限，凭证在短期内有效。角色可以由您信任的实体承担。</p>
+                        <p class="desc">系统管理 角色是您可以创建的身份，该身份具有特定权限，凭证在短期内有效。角色可以由您信任的实体承担。</p>
                     </div>
                     <div class="info-btn-group">
                         <el-button type="primary" class="info-btn" @click="create"  :icon="Plus">创建角色</el-button>

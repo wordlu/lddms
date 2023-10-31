@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">IAM</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
             <el-breadcrumb-item>用户</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
@@ -9,7 +9,7 @@
                 <div class="info">
                     <div class="info-detail">
                         <b class="title">用户<span class="count">({{count}})</span></b>
-                        <p class="desc">IAM 用户是具有长期凭证的身份，用于与账户中的 亮道科技 进行交互。</p>
+                        <p class="desc">系统管理 用户是具有长期凭证的身份，用于与账户中的 亮道科技 进行交互。</p>
                     </div>
                     <div class="info-btn-group">
                         <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建用户</el-button>
