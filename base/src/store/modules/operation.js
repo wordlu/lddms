@@ -35,6 +35,7 @@ const state = {
   microApp:[],
   registerMicroApps:[
     {
+      //权限管理
       name: "dmsshell",
       entry: "http://localhost:8080/apps/dmsshell",
       container: "#Appmicro",
@@ -42,6 +43,15 @@ const state = {
       props:{}
     },
     {
+      //治理集成
+      name: "governance",
+      entry: "http://localhost:8083/apps/governance",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      //概览
       name: "landing",
       entry: "http://localhost:9081/apps/landing",
       container: "#Appmicro",

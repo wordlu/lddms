@@ -65,6 +65,9 @@ export default {
           }, {
             title: '标签管理',
             url: '/landing/landing'
+          }, {
+            title: '治理集成',
+            url: '/governance/overview'
           }]
         }, {
           title: '算法/模型研发',
