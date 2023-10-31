@@ -55,7 +55,7 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 }
 
 const resetPasswordSubmit = (value:string) => {
-  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/password`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/password`
   const params = {
     "temporary": false,
     "password": value
@@ -106,7 +106,7 @@ const remove = () => {
     "Authorization": jsCookie.get('Token')
   }
   try {
-    axios.delete(`http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}`, {
+    axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
       headers: headers
     }).then((res) => {
       window.history.pushState(null,'',`/dmsshell/userlist`)
@@ -123,7 +123,7 @@ const getUserDetail = () => {
     "Ld-Project": window.server.client_name,
     "Authorization": jsCookie.get('Token')
   }
-  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}`, {headers}).then((res) => {
+  axios.get(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {headers}).then((res) => {
     userDetails.value = res.data.user_info
     console.log(userDetails)
   })

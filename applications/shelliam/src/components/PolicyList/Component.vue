@@ -119,7 +119,7 @@ const queryPolicyData = (page: number) => {
           "Ld-Project": window.server.client_name,
           "Authorization": jsCookie.get('Token')
         }
-        axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/policies", {
+        axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
           params: params, 
           headers: headers
         }).then((res) => {
@@ -161,7 +161,7 @@ const remove = () => {
       "Authorization": jsCookie.get('Token')
     }
     try {
-        axios.delete("http://sso.10.86.14.200.nip.io/api/access-policy/policies", {
+        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
             params: {
                 ids: ids.join(',')
             },

@@ -86,7 +86,7 @@ const creation = () => {
           "Ld-Project": window.server.client_name,
           "Authorization": jsCookie.get('Token')
         }
-        axios.post("http://sso.10.86.14.200.nip.io/api/access-policy/users", {
+        axios.post(`http://${window.server.ssoPrefix}/api/access-policy/users`, {
                 username: form.username,
                 email: form.email,
                 password: form.password

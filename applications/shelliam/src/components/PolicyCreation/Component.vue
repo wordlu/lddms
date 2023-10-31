@@ -95,11 +95,11 @@ const onsave = (edt: string) => {
           "description": policyDetails.value.description,
           "statements": JSON.parse(edt)
       }
-        axios.post("http://sso.10.86.14.200.nip.io/api/access-policy/policies", params, {
-                headers: headers
-            }).then((res) => {
-                window.history.pushState(null,'',`/dmsshell/policies`)
-            })
+      axios.post(`http://${window.server.ssoPrefix}/api/access-policy/policies`, params, {
+              headers: headers
+          }).then((res) => {
+              window.history.pushState(null,'',`/dmsshell/policies`)
+          })
     } catch (error) {
         console.log(error)
     }

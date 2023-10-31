@@ -144,7 +144,7 @@ const refreshData = () => {
 
 //删除权限
 const delPolicySubmit = () => {
-  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
   const params = {
     "role_id": query.roleId,
     "action": "unbond"
@@ -175,7 +175,7 @@ const delPolicySubmit = () => {
 
 //添加权限
 const addRoleSubmit = () => {
-  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/policies/${multipleAddPolicySelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleAddPolicySelection.value[0].id}/role-mappings/clients/${query.clientId}`
   const params = {
     "role_id": query.roleId,
     "action": "bond"
@@ -217,7 +217,7 @@ const getRolesPolicy = (page: number) => {
     offset: step.value * page,
     limit: step.value
   }
-  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
   axios.get(url, {
     params: params, 
     headers: headers
@@ -239,7 +239,7 @@ const getAllPolicy = (page:number) => {
     limit: step.value,
     name: search.value
   }
-  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/policies`, {
+  axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
     headers: headers,
     params: params
   }).then((res) => {

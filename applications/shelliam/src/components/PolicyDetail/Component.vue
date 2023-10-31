@@ -103,7 +103,7 @@ const onsave = (edt: string) => {
         "description": policyDetails.value.description,
         "statements": JSON.parse(edt)
     }
-      axios.put(`http://sso.10.86.14.200.nip.io/api/access-policy/policies/${route.params.id}`, params, {
+      axios.put(`http://${window.server.ssoPrefix}/api/access-policy/policies/${route.params.id}`, params, {
               headers: headers
           }).then((res) => {
               window.history.pushState(null,'',`/dmsshell/policies`)
@@ -121,7 +121,7 @@ const remove = () => {
       "Authorization": jsCookie.get('Token')
     }
     try {
-        axios.delete("http://sso.10.86.14.200.nip.io/api/access-policy/policies", {
+        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
             params: {
                 ids: route.params.id
             },
@@ -142,7 +142,7 @@ const getPolicyDetail = () => {
     "Ld-Project": window.server.client_name,
     "Authorization": jsCookie.get('Token')
   }
-  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/policies/${route.params.id}`, {headers}).then((res) => {
+  axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies/${route.params.id}`, {headers}).then((res) => {
     policyDetails.value = res.data
     text.value = JSON.stringify(res.data.statements)
   })

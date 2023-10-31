@@ -55,7 +55,7 @@ const remove = () => {
       "Authorization": jsCookie.get('Token')
     }
     try {
-        axios.delete(`http://sso.10.86.14.200.nip.io/api/access-policy/clients/${query.clientId}/roles`, {
+        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles`, {
           params: {
               ids: query.roleId
           },

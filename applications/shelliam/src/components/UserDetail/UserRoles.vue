@@ -146,7 +146,7 @@ const refreshData = () => {
 
 //删除角色
 const delRoleSubmit = () => {
-  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
   const params = {
     "role_id": `${multipleSelection.value[0].id}`,
     "action": "unbond"
@@ -177,7 +177,7 @@ const delRoleSubmit = () => {
 
 //添加角色
 const addRoleSubmit = () => {
-  const url = `http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleAddRoleSelection.value[0].clientDataId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleAddRoleSelection.value[0].clientDataId}`
   const params = {
     "role_id": `${multipleAddRoleSelection.value[0].id}`,
     "action": "bond"
@@ -214,7 +214,7 @@ const getUserRoles = () => {
     "Ld-Project": window.server.client_name,
     "Authorization": jsCookie.get('Token')
   }
-  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/users/${route.params.id}/roles`, {
+  axios.get(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/roles`, {
     headers: headers
   }).then((res) => {
     const rolesArr = res.data.filter((it:any) => it.roles && it.roles.length > 0)
@@ -238,7 +238,7 @@ const getAllRoles = () => {
     "Ld-Project": window.server.client_name,
     "Authorization": jsCookie.get('Token')
   }
-  axios.get(`http://sso.10.86.14.200.nip.io/api/access-policy/roles`, {
+  axios.get(`http://${window.server.ssoPrefix}/api/access-policy/roles`, {
     headers: headers
   }).then((res) => {
     const rolesArr = res.data.filter((it:any) => it.roles && it.roles.length > 0)

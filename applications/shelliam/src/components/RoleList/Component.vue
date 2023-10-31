@@ -132,7 +132,7 @@ const queryRoleData = (id: string) => {
           "Ld-Project": window.server.client_name,
           "Authorization": jsCookie.get('Token')
         }
-        axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/clients/" + id + "/roles" , {
+        axios.get(`http://${window.server.ssoPrefix}/api/access-policy/clients/` + id + "/roles" , {
           headers: headers
         }).then((res) => {
           data.value = res.data
@@ -163,7 +163,7 @@ const RefreshData = () => {
     "Ld-Project": window.server.client_name,
     "Authorization": jsCookie.get('Token')
   }
-  axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/clients", {
+  axios.get(`http://${window.server.ssoPrefix}/api/access-policy/clients`, {
     headers: headers
   }).then((res) => {
       options.value = res.data.map((x) => { return { id: x.id, value: x.clientId, label: x.clientId}})
@@ -187,7 +187,7 @@ const remove = () => {
     const ids = multipleSelection.value.map(x => x.id)
     const find = options.value.find(x => x.value == select.value)
     try {
-        axios.delete(`http://sso.10.86.14.200.nip.io/api/access-policy/clients/${find.id}/roles`, {
+        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/clients/${find.id}/roles`, {
           params: {
               ids: ids.join(',')
           },

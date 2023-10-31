@@ -70,7 +70,7 @@ onMounted(() => {
           "Ld-Project": window.server.client_name,
           "Authorization": jsCookie.get('Token')
         }
-        axios.get("http://sso.10.86.14.200.nip.io/api/access-policy/clients", {
+        axios.get(`http://${window.server.ssoPrefix}/api/access-policy/clients`, {
             params: {},
             headers: headers
           }).then((res) => {
@@ -104,7 +104,7 @@ const creation = () => {
           "Ld-Project": window.server.client_name,
           "Authorization": jsCookie.get('Token')
         }
-        axios.post("http://sso.10.86.14.200.nip.io/api/access-policy/clients/" + form.clientId + "/roles", {
+        axios.post(`http://${window.server.ssoPrefix}/api/access-policy/clients/` + form.clientId + "/roles", {
                 "name": form.name,
                 "description": form.description
             }, {
