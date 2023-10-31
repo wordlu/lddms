@@ -46,7 +46,7 @@ export default {
             url: '/landing/landing'
           }]
         }, {
-          title: 'IAM',
+          title: '系统管理',
           productArray: [{
             title: '工作空间列表',
             url: '/landing/spaces'
@@ -58,18 +58,18 @@ export default {
             url: '/dmsshell/userlist'
           }]
         }, {
-          title: '数据中心',
+          title: '数据治理',
           productArray: [{
             title: '存储管理',
             url: '/datastore/storage'
           }, {
-            title: '数据标签管理',
+            title: '标签管理',
             url: '/landing/landing'
           }]
         }, {
-          title: '算法管理',
+          title: '算法/模型研发',
           productArray: [{
-            title: '算法库研发',
+            title: '算法库',
             url: '/landing/landing'
           }]
         },
