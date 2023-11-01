@@ -68,7 +68,6 @@
 
 <script lang="ts" setup>
 import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue"
-import axios from "axios"
 import gostore from '@/services/governance-store'
 import { findAll } from '@/api/jsonApi'
 import  { ref, onMounted } from "vue"

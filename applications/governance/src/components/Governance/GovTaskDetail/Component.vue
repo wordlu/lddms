@@ -1,26 +1,30 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/governance/overview' }">治理集成</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/governance/tasks' }">治理任务</el-breadcrumb-item>
-            <el-breadcrumb-item>{{ $route.params.id }}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/tasks' }">治理任务</el-breadcrumb-item>
+            <el-breadcrumb-item>{{ taskDetails ? taskDetails.name : '' }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>{{ $route.params.id }}</b>
+                        <b>{{ taskDetails ? taskDetails.name : '' }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" >删除</el-button>
+                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="summary">
             <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
-                <el-tab-pane label="详情" name="detail"><TaskDetail></TaskDetail></el-tab-pane>
-                <el-tab-pane label="日志" name="log"><TaskLogs></TaskLogs></el-tab-pane>
+                <el-tab-pane label="详情" name="detail">
+                  <TaskDetail :details="taskDetails"></TaskDetail>
+                </el-tab-pane>
+                <el-tab-pane label="日志" name="log">
+                  <TaskLogs :details="logDetails"></TaskLogs>
+                </el-tab-pane>
             </el-tabs>
         </div>
     </div>
@@ -29,8 +33,11 @@
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref } from "vue"
+import gostore from '@/services/governance-store'
+import { findItem } from '@/api/jsonApi'
 import type { TabsPaneContext } from 'element-plus'
 import TaskDetail from "./TaskDetail.vue"
+import { useRoute } from 'vue-router'
 import TaskLogs from "./TaskLogs.vue"
 
 interface Row {
@@ -48,12 +55,26 @@ interface Row {
 }
 
 const activeName = ref<string>("detail")
-
+const route = useRoute();
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     console.log(tab, event)
     activeName.value = tab.paneName 
 }
 
+const taskDetails = ref<any>(null)
+const logDetails = ref<any>(null)
+
+
+const getTaskDetail = async () => {
+  const details = await findItem('tasks', route.params.id, {
+    "include":"logs",
+  })
+  const data = gostore.sync(details.data)
+  logDetails.value = data.logs[0]
+  delete data.logs
+  taskDetails.value = data
+}
+getTaskDetail()
 </script>
 
 <style lang="scss" scoped>
@@ -63,6 +84,12 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
   font-size: 32px;
   font-weight: 600;
 }
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
+}
+
 
 .container {
     display:flex;

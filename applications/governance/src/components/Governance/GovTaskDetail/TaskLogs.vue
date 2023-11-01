@@ -4,7 +4,7 @@
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>任务日志</b>
+                        <b>{{ details }}</b>
                     </div>
                     <div class="info-btn-group">
                         <!-- <el-button type="info" plain class="info-btn" >添加权限</el-button> -->
@@ -26,7 +26,8 @@ import  { ref } from "vue"
 import  { ArrowRight, Search } from "@element-plus/icons-vue" // eslint-disable-line
 
 const props = defineProps({
-    data: {}
+    data: {},
+    details: Array
 })
 
 // interface Row {

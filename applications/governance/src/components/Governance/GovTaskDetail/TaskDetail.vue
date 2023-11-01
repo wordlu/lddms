@@ -1,32 +1,33 @@
 <template>
-    <div class="container">
-        <div class="panel">
-            <div class="title-panel">
-                <div class="info">
-                    <div class="info-detail">
-                        <b>任务详情</b>
-                    </div>
-                    <div class="info-btn-group">
-                        <!-- <el-button type="info" plain class="info-btn" >添加权限</el-button> -->
-                        <!-- <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled">删除</el-button> -->
-                        <el-button type="info" plain class="info-btn" >刷新</el-button>
-                    </div>
-                </div>
-            </div>
-            <div class="mid-panel">
-                <!-- 抄AWS布局 将数据展示到详情页面中 -->
-            </div>
+  <div class="container">
+    <div class="panel">
+      <div class="title-panel">
+        <div class="info">
+          <div class="info-detail">
+            <b>{{ details }}</b>
+          </div>
+          <div class="info-btn-group">
+            <!-- <el-button type="info" plain class="info-btn" >添加权限</el-button> -->
+            <!-- <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled">删除</el-button> -->
+            <el-button type="info" plain class="info-btn">刷新</el-button>
+          </div>
         </div>
+      </div>
+      <div class="mid-panel">
+        <!-- 抄AWS布局 将数据展示到详情页面中 -->
+      </div>
     </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import  { ref } from "vue"
+import { ref } from "vue"
 // @ts-ignore 
-import  { ArrowRight, Search } from "@element-plus/icons-vue" // eslint-disable-line
+import { ArrowRight, Search } from "@element-plus/icons-vue" // eslint-disable-line
 
 const props = defineProps({
-    data: {}
+  data: {},
+  details: Object
 })
 
 // interface Row {
@@ -46,7 +47,7 @@ const props = defineProps({
 </script>
 
 <style lang="scss" scoped>
-.user-tabs > .el-tabs__content {
+.user-tabs>.el-tabs__content {
   padding: 32px;
   color: #6b778c;
   font-size: 32px;
@@ -54,75 +55,74 @@ const props = defineProps({
 }
 
 .ver-mid {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;    
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
 }
 
 .container {
-    display:flex;
-    flex-direction: column;
-    margin: 0 30px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 30px;
 
-    .bread-font {
-        font-weight: 700;
-    }
+  .bread-font {
+    font-weight: 700;
+  }
 
-    .panel {
-        margin-top: 15px;
-        flex-grow: 1;
-        // border: 1px solid transparent;
-    }
+  .panel {
+    margin-top: 15px;
+    flex-grow: 1;
+    // border: 1px solid transparent;
+  }
 
-    .mid-panel {
-        display:flex;
-        flex-direction: row;
-    }
+  .mid-panel {
+    display: flex;
+    flex-direction: row;
+  }
 
-    .title-panel {
-        // background-color: white;
-        display: flex;
-        flex-direction: row;
+  .title-panel {
+    // background-color: white;
+    display: flex;
+    flex-direction: row;
 
-        .info {
-            padding: 10px;
-            width: 100%;
-            display: flex;
-            flex-direction: row;
+    .info {
+      padding: 10px;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
 
-            .info-detail {
-                display: flex;
-                flex-direction: column;
-
-                b {
-                    display: flex;
-                }
-
-                p {
-                    font-weight: 400;
-                    margin-top: 2px;
-                }
-            }
-
-            .info-btn-group {
-                flex-grow: 1;
-                width: 100px;
-                display: flex;
-                flex-direction: row-reverse;
-
-                .info-btn {
-                    margin: 5px;
-                }
-            }
-        }
-    }
-
-    .summary {
-        margin-top: 15px;
-        border: 1px soild transparent;
+      .info-detail {
         display: flex;
         flex-direction: column;
-    }
-}
 
+        b {
+          display: flex;
+        }
+
+        p {
+          font-weight: 400;
+          margin-top: 2px;
+        }
+      }
+
+      .info-btn-group {
+        flex-grow: 1;
+        width: 100px;
+        display: flex;
+        flex-direction: row-reverse;
+
+        .info-btn {
+          margin: 5px;
+        }
+      }
+    }
+  }
+
+  .summary {
+    margin-top: 15px;
+    border: 1px soild transparent;
+    display: flex;
+    flex-direction: column;
+  }
+}
 </style>

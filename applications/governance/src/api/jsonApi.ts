@@ -12,8 +12,9 @@ export function findAll(module:string,data:any) {
   })
 }
 
-export function findItem(module:string,id:number) {
-  let url = `/${module}/${id}`
+export function findItem(module:string,id:number,data:any) {
+  let urlstr = `/${module}/${id}`
+  let url = setQuery(urlstr, data)
   return request({
     url: url,
     method: 'get',

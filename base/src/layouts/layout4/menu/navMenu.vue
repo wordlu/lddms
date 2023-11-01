@@ -7,7 +7,7 @@
       <template v-for="(subMenuItem,sub_index) in subMenu" >
         <el-submenu :key="sub_index"  :index="subMenuItem.index" v-if="subMenuItem.type === 'elSubmenu'">
           <template slot="title">
-            <i class="el-icon-s-order"></i>
+            <i class="el-icon-document"></i>
             <span slot="title">{{ subMenuItem.title }}</span>
           </template>
           <el-menu-item 
@@ -20,7 +20,7 @@
             :key="sub_index"  :index="subMenuItem.index"
             @click="setPath(subMenuItem)">
             <template slot="title">
-              <i class="el-icon-s-order" style="color: #909399;"></i>
+              <i class="el-icon-document" style="color: #909399;"></i>
               <span slot="title">{{ subMenuItem.title }}</span>
             </template>
         </el-menu-item>
@@ -108,6 +108,10 @@ export default {
         },{
           index: '/governance/proposals',
           title: '治理方案',
+          type: 'elMenuItem',
+        },{
+          index: '/governance/triggers',
+          title: '触发器',
           type: 'elMenuItem',
         }]
       } else {

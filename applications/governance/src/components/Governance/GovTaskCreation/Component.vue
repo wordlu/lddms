@@ -1,97 +1,146 @@
 <template>
-    <div class="container">
-        <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/grovernance/overview' }">治理集成</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/grovernance/tasks' }">治理任务</el-breadcrumb-item>
-            <el-breadcrumb-item>手动触发</el-breadcrumb-item>
-        </el-breadcrumb>
-        <el-form  ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-            <el-form-item label="方案">
-                <!-- 做下拉框 -->
-                <el-input v-model="form.proposal" />
-            </el-form-item>
-            <!-- 选择之后，把方案内容贴在这里 --> 
-            <el-form-item>
-                <el-button type="primary" @click="submitForm(formRef)">Create</el-button>
-                <el-button @click="cancel">Cancel</el-button>
-            </el-form-item>
-        </el-form>
-    </div>
+  <div class="container">
+    <el-breadcrumb :separator-icon="ArrowRight">
+      <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/tasks' }">治理任务</el-breadcrumb-item>
+      <el-breadcrumb-item>手动触发</el-breadcrumb-item>
+    </el-breadcrumb>
+    <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
+      <el-form-item label="任务名称">
+        <el-input v-model="form.name"  />
+      </el-form-item>
+      <el-form-item label="任务描述">
+        <el-input v-model="form.desc" />
+      </el-form-item>
+      <el-form-item label="方案">
+        <el-select @change="selectProposal" v-model="form.proposal" placeholder="请选择方案" style="width: 100%">
+          <el-option v-for="item in proposalArray" :key="item.id" :label="item.name" :value="item.id" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="方案内容">
+        <el-input
+          class="content"
+          v-model="textarea"
+          :rows="5"
+          disabled
+          placeholder="方案内容"
+        />
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
+        <el-button @click="cancel">取消</el-button>
+      </el-form-item>
+    </el-form>
+  </div>
 </template>
 
 <script lang="ts" setup>
 import axios from "axios"
-import  { ArrowRight } from "@element-plus/icons-vue"
-import  { ref, reactive } from "vue"
+import { ArrowRight } from "@element-plus/icons-vue"
+import { ref, reactive } from "vue"
+import gostore from '@/services/governance-store'
+import { findAll } from '@/api/jsonApi'
 import type { FormRules } from "element-plus"
 
 interface Row {
-    proposal: '',
+  proposal: '',
+  name: '',
+  desc: ''
 }
 
 const formRef = ref()
 // const formSize = ref('default')
 const form = reactive<Row>({
-    proposal: '',
+  proposal: '',
+  name: '',
+  desc: ''
 })
 
 const rules = reactive<FormRules<Row>>({
-    proposal: [
-        { required: true, message: 'Please input Activity name', trigger: 'blur' },
-        { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-    ],
+  proposal: [
+    { required: true, message: 'Please input Activity name', trigger: 'blur' },
+    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+  ],
 })
 
-const submitForm = async (formEl: any) => {
-    console.log(formEl)
-    if (!formEl) return
-    await formEl.validate((valid: any, fields: any) => {
-        if (valid) {
-            creation()
+const proposalArray = ref<any>([])
+const textarea = ref<any>(null)
 
-        } else {
-            console.log('error submit!', fields)
-        }
-    })
+const selectProposal = (val:any) => {
+  const data = proposalArray.value.find((it:any) => it.id === val)
+  textarea.value = JSON.stringify(data)
+}
+
+const submitForm = async (formEl: any) => {
+  console.log(formEl)
+  if (!formEl) return
+  await formEl.validate((valid: any, fields: any) => {
+    if (valid) {
+      creation()
+
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
 }
 
 const creation = () => {
-    try {
+  try {
 
-    } catch (error) {
-        console.log(error)
-    }
+  } catch (error) {
+    console.log(error)
+  }
 }
 
 const cancel = () => {
-    window.location = "/userlist"
+  window.history.pushState(null, '', `/governance/tasks`)
 }
+
+const queryGovTasksData = () => {
+  try {
+    findAll('proposals', {}).then((res: any) => {
+      gostore.reset()
+      gostore.sync(res.data)
+      proposalArray.value = gostore.findAll('proposals')
+    }).catch((err: any) => {
+      console.log(err, 'err')
+    })
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+queryGovTasksData()
 
 </script>
 
 <style lang="scss" scoped>
 .ver-mid {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;    
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .container {
-    display:flex;
-    flex-direction: column;
-    margin: 0 30px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 30px;
 
-    .bread-font {
-        font-weight: 700;
-    }
+  .bread-font {
+    font-weight: 700;
+  }
 
-    .form {
-        margin-top: 15px;
-        flex-grow: 1;
-        border: 1px solid transparent;
-        // display: flex;
-        // flex-direction: row;
-    }
+  .form {
+    margin-top: 15px;
+    flex-grow: 1;
+    border: 1px solid transparent;
+    // display: flex;
+    // flex-direction: row;
+  }
 }
-
 </style>
