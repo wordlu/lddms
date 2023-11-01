@@ -1,20 +1,17 @@
 <template>
   <div class="container">
     <div class="panel">
-      <div class="title-panel">
-        <div class="info">
-          <div class="info-detail">
-            <b>{{ details }}</b>
-          </div>
-          <div class="info-btn-group">
-            <!-- <el-button type="info" plain class="info-btn" >添加权限</el-button> -->
-            <!-- <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled">删除</el-button> -->
-            <el-button type="info" plain class="info-btn">刷新</el-button>
-          </div>
-        </div>
-      </div>
       <div class="mid-panel">
-        <!-- 抄AWS布局 将数据展示到详情页面中 -->
+        <el-descriptions title="任务详情">
+          <el-descriptions-item label="ID:">{{getDetailValue('id')}}</el-descriptions-item>
+          <el-descriptions-item label="任务名称:">{{getDetailValue('name')}}</el-descriptions-item>
+          <el-descriptions-item label="任务描述：">{{getDetailValue('desc')}}</el-descriptions-item>
+          <el-descriptions-item label="类型：">{{getDetailValue('cat')}}</el-descriptions-item>
+          <el-descriptions-item label="状态：">{{getDetailValue('status')}}</el-descriptions-item>
+          <el-descriptions-item label="创建时间：">{{formatter(getDetailValue('created'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
+          <el-descriptions-item label="开始时间：">{{formatter(getDetailValue('start'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
+          <el-descriptions-item label="结束时间：">{{formatter(getDetailValue('end'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
+        </el-descriptions>
       </div>
     </div>
   </div>
@@ -27,9 +24,37 @@ import { ArrowRight, Search } from "@element-plus/icons-vue" // eslint-disable-l
 
 const props = defineProps({
   data: {},
-  details: Object
+  details: {}
 })
 
+const getDetailValue = (val:any) => {
+  return props.details ? props.details[val] : ''
+}
+
+const formatter = (thistime: any, fmt: string) => {
+  if (!thistime) return '--'
+  const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+  // const isUTC = ""
+  let $this = new Date(thistime)
+  let o = {
+    'M+': $this[`get${isUTC}Month`]() + 1,
+    'd+': $this[`get${isUTC}Date`](),
+    'h+': $this[`get${isUTC}Hours`](),
+    'm+': $this[`get${isUTC}Minutes`](),
+    's+': $this[`get${isUTC}Seconds`](),
+    'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+    'S': $this[`get${isUTC}Milliseconds`]()
+  }
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+  }
+  for (var k in o) {
+    if (new RegExp('(' + k + ')').test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+    }
+  }
+  return fmt
+}
 // interface Row {
 //     id: string,
 //     name: string,
@@ -52,6 +77,11 @@ const props = defineProps({
   color: #6b778c;
   font-size: 32px;
   font-weight: 600;
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .ver-mid {

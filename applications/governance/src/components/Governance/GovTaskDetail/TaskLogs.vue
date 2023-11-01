@@ -7,9 +7,7 @@
                         <b>{{ details }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <!-- <el-button type="info" plain class="info-btn" >添加权限</el-button> -->
-                        <!-- <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled">删除</el-button> -->
-                        <el-button type="info" plain class="info-btn" >刷新</el-button>
+                        <!-- <el-button type="info" plain class="info-btn" >刷新</el-button> -->
                     </div>
                 </div>
             </div>

@@ -1,27 +1,33 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/governance/overview' }">治理集成</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/governance/proposals' }">治理方案</el-breadcrumb-item>
-            <el-breadcrumb-item>{{ $route.params.id }}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/proposals' }">治理方案</el-breadcrumb-item>
+            <el-breadcrumb-item>{{ proposalDetails ? proposalDetails.name : '' }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>{{ $route.params.id }}</b>
+                        <b>{{ proposalDetails ? proposalDetails.name : '' }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" >删除</el-button>
+                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="summary">
             <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
-                <el-tab-pane label="输入" name="input"><DsInput></DsInput></el-tab-pane>
-                <el-tab-pane label="治理详情" name="governance"><ProposalDetail></ProposalDetail></el-tab-pane>
-                <el-tab-pane label="输出" name="output"><DsOutput></DsOutput></el-tab-pane>
+                <el-tab-pane label="输入" name="input">
+                  <DsInput :details="proposalDetails"></DsInput>
+                </el-tab-pane>
+                <el-tab-pane label="治理详情" name="governance">
+                  <ProposalDetail :details="proposalDetails"></ProposalDetail>
+                </el-tab-pane>
+                <el-tab-pane label="输出" name="output">
+                  <DsOutput :details="proposalDetails"></DsOutput>
+                </el-tab-pane>
             </el-tabs>
         </div>
     </div>
@@ -31,8 +37,11 @@
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref } from "vue"
 import type { TabsPaneContext } from 'element-plus'
+import gostore from '@/services/governance-store'
+import { findItem } from '@/api/jsonApi'
 import DsInput from "./Input.vue"
 import DsOutput from "./Output.vue"
+import { useRoute } from 'vue-router'
 import ProposalDetail from "./ProposalDetail.vue"
 
 interface Row {
@@ -49,12 +58,20 @@ interface Row {
     end: Date                   // 结束执行时间
 }
 
+const proposalDetails = ref<any>(null)
 const activeName = ref<string>("input")
-
+const route = useRoute();
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     console.log(tab, event)
     activeName.value = tab.paneName 
 }
+
+const getProposalDetail = async () => {
+  const details = await findItem('proposals', route.params.id, {})
+  const data = gostore.sync(details.data)
+  proposalDetails.value = data
+}
+getProposalDetail()
 
 </script>
 

@@ -70,7 +70,7 @@ const getTaskDetail = async () => {
     "include":"logs",
   })
   const data = gostore.sync(details.data)
-  logDetails.value = data.logs[0]
+  logDetails.value = data.logs
   delete data.logs
   taskDetails.value = data
 }

@@ -41,13 +41,13 @@
             </template>
           </el-table-column>
           <el-table-column property="desc" label="任务描述" width="300" />
-          <el-table-column label="任务标签" width="300">
+          <!-- <el-table-column label="任务标签" width="300">
             <template #default="scope">
               <el-button v-for="tag in scope.row.tags" link :key="tag">{{ tag }}</el-button>
             </template>
-          </el-table-column>
-          <el-table-column property="trigger" label="触发器" width="120" />
-          <el-table-column property="proposal" label="方案" width="120" />
+          </el-table-column> -->
+          <el-table-column property="trigger-id" label="触发器" width="120" />
+          <el-table-column property="proposal-id" label="方案" width="120" />
           <el-table-column property="status" label="状态" width="120" />
           <el-table-column label="开始时间">
             <template #default="scope">{{ formatter(scope.row.start, "yyyy-MM-dd hh:mm:ss") }}</template>

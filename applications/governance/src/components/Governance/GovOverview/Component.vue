@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/governance/overview' }">治理集成</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
             <el-breadcrumb-item>简介</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">

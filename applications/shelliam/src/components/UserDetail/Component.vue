@@ -165,6 +165,11 @@ getUserDetail()
         // border: 1px solid grey;
     }
 
+    .mid-panel {
+      display: flex;
+      flex-direction: row;
+    }
+
     .title-panel {
         // background-color: white;
         display: flex;

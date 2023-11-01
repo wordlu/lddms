@@ -2,8 +2,8 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/governance/overview' }">治理集成</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/dmsshell/governance/triggers' }">触发器</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/triggers' }">触发器</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
@@ -101,7 +101,7 @@ const handleSelectionChange = (val: Row[]) => {
 
 const rowClicked = (row: Row) => {
   console.log(row)
-  // window.location = "/dmsshell/governance/trigger/" + row.name
+  // window.location = "/governance/trigger/" + row.name
   // 触发器不需要详情
   // 触发器只展示，不做任何实际功能
 }
