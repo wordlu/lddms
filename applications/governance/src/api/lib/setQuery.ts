@@ -45,7 +45,7 @@ function setValue(value:any,item:any){
     return value[1]
   }else{
     if(isNaN(value) && value.indexOf(',') !== -1){
-      let params = value.split(',')
+      const params = value.split(',')
       let str;
       for(let i=0;i<params.length;i++){
         if(i==0){

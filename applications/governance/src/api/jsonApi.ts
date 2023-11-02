@@ -2,7 +2,7 @@ import request from '../utils/request'
 import { setQuery } from "./lib/setQuery"
 
 export function findAll(module:string,data:any) {
-  let url = setQuery(module,data)
+  const url = setQuery(module,data)
   return request({
     url: url,
     method: 'get',
@@ -13,8 +13,8 @@ export function findAll(module:string,data:any) {
 }
 
 export function findItem(module:string,id:number,data:any) {
-  let urlstr = `/${module}/${id}`
-  let url = setQuery(urlstr, data)
+  const urlstr = `/${module}/${id}`
+  const url = setQuery(urlstr, data)
   return request({
     url: url,
     method: 'get',

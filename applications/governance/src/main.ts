@@ -30,7 +30,7 @@ if (!(window as any).__POWERED_BY_QIANKUN__) {
 
 export async function bootstrap(props:any) {
   console.log('[vue] vue app bootstraped');
-};
+}
 
 // to do
 export async function mount(props:any) {
