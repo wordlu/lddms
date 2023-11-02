@@ -10,7 +10,7 @@ const request = axios.create({
 })
 
 request.interceptors.request.use( config => {
-  let token = `Bearer ${jsCookie.get('access_token')}`;
+  let token = `Bearer ${jsCookie.get('Token')}`;
   //set token and language
   if(token){
     // token

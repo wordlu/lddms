@@ -33,7 +33,7 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="id" label="ID" width="120" />
+          <el-table-column property="id" label="ID" width="150" />
           <el-table-column property="name" label="任务名">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{

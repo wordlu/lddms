@@ -39,7 +39,9 @@ import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
 import gostore from '@/services/governance-store'
-import { findAll } from '@/api/jsonApi'
+import { findAll, funcGovernanceTask } from '@/api/jsonApi'
+import jsCookie from 'js-cookie'
+import { ElMessage } from 'element-plus'
 import type { FormRules } from "element-plus"
 
 interface Row {
@@ -58,8 +60,7 @@ const form = reactive<Row>({
 
 const rules = reactive<FormRules<Row>>({
   proposal: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+    { required: true, message: '请选择方案', trigger: 'blur' },
   ],
 })
 
@@ -77,7 +78,6 @@ const submitForm = async (formEl: any) => {
   await formEl.validate((valid: any, fields: any) => {
     if (valid) {
       creation()
-
     } else {
       console.log('error submit!', fields)
     }
@@ -86,7 +86,25 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
   try {
-
+    const params = {
+      "proposal-id": form.proposal,
+      "cat": "手动",
+      "name": form.name,
+      "desc": form.desc
+    }
+    funcGovernanceTask(params).then((res) => {
+      ElMessage({
+        message: '手动触发任务成功',
+        type: 'success',
+      })
+      window.history.pushState(null,'',`/governance/tasks`)
+    }).catch(err => {
+      const {response: {data: {errorMessage}}} = err
+      ElMessage({
+        message: errorMessage ? errorMessage : '添加失败',
+        type: 'error',
+      })
+    })
   } catch (error) {
     console.log(error)
   }

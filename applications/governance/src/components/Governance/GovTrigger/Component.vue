@@ -3,33 +3,29 @@
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/governance/triggers' }">触发器</el-breadcrumb-item>
+      <el-breadcrumb-item>触发器</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b>Triggers({{ count }})</b>
+            <b class="title">触发器<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
             <el-button type="info" plain class="info-btn">刷新</el-button>
-            <el-button type="primary" class="info-btn">创建触发器</el-button>
+            <!-- <el-button type="primary" class="info-btn">创建触发器</el-button> -->
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" @change="change">
-          <template #prepend>
-            <el-button :icon="Search" />
-          </template>
-        </el-input>
+        <el-input v-model="search" class="search-bar" placeholder="搜索触发器名称" @change="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
-            <el-button type="primary" :icon="ArrowRightBold" @click="nextPage" />
+            <el-button type="text" :icon="ArrowRightBold" @click="nextPage" />
           </div>
           <el-text size="large">{{ current }}</el-text>
           <div class="ver-mid">
-            <el-button type="primary" :icon="ArrowLeftBold" @click="prevPage" />
+            <el-button type="text" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
         </div>
       </div>
@@ -40,12 +36,9 @@
           <el-table-column type="selection" width="55" />
           <el-table-column property="id" label="ID" width="150" />
           <el-table-column property="name" label="触发器名" width="150">
-            <template #default="scope">
-              <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
-            </template>
           </el-table-column>
           <el-table-column property="desc" label="描述" />
-          <el-table-column property="cat" label="类型" width="120" />
+          <el-table-column property="cat" label="类型" />
           <el-table-column label="创建时间">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
@@ -99,13 +92,6 @@ const handleSelectionChange = (val: Row[]) => {
   else isDeleteBtnDisabled.value = false
 }
 
-const rowClicked = (row: Row) => {
-  console.log(row)
-  // window.location = "/governance/trigger/" + row.name
-  // 触发器不需要详情
-  // 触发器只展示，不做任何实际功能
-}
-
 onMounted(() => {
   queryGovTasksData(current.value)
 })
@@ -116,7 +102,7 @@ const queryGovTasksData = (page: number) => {
       gostore.reset()
       gostore.sync(res.data)
       data.value = gostore.findAll('triggers')
-      console.log(gostore.findAll('triggers'))
+      count.value = res.data.meta.count
     }).catch((err: any) => {
       console.log(err, 'err')
     })
@@ -203,6 +189,10 @@ const remove = () => {
       flex-direction: row-reverse;
       margin: 0 15px;
 
+      .el-button--text {
+        color: #FF7900;
+      }
+
       button {
         margin: 0 15px
       }
@@ -224,6 +214,20 @@ const remove = () => {
         display: flex;
         flex-direction: column;
 
+        .title {
+          padding: 4px 0;
+        }
+
+        .count {
+          color: #687078;
+          margin-left: 4px;
+        }
+
+        .desc {
+          color: #545b64;
+          font-size: 12px;
+        }
+
         b {
           display: flex;
         }
@@ -239,6 +243,11 @@ const remove = () => {
         width: 100px;
         display: flex;
         flex-direction: row-reverse;
+
+        .el-button--primary {
+          background: #FF7900;
+          border: none;
+        }
 
         .info-btn {
           margin: 5px;
