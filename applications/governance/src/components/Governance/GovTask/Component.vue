@@ -22,7 +22,7 @@
           <div class="ver-mid">
             <el-button type="text" :icon="ArrowRightBold" @click="nextPage" />
           </div>
-          <el-text size="large">{{ current }}</el-text>
+          <el-text size="large">{{ current+1 }}</el-text>
           <div class="ver-mid">
             <el-button type="text" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
@@ -83,9 +83,9 @@ interface Row {
 }
 
 const count = ref(0)
-const step = ref(15)
+const step = ref(10)
 const search = ref('')
-const current = ref(1)
+const current = ref(0)
 const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
@@ -120,11 +120,17 @@ const trigger = () => {
 
 const queryGovTasksData = (page: number) => {
   try {
-    findAll('tasks', {}).then((res: any) => {
+    const params = {
+        offset: step.value * page,
+        limit: step.value,
+        name: search.value
+    }
+    findAll('tasks', params).then((res: any) => {
       gostore.reset()
       gostore.sync(res.data)
       data.value = gostore.findAll('tasks')
       count.value = res.data.meta.count
+      current.value = page
     }).catch((err: any) => {
       console.log(err, 'err')
     })

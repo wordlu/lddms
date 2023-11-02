@@ -24,7 +24,7 @@
                     <div class="ver-mid">
                         <el-button type="text" :icon="ArrowRightBold"  @click="nextPage"/>
                     </div>
-                    <el-text size="large">{{ current }}</el-text>
+                    <el-text size="large">{{ current+1 }}</el-text>
                     <div class="ver-mid">
                         <el-button type="text" :icon="ArrowLeftBold"  @click="prevPage"/>
                     </div>
