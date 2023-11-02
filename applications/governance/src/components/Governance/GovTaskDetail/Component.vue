@@ -12,7 +12,7 @@
                         <b>{{ taskDetails ? taskDetails.name : '' }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
+                        <!-- <el-button type="primary" class="info-btn" @click="remove">删除</el-button> -->
                     </div>
                 </div>
             </div>
@@ -23,7 +23,7 @@
                   <TaskDetail :details="taskDetails"></TaskDetail>
                 </el-tab-pane>
                 <el-tab-pane label="日志" name="log">
-                  <TaskLogs :details="taskDetails"></TaskLogs>
+                  <TaskLogs ref="taskLogs" :details="taskDetails ? taskDetails.steps : []"></TaskLogs>
                 </el-tab-pane>
             </el-tabs>
         </div>
@@ -57,10 +57,14 @@ interface Row {
 const activeName = ref<any>("detail")
 const route = useRoute();
 const taskDetails = ref<any>(null)
+const taskLogs = ref(null)
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     console.log(tab, event)
-    activeName.value = tab.paneName 
+    activeName.value = tab.paneName
+    if (activeName.value === 'log') {
+      taskLogs.value && taskLogs.value.getLogs('')
+    }
 }
 const getTaskDetail = async () => {
   const details = await findItem('tasks', route.params.id, {})

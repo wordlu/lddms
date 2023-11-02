@@ -11,8 +11,9 @@
                 </div>
             </div>
             <div class="mid-panel">
-                <el-tabs v-model="activeTab" class="log-tabs" @tab-click="handleClick">
-                    <el-tab-pane class="log-tab-pane" :label="item.name" :name="item.name" v-for="item in getLogNames()" :key="item.name">
+                <div v-if="!props.details || props.details.length === 0" style="width: 100%;">暂无日志</div>
+                <el-tabs v-model="activeTab" class="log-tabs" @tab-click="handleClick" v-else>
+                    <el-tab-pane class="log-tab-pane" :label="item.name" :name="item.name" v-for="item in props.details" :key="item.name">
                       <historyLog :data="logData" />
                     </el-tab-pane>
                 </el-tabs>
@@ -24,8 +25,9 @@
 <script lang="ts" setup>
 import type { TabsPaneContext } from 'element-plus'
 import historyLog from './historyLog.vue'
+import { useRoute } from 'vue-router'
 import { funcGovernanceLog } from '@/api/api'
-import  { ref } from "vue"
+import  { ref, onMounted } from "vue"
 
 const props = defineProps({
     data: {},
@@ -34,6 +36,7 @@ const props = defineProps({
 
 const activeTab = ref<any>('')
 const logData = ref<any>(null)
+const route = useRoute();
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     console.log(tab, event)
@@ -41,23 +44,24 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
     getLogs(tab.paneName)
 }
 
-const getLogNames = () => {
-  const steps = props.details ? props.details.steps : []
-  return steps ? steps : []
-}
-
 const getLogs = (name:any) => {
-  const names = getLogNames()
-  let nameval = name ? name : names[0]['name']
-  if(!nameval) return;
+  let nameval = name
+  if(!nameval && props.details) {
+    nameval = props.details[0]['name']
+    activeTab.value = nameval
+  }
   const parmas = {
-    task_id: props.details ? props.details.id : '',
+    task_id: route.params.id,
     step_name: nameval
   }
   funcGovernanceLog(parmas).then((res:any) => {
     logData.value = res.data.data.log_content
   })
 }
+
+defineExpose({
+  getLogs
+});
 
 </script>
 

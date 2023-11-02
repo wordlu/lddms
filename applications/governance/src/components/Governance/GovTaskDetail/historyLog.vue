@@ -39,6 +39,7 @@ export default {
     font-size: 16px;
     line-height: 32px;
     color: #000000;
+    text-align: left;
   }
 }
 </style>

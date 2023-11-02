@@ -12,7 +12,7 @@
                         <b>{{ proposalDetails ? proposalDetails.name : '' }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
+                        <!-- <el-button type="primary" class="info-btn" @click="remove">删除</el-button> -->
                     </div>
                 </div>
             </div>

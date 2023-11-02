@@ -81,7 +81,6 @@ const rules = reactive<FormRules<Row>>({
 })
 
 const proposalArray = ref<any>([])
-const textarea = ref<any>(null)
 
 const selectProposal = (val:any) => {
   const data = proposalArray.value.find((it:any) => it.id === val)
