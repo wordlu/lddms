@@ -60,7 +60,6 @@ const taskDetails = ref<any>(null)
 const taskLogs = ref(null)
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
-    console.log(tab, event)
     activeName.value = tab.paneName
     if (activeName.value === 'log') {
       taskLogs.value && taskLogs.value.getLogs('')

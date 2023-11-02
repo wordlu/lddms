@@ -20,11 +20,11 @@
         <el-input v-model="search" class="search-bar" placeholder="搜索任务名称" @change="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
-            <el-button type="text" :icon="ArrowRightBold" @click="nextPage" />
+            <el-button type="text" :disabled="current+1 >= currentmax"  :icon="ArrowRightBold" @click="nextPage" />
           </div>
           <el-text size="large">{{ current+1 }}</el-text>
           <div class="ver-mid">
-            <el-button type="text" :icon="ArrowLeftBold" @click="prevPage" />
+            <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
         </div>
       </div>
@@ -86,6 +86,7 @@ const count = ref(0)
 const step = ref(10)
 const search = ref('')
 const current = ref(0)
+const currentmax = ref(0)
 const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
@@ -123,7 +124,7 @@ const queryGovTasksData = (page: number) => {
     const params = {
         offset: step.value * page,
         limit: step.value,
-        name: search.value
+        'filter[name][fuzzy-match]': search.value
     }
     findAll('tasks', params).then((res: any) => {
       gostore.reset()
@@ -131,6 +132,7 @@ const queryGovTasksData = (page: number) => {
       data.value = gostore.findAll('tasks')
       count.value = res.data.meta.count
       current.value = page
+      currentmax.value = Math.ceil(count.value / step.value)
     }).catch((err: any) => {
       console.log(err, 'err')
     })
@@ -219,6 +221,10 @@ const remove = () => {
 
       .el-button--text {
         color: #FF7900;
+      }
+
+      .el-button--text.is-disabled {
+        color: rgba(255, 121, 0, 0.4);
       }
 
 
