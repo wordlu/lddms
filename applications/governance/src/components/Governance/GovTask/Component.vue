@@ -20,9 +20,9 @@
         <el-input v-model="search" class="search-bar" placeholder="搜索任务名称" @change="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
-            <el-button type="text" :disabled="current+1 >= currentmax"  :icon="ArrowRightBold" @click="nextPage" />
+            <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
           </div>
-          <el-text size="large">{{ current+1 }}</el-text>
+          <el-text size="large">{{ current + 1 }}</el-text>
           <div class="ver-mid">
             <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
@@ -85,7 +85,7 @@ interface Row {
 const count = ref(0)
 const step = ref(10)
 const search = ref('')
-const current = ref(0)
+const current = ref(1)
 const currentmax = ref(0)
 const data = ref<Row[]>([])
 
@@ -108,7 +108,7 @@ const handleSelectionChange = (val: Row[]) => {
 }
 
 const rowClicked = (row: Row) => {
-  window.history.pushState(null,'',`/governance/task/${row.id}`)
+  window.history.pushState(null, '', `/governance/task/${row.id}`)
 }
 
 onMounted(() => {
@@ -116,15 +116,15 @@ onMounted(() => {
 })
 
 const trigger = () => {
-  window.history.pushState(null,'',`/governance/taskcreation`)
+  window.history.pushState(null, '', `/governance/taskcreation`)
 }
 
 const queryGovTasksData = (page: number) => {
   try {
     const params = {
-        offset: step.value * page,
-        limit: step.value,
-        'filter[name][fuzzy-match]': search.value
+      offset: step.value * page,
+      limit: step.value,
+      'filter[name][fuzzy-match]': search.value
     }
     findAll('tasks', params).then((res: any) => {
       gostore.reset()

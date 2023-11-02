@@ -20,11 +20,11 @@
         <el-input v-model="search" class="search-bar" placeholder="搜索方案名称" @change="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
-            <el-button type="text" :icon="ArrowRightBold" @click="nextPage" />
+            <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
           </div>
-          <el-text size="large">{{ current }}</el-text>
+          <el-text size="large">{{ current + 1 }}</el-text>
           <div class="ver-mid">
-            <el-button type="text" :icon="ArrowLeftBold" @click="prevPage" />
+            <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
         </div>
       </div>
@@ -33,7 +33,7 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="id" label="ID"/>
+          <el-table-column property="id" label="ID" />
           <el-table-column property="name" label="方案名">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{
@@ -76,9 +76,10 @@ interface Row {
 }
 
 const count = ref(0)
-const step = ref(15)
+const step = ref(10)
 const search = ref('')
-const current = ref(1)
+const current = ref(0)
+const currentmax = ref(0)
 const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
@@ -109,11 +110,18 @@ onMounted(() => {
 
 const queryGovTasksData = (page: number) => {
   try {
-    findAll('proposals', {}).then((res: any) => {
+    const params = {
+      offset: step.value * page,
+      limit: step.value,
+      'filter[name][fuzzy-match]': search.value
+    }
+    findAll('proposals', params).then((res: any) => {
       gostore.reset()
       gostore.sync(res.data)
       data.value = gostore.findAll('proposals')
       count.value = res.data.meta.count
+      current.value = page
+      currentmax.value = Math.ceil(count.value / step.value)
     }).catch((err: any) => {
       console.log(err, 'err')
     })

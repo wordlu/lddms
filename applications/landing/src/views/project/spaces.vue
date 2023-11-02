@@ -8,7 +8,7 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg"/>
-            <span class="list-header-title">项目列表</span>
+            <span class="list-header-title">工作空间列表</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
