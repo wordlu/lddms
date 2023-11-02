@@ -6,18 +6,18 @@
       <el-breadcrumb-item>手动触发</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="任务名称">
+      <el-form-item label="任务名称" prop="name">
         <el-input v-model="form.name"  />
       </el-form-item>
       <el-form-item label="任务描述">
-        <el-input v-model="form.desc" />
+        <el-input v-model="form.desc" prop="desc"/>
       </el-form-item>
-      <el-form-item label="方案">
+      <el-form-item label="方案" prop="proposal">
         <el-select @change="selectProposal" v-model="form.proposal" placeholder="请选择方案" style="width: 100%">
           <el-option v-for="item in proposalArray" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <div class="summary">
+      <div class="summary" v-show="proposalDetails">
         <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
             <el-tab-pane label="输入" name="input">
               <DsInput :details="proposalDetails"></DsInput>
@@ -78,6 +78,9 @@ const rules = reactive<FormRules<Row>>({
   proposal: [
     { required: true, message: '请选择方案', trigger: 'blur' },
   ],
+  name: [
+    { required: true, message: '请选择任务名称', trigger: 'blur' },
+  ]
 })
 
 const proposalArray = ref<any>([])
@@ -159,6 +162,10 @@ queryGovTasksData()
   border: none;
 }
 
+
+.el-tabs__item.is-active {
+  color: #FF7900;
+}
 .container {
   display: flex;
   flex-direction: column;

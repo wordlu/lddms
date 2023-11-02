@@ -11,7 +11,7 @@
                 </div>
             </div>
             <div class="mid-panel">
-                <div v-if="!props.details || props.details.length === 0" style="width: 100%;">暂无日志</div>
+                <div v-if="!props.details || props.details.length === 0" class="nolog">暂无日志</div>
                 <el-tabs v-model="activeTab" class="log-tabs" @tab-click="handleClick" v-else>
                     <el-tab-pane class="log-tab-pane" :label="item.name" :name="item.name" v-for="item in props.details" :key="item.name">
                       <historyLog :data="logData" />
@@ -39,8 +39,8 @@ const logData = ref<any>(null)
 const route = useRoute();
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
-    console.log(tab, event)
     activeTab.value = tab.paneName 
+    logData.value = null
     getLogs(tab.paneName)
 }
 
@@ -103,6 +103,12 @@ defineExpose({
     .mid-panel {
         display:flex;
         flex-direction: row;
+
+        .nolog {
+          color: var(--el-text-color-regular);
+          font-size: 14px;
+          width: 100%;
+        }
     }
 
     .title-panel {

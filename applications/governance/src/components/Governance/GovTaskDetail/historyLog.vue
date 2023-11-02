@@ -36,9 +36,9 @@ export default {
     height: 100%;
     width: 100%;
     overflow: auto;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 32px;
-    color: #000000;
+    color: #606266;
     text-align: left;
   }
 }
