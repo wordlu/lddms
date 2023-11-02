@@ -17,16 +17,20 @@
           <el-option v-for="item in proposalArray" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="方案内容">
-        <el-input
-          class="content"
-          v-model="textarea"
-          :rows="5"
-          disabled
-          placeholder="方案内容"
-        />
-      </el-form-item>
-      <el-form-item>
+      <div class="summary">
+        <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
+            <el-tab-pane label="输入" name="input">
+              <DsInput :details="proposalDetails"></DsInput>
+            </el-tab-pane>
+            <el-tab-pane label="治理详情" name="governance">
+              <ProposalDetail :details="proposalDetails"></ProposalDetail>
+            </el-tab-pane>
+            <el-tab-pane label="输出" name="output">
+              <DsOutput :details="proposalDetails"></DsOutput>
+            </el-tab-pane>
+        </el-tabs>
+    </div>
+      <el-form-item class="btns">
         <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
         <el-button @click="cancel">取消</el-button>
       </el-form-item>
@@ -42,7 +46,10 @@ import gostore from '@/services/governance-store'
 import { findAll, funcGovernanceTask } from '@/api/jsonApi'
 import jsCookie from 'js-cookie'
 import { ElMessage } from 'element-plus'
-import type { FormRules } from "element-plus"
+import type { FormRules, TabsPaneContext } from "element-plus"
+import DsInput from "./Input.vue"
+import DsOutput from "./Output.vue"
+import ProposalDetail from "./ProposalDetail.vue"
 
 interface Row {
   proposal: '',
@@ -51,12 +58,20 @@ interface Row {
 }
 
 const formRef = ref()
+const proposalDetails = ref<any>(null)
+const activeName = ref<string>("input")
 // const formSize = ref('default')
 const form = reactive<Row>({
   proposal: '',
   name: '',
   desc: ''
 })
+
+
+const handleClick = (tab: TabsPaneContext, event: Event) => {
+    console.log(tab, event)
+    activeName.value = tab.paneName 
+}
 
 const rules = reactive<FormRules<Row>>({
   proposal: [
@@ -69,7 +84,7 @@ const textarea = ref<any>(null)
 
 const selectProposal = (val:any) => {
   const data = proposalArray.value.find((it:any) => it.id === val)
-  textarea.value = JSON.stringify(data)
+  proposalDetails.value = data
 }
 
 const submitForm = async (formEl: any) => {
@@ -149,6 +164,10 @@ queryGovTasksData()
   flex-direction: column;
   margin: 0 30px;
 
+  .btns {
+    padding-top: 40px;
+  }
+
   .bread-font {
     font-weight: 700;
   }
@@ -159,6 +178,10 @@ queryGovTasksData()
     border: 1px solid transparent;
     // display: flex;
     // flex-direction: row;
+
+    .summary {
+      padding-left: 80px;
+    }
   }
 }
 </style>
