@@ -23,7 +23,7 @@
                   <TaskDetail :details="taskDetails"></TaskDetail>
                 </el-tab-pane>
                 <el-tab-pane label="日志" name="log">
-                  <TaskLogs :details="logDetails"></TaskLogs>
+                  <TaskLogs :details="taskDetails"></TaskLogs>
                 </el-tab-pane>
             </el-tabs>
         </div>
@@ -54,24 +54,17 @@ interface Row {
     end: Date                   // 结束执行时间
 }
 
-const activeName = ref<string>("detail")
+const activeName = ref<any>("detail")
 const route = useRoute();
+const taskDetails = ref<any>(null)
+
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     console.log(tab, event)
     activeName.value = tab.paneName 
 }
-
-const taskDetails = ref<any>(null)
-const logDetails = ref<any>(null)
-
-
 const getTaskDetail = async () => {
-  const details = await findItem('tasks', route.params.id, {
-    "include":"logs",
-  })
+  const details = await findItem('tasks', route.params.id, {})
   const data = gostore.sync(details.data)
-  logDetails.value = data.logs
-  delete data.logs
   taskDetails.value = data
 }
 getTaskDetail()

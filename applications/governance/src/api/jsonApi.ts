@@ -34,14 +34,3 @@ export function addItem(module:string,params:any) {
     data:params
   })
 }
-
-export function funcGovernanceTask(data) {
-  return request({
-    url: 'http://dms.10.86.14.200.nip.io/api/func-governance-task',
-    method: 'post',
-    headers: {
-      'Content-Type':'application/vnd.api+json'
-    },
-    data
-  })
-}

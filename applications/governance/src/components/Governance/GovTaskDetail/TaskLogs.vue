@@ -4,52 +4,75 @@
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>{{ details }}</b>
+                        <b>日志详情</b>
                     </div>
                     <div class="info-btn-group">
-                        <!-- <el-button type="info" plain class="info-btn" >刷新</el-button> -->
                     </div>
                 </div>
             </div>
             <div class="mid-panel">
-                <!-- 同步airflow的日志，使用tab页表示，tab页的名字是airflow task的名字 -->
+                <el-tabs v-model="activeTab" class="log-tabs" @tab-click="handleClick">
+                    <el-tab-pane class="log-tab-pane" :label="item.name" :name="item.name" v-for="item in getLogNames()" :key="item.name">
+                      <historyLog :data="logData" />
+                    </el-tab-pane>
+                </el-tabs>
             </div>
         </div>
     </div>
 </template>
 
 <script lang="ts" setup>
+import type { TabsPaneContext } from 'element-plus'
+import historyLog from './historyLog.vue'
+import { funcGovernanceLog } from '@/api/api'
 import  { ref } from "vue"
-// @ts-ignore 
-import  { ArrowRight, Search } from "@element-plus/icons-vue" // eslint-disable-line
 
 const props = defineProps({
     data: {},
-    details: Array
+    details: Object
 })
 
-// interface Row {
-//     id: string,
-//     name: string,
-//     desc: string,               // 由触发器打印的描述
-//     tags: Array<string>,        // 处理数据关联的采集标签
-//     trigger: string,            // 触发器ID
-//     reason: string,             // 触发日志, 显示触发原因
-//     proposal: string,           // 方案ID
-//     status: string,             // 当前任务状态
-//     runId: string,              // 对应airflow的runid
-//     start: Date,                // 开始执行时间
-//     end: Date                   // 结束执行时间
-// }
+const activeTab = ref<any>('')
+const logData = ref<any>(null)
+
+const handleClick = (tab: TabsPaneContext, event: Event) => {
+    console.log(tab, event)
+    activeTab.value = tab.paneName 
+    getLogs(tab.paneName)
+}
+
+const getLogNames = () => {
+  const steps = props.details ? props.details.steps : []
+  return steps ? steps : []
+}
+
+const getLogs = (name:any) => {
+  const names = getLogNames()
+  let nameval = name ? name : names[0]['name']
+  if(!nameval) return;
+  const parmas = {
+    task_id: props.details ? props.details.id : '',
+    step_name: nameval
+  }
+  funcGovernanceLog(parmas).then((res:any) => {
+    logData.value = res.data.data.log_content
+  })
+}
 
 </script>
 
 <style lang="scss" scoped>
-.user-tabs > .el-tabs__content {
+.log-tabs > .el-tabs__content {
   padding: 32px;
   color: #6b778c;
   font-size: 32px;
   font-weight: 600;
+}
+
+.log-tab-pane {
+  width: calc(100vw - 350px);
+  height: calc(100vh - 440px);
+  overflow: auto;
 }
 
 .ver-mid {

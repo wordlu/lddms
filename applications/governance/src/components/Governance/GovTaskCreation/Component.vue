@@ -43,7 +43,8 @@ import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
 import gostore from '@/services/governance-store'
-import { findAll, funcGovernanceTask } from '@/api/jsonApi'
+import { findAll } from '@/api/jsonApi'
+import { funcGovernanceTask } from '@/api/api'
 import jsCookie from 'js-cookie'
 import { ElMessage } from 'element-plus'
 import type { FormRules, TabsPaneContext } from "element-plus"
