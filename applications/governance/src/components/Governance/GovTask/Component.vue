@@ -11,7 +11,7 @@
             <b class="title">任务<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(current)">刷新</el-button>
+            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">刷新</el-button>
             <el-button type="primary" class="info-btn" @click="trigger">手动触发</el-button>
           </div>
         </div>
@@ -85,7 +85,7 @@ interface Row {
 const count = ref(0)
 const step = ref(10)
 const search = ref('')
-const current = ref(1)
+const current = ref(0)
 const currentmax = ref(0)
 const data = ref<Row[]>([])
 

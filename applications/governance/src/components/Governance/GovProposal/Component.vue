@@ -11,7 +11,7 @@
             <b class="title">方案<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(current)">刷新</el-button>
+            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">刷新</el-button>
             <!-- <el-button type="info" plain class="info-btn" >触发器</el-button> -->
           </div>
         </div>
