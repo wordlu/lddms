@@ -135,7 +135,9 @@ export default {
       return fmt;
     },
     getList(){
-      findAll('spaces',{}).then((res)=>{
+      findAll('spaces',{
+        'release': true
+      }).then((res)=>{
         this.projectList = res.data
       }).catch(error=>{
         console.log(error)
@@ -221,7 +223,7 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 80px;
+          width: 120px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

@@ -6,7 +6,7 @@ import routers from './router/index'
 import store from './vuex/store'
 
 let instance:any = null
-let router = null
+let router:any = null
 function render(props:any) {
   const { dmsApi, labelCaApi, filter , menuList } = props
   router = routers
