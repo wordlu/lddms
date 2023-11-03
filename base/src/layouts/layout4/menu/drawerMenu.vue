@@ -68,12 +68,18 @@ export default {
           }, {
             title: '治理集成',
             url: '/governance/overview'
+          }, {
+            title: '数据资产管理',
+            url: '/dataasset/overview'
           }]
         }, {
           title: '算法/模型研发',
           productArray: [{
             title: '算法库',
             url: '/landing/landing'
+          },{
+            title: '数据编制空间研发',
+            url: '/landing/spaces'
           }]
         },
       ]
@@ -185,7 +191,7 @@ export default {
                 overflow: hidden;
                 position: relative;
                 color: #E1E3EB;
-                margin: 0 5px;
+                margin: 10px 5px;
                 width: 180px;
                 height: 48px;
                 line-height: 40px;

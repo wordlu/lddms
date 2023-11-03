@@ -1,7 +1,7 @@
 import request from '../utils/request'
 import { setQuery } from "./lib/setQuery"
 
-export function funcGovernanceTask(data) {
+export function funcGovernanceTask(data:any) {
   return request({
     url: 'http://dms.10.86.14.200.nip.io/api/func-governance-task',
     method: 'post',
@@ -12,7 +12,7 @@ export function funcGovernanceTask(data) {
   })
 }
 
-export function funcGovernanceLog(query) {
+export function funcGovernanceLog(query:any) {
   return request({
     url: 'http://dms.10.86.14.200.nip.io/api/func-governance-log',
     method: 'get',

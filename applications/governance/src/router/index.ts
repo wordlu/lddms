@@ -7,7 +7,6 @@ import GovernanceProposals from '../components/Governance/GovProposal/Component.
 import GovernanceTriggers from '../components/Governance/GovTrigger/Component.vue'
 import GovernanceProposalDetail from '../components/Governance/GovProposalDetail/Component.vue'
 import layout from '../layout/Component.vue'
-import component from './../../../shelliam/src/shims-vue.d';
 
 const router = createRouter({
   history: createWebHistory(),
