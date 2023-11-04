@@ -34,7 +34,7 @@ const toBucketsPath=(id:string)=>{
 }
 
 const getStorages = ()=>{
-  findAll('endpoints',{}).then((res:any)=>{
+  findAll('endpoints',{name:input.value}).then((res:any)=>{
     storages.value = res.data.data
   }).catch((err:any)=>{
     console.log(err,'err')

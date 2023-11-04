@@ -65,6 +65,13 @@ const state = {
       container: "#Appmicro",
       activeRule: [],
       props:{}
+    },{
+      // 数据存储
+      name: "dataasset",
+      entry: "http://localhost:8095/apps/dataasset",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
     },
   ],
   localeData_route_zh:{

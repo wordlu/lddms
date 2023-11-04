@@ -26,8 +26,7 @@ const toObjectPage=(objectId:string)=>{
 }
 
 const getBuckets=()=>{
-  findAll('buckets',{endpoint:id.value}).then((res: any)=>{
-    console.log(res,'res')
+  findAll('buckets',{endpoint:id.value,name:input.value}).then((res: any)=>{
     buckets.value = res.data.data
   }).catch((err: any)=>{
     console.log(err,'err')
@@ -68,13 +67,13 @@ function formatter(thistime:any, fmt:any) {
         {{ id }}桶管理
       </span>
     </div>
-
     <div class="buckets-search">
       <el-input
         v-model="input"
         class="w-50 m-2 buckets-search-input"
         placeholder="搜索存储器名称"
         :prefix-icon="Search"
+        @change="getBuckets"
       />
       <div>
         <el-button @click="getBuckets" :icon="Refresh"></el-button>
@@ -134,6 +133,7 @@ function formatter(thistime:any, fmt:any) {
 
 <style lang="scss">
 #buckets{
+  height: 100%;
   .el-divider--horizontal{
     margin: 7px 0px!important;
   }
@@ -169,8 +169,8 @@ function formatter(thistime:any, fmt:any) {
 
   .buckets-container{
     box-sizing: border-box;
-    padding: 0 24px;
-    height: 84vh;
+    padding: 0 24px 50px;
+    height: 79vh;
     overflow: auto;
     &-item{
       max-width: 1500px;
