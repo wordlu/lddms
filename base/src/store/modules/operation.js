@@ -73,6 +73,13 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      name: "tagLibrary",
+      entry: "http://localhost:8086/apps/tagLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}

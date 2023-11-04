@@ -63,7 +63,7 @@ export default {
             url: '/datastore/storage'
           }, {
             title: '标签管理',
-            url: '/landing/landing'
+            url: '/tagLibrary/tagLibList'
           }, {
             title: '治理集成',
             url: '/governance/overview'
@@ -78,7 +78,7 @@ export default {
             url: '/landing/landing'
           },{
             title: '数据编制空间研发',
-            url: '/landing/spaces'
+            url: '/landing/wovespaces'
           }]
         },
       ]
