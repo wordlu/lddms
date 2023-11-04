@@ -1,13 +1,5 @@
 import request from '@/utils/request'
 
-export function fetchProjectSceneStatistics(query) {
-  return request({
-    url: '/api/func_project_scene_statistics',
-    method: 'get',
-    params: query
-  })
-}
-
 export function fetchComponentsAction(query) {
   return request({
     url: 'http://sso.10.86.14.200.nip.io/api/access-policy/action',
@@ -15,6 +7,22 @@ export function fetchComponentsAction(query) {
     headers: {
       'Ld-Project': query.LDProject
     }
+  })
+}
+
+export function autoDeployment(data){
+  return request({
+    url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
+    method: 'post',
+    data
+  })
+}
+
+export function fetchProjectSceneStatistics(query) {
+  return request({
+    url: '/api/func_project_scene_statistics',
+    method: 'get',
+    params: query
   })
 }
 

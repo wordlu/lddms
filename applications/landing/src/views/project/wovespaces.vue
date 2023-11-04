@@ -8,7 +8,7 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg"/>
-            <span class="list-header-title">工作空间列表</span>
+            <span class="list-header-title">数据编织空间列表</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
@@ -46,16 +46,96 @@
         </div>
       </div>
     </div>
+
+    <el-dialog v-model="dialogVisible" class="add-space-dialog" title="创建空间" :width="700">
+      <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
+        <el-form-item label="空间名称" prop="deployment_name">
+          <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'"/>
+        </el-form-item>
+        <el-form-item label="模板名称" prop="template_name">
+          <el-select v-model="form.template_name" placeholder="请选择">
+            <!-- template-base、template-kpi、template-scene、template-label -->
+            <el-option label="template-base" value="template-base" />
+            <el-option label="template-kpi" value="template-kpi" />
+            <el-option label="template-scene" value="template-scene" />
+            <el-option label="template-label" value="template-label" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="描述" prop="description">
+          <el-input v-model="form.description" autocomplete="off" />
+        </el-form-item>
+        <el-form-item label="失效时间" prop="expiration_time">
+          <el-date-picker
+            v-model="form.expiration_time"
+            type="datetime"
+            placeholder="请选择"
+            format="YYYY-MM-DD HH:mm:ss"
+            date-format="MMM DD, YYYY"
+            time-format="HH:mm"
+          />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="cancel(formRef)">取消</el-button>
+          <el-button type="primary" @click="submitForm(formRef)">
+            确认
+          </el-button>
+        </span>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script setup>
-import { getCurrentInstance } from 'vue'
+import { getCurrentInstance, reactive, } from 'vue'
+import axios from "axios"
 import { useRouter , useRoute } from 'vue-router'
-import { fetchComponentsAction } from '@/api/flow';
+import { ElMessage } from 'element-plus'
+import { fetchComponentsAction, autoDeployment } from '@/api/flow'
+import { findAll } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
+
+const dialogVisible = ref(false)
+const formLabelWidth = '140px'
+const projectList = ref([])
+
+const form = reactive({
+  deployment_name: '',
+  template_name: '',
+  description: '',
+  expiration_time: null,
+})
+const formRef = ref()
+
+const rules = reactive({
+  deployment_name: [
+    { required: true, message: '请输入空间名称', trigger: 'blur' },
+    {
+      required: true,
+      pattern: /^[a-zA-Z]([-a-zA-Z0-9]{0,30})$/,
+      message: "名称需以字母开头，可包含字母、数字及'-'，小于30个字符",
+      trigger: 'blur'
+    }
+  ],
+  template_name: [
+    { required: true, message: '请选择模板', trigger: 'blur' },
+  ],
+  description: [
+    { required: true, message: '请输入描述', trigger: 'blur' },
+  ],
+  expiration_time: [
+    { required: true, message: '请选择失效时间', trigger: 'blur' },
+  ]
+})
+
+const cancel = (formEl) => {
+  dialogVisible.value = false
+  if (!formEl) return
+  formEl.resetFields()
+}
 async function getComponentsAction(name) {
   const data = {
     LDProject: encodeURI(name)
@@ -64,7 +144,70 @@ async function getComponentsAction(name) {
   return res.frontend
 }
 
-async function toProjectInfo(row){ 
+const addProject = () => {
+  // contactMessageBox((err)=>{console.log(err)})
+  dialogVisible.value = true
+}
+
+const submitForm = async (formEl) => {
+  if (!formEl) return
+  await formEl.validate((valid, fields) => {
+    if (valid) {
+      creation()
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
+}
+
+const creation = () => {
+  try {
+    const params = {
+      "category": "workspace",
+      "deployment_name": form.deployment_name,
+      "template_name": form.template_name,
+      "description": form.description,
+      "expiration_time": formatter(form.expiration_time, "yyyy-MM-dd hh:mm:ss"),
+      "avatar": "cexun.ico",
+      "env": {}
+    }
+    autoDeployment(params).then((res) => {
+      ElMessage({
+        message: '创建成功',
+        type: 'success',
+      })
+      getList()
+      cancel(formRef.value)
+    }).catch(err => {
+      console.log(err)
+      ElMessage({
+        message: '添加失败',
+        type: 'error',
+      })
+    })
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+const getList = () => {
+  findAll('spaces',{
+    'release': false
+  }).then((res)=>{
+    projectList.value = res.data
+  }).catch(error=>{
+    console.log(error)
+  })
+}
+
+async function toProjectInfo(row){
+  if (row.attributes.status !== 'deployed') {
+    ElMessage({
+      message: '项目正在创建中，请稍后查看',
+      type: 'info',
+    })
+    return;
+  }
   const frontendArray = await getComponentsAction(row.name)
   const options = {
     domain: window.server.domain,
@@ -76,7 +219,6 @@ async function toProjectInfo(row){
   jsCookie.set('projectName',row.name, options);
   jsCookie.set('projectId',row.id, options);
   jsCookie.set('frontendArray', frontendArray.toString(), options);
-
   proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
   if(row.type == 'navMenu'){
     // 左侧菜单
@@ -87,9 +229,35 @@ async function toProjectInfo(row){
     const hostprefix = window.location.hostname === 'localhost' ? '' : hostprefixVal
     const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
     console.log(url)
-    window.open(`${window.location.protocol}//${row.attributes.ingress}`)
+    window.open(`${window.location.protocol}//${row.attributes.ingress}/project/projectInfo/${row.id}`)
   }
 }
+
+function formatter(thistime, fmt) {
+  if (!thistime) return '--';
+  const isUTC = String(thistime).indexOf('Z') > -1 ? 'UTC' : '';
+  let $this = new Date(thistime);
+  let o = {
+    'M+': $this[`get${isUTC}Month`]() + 1,
+    'd+': $this[`get${isUTC}Date`](),
+    'h+': $this[`get${isUTC}Hours`](),
+    'm+': $this[`get${isUTC}Minutes`](),
+    's+': $this[`get${isUTC}Seconds`](),
+    'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+    'S': $this[`get${isUTC}Milliseconds`]()
+  }
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+  }
+  for (var k in o) {
+    if (new RegExp('(' + k + ')').test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+    }
+  }
+  return fmt;
+}
+
+getList()
 </script>
 <script>
 import { h, ref } from 'vue'
@@ -97,7 +265,6 @@ import { ElMessageBox, ElSwitch } from 'element-plus'
 import jsonData from '@/assets/pageConfig'
 import jsCookie from 'js-cookie';
 import { contactMessageBox } from "@/utils/messageBox"
-import { findAll } from '../../api/jsonApi'
 export default {
   data(){
     return{
@@ -105,47 +272,12 @@ export default {
     }
   },
   created(){
-    this.getList()
   },
   methods:{
     clickProjectHomeSet() {
       contactMessageBox((err)=>{console.log(err)})
     },
-    formatter(thistime, fmt) {
-      if (!thistime) return '--';
-      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : '';
-      let $this = new Date(thistime);
-      let o = {
-        'M+': $this[`get${isUTC}Month`]() + 1,
-        'd+': $this[`get${isUTC}Date`](),
-        'h+': $this[`get${isUTC}Hours`](),
-        'm+': $this[`get${isUTC}Minutes`](),
-        's+': $this[`get${isUTC}Seconds`](),
-        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
-        'S': $this[`get${isUTC}Milliseconds`]()
-      }
-      if (/(y+)/.test(fmt)) {
-        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
-      }
-      for (var k in o) {
-        if (new RegExp('(' + k + ')').test(fmt)) {
-          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
-        }
-      }
-      return fmt;
-    },
-    getList(){
-      findAll('spaces',{
-        'release': true
-      }).then((res)=>{
-        this.projectList = res.data
-      }).catch(error=>{
-        console.log(error)
-      })
-    },
-    addProject(){
-      contactMessageBox((err)=>{console.log(err)})
-    }
+    
   }
 }
 </script>
@@ -161,6 +293,14 @@ $sizeToPc:12px;
   overflow: auto;
   display: flex;
   flex-direction: column;
+
+  .add-space-dialog {
+
+    .el-input, .el-select {
+      width: 400px;
+    }
+  }
+
   .Home-page-details{
     padding: 40px 120px 64px;
     background: #F3F4F7;
@@ -223,7 +363,7 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 120px;
+          width: 160px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

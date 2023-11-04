@@ -40,9 +40,9 @@
             <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px"/>
           </div>
 
-          <div class="add-project-item" @click="addProject">
+          <!-- <div class="add-project-item" @click="addProject">
             <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -87,7 +87,7 @@ async function toProjectInfo(row){
     const hostprefix = window.location.hostname === 'localhost' ? '' : hostprefixVal
     const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
     console.log(url)
-    window.open(`${window.location.protocol}//${row.attributes.ingress}`)
+    window.open(`${window.location.protocol}//${row.attributes.ingress}/project/projectInfo/${row.id}`)
   }
 }
 </script>
