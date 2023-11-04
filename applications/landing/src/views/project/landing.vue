@@ -3,7 +3,7 @@
     <!-- header 信息 -->
     <div class="Home-page-details">
       <b class="welcome">
-        欢迎进入亮道在线数据闭环解决方案平台
+        开发中，敬请期待...
       </b>
     </div>
   </div>
