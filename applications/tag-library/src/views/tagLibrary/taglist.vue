@@ -6,7 +6,7 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/标签库图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>标签库</span>
+        <span>主数据</span>
       </div>
       <div class="btn-add">
         <el-button type="primary" @click="openAddtagsTrip()">
