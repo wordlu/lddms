@@ -64,7 +64,7 @@ export default {
             url: '/datastore/storage'
           }, {
             title: '标签管理',
-            url: '/landing/landing'
+            url: '/tagLibrary/tagLibList'
           }, {
             title: '治理集成',
             url: '/governance/overview'
