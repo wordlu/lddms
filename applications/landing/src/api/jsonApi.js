@@ -33,3 +33,20 @@ export function addItem(module,params) {
     data:params
   })
 }
+
+export function updateItem(module,data){
+  let url = `/${module}/${data.data.id}`
+  return request({
+    url: url,
+    method: 'patch',
+    data
+  })
+}
+
+export function deleteItem(module,id){
+  let url = `/${module}/${id}`
+  return request({
+    url: url,
+    method: 'delete',
+  })
+}

@@ -20,6 +20,7 @@
           <div v-for="(item, index) in projectList" class="project-item" :key="index">
             <!-- 背景 -->
             <svg-icon icon-class="projectHomeCard" style="width:282px;height:140px" />
+            
             <!-- 项目详情 -->
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
@@ -37,7 +38,12 @@
               </div>
             </div>
             <!-- 操作按钮 -->
-            <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" />
+            <!-- <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" /> -->
+            <div class="projectHomeMore">
+              <el-icon><Promotion @click="deployProject(item)"/></el-icon>
+              <el-icon><Delete @click="deleteProject(item)"/></el-icon>
+              <el-icon><Edit @click="editProject(item)"/></el-icon>
+            </div>
           </div>
 
           <div class="add-project-item" @click="addProject">
@@ -47,13 +53,13 @@
       </div>
     </div>
 
-    <el-dialog v-model="dialogVisible" class="add-space-dialog" title="创建项目" :width="700">
+    <el-dialog v-model="dialogVisible" class="add-space-dialog" :title="isEdit ? '编辑项目' : '创建项目'" :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item label="项目名称" prop="deployment_name">
           <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
-          <el-select v-model="form.template_name" placeholder="请选择">
+          <el-select v-model="form.template_name" placeholder="请选择" :disabled="isEdit">
             <el-option label="template-project" value="template-project" />
           </el-select>
         </el-form-item>
@@ -63,6 +69,11 @@
         <el-form-item label="失效时间" prop="expiration_time">
           <el-date-picker v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
+        </el-form-item>
+        <el-form-item label="绑定工作空间" prop="template_name">
+          <el-select multiple v-model="form.template_name" placeholder="请选择">
+            <el-option label="template-project" value="template-project" />
+          </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -79,9 +90,10 @@
 <script setup>
 import { getCurrentInstance, reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
 import { fetchComponentsAction, autoDeployment } from '@/api/flow';
-import { findAll } from '@/api/jsonApi'
+import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
 
@@ -91,6 +103,8 @@ const dialogVisible = ref(false)
 const formLabelWidth = '140px'
 const projectList = ref([])
 
+const isEdit = ref(false)
+
 const form = reactive({
   deployment_name: '',
   template_name: '',
@@ -98,6 +112,80 @@ const form = reactive({
   expiration_time: null,
 })
 const formRef = ref()
+
+const deployProject = (data) => {
+  ElMessageBox.alert('是否要部署项目？', '提示', { 
+    showCancelButton: true,
+    confirmButtonText: '是',
+    cancelButtonText: '否',
+  }).then(() => {
+    deployProjectSubmit(data)
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
+
+const deployProjectSubmit = (data) => {
+  const params = {
+    "type": "projects",
+    "id": data.id,
+    "attributes": {
+        "release": true
+    }
+  }
+  updateItem('projects', {data: params}).then(res=>{
+    ElMessage({
+      message: '发布项目成功',
+      type: 'success',
+    })
+    getList()
+  }).catch((err) => {
+    console.log(err)
+    ElMessage({
+      message: '发布项目失败',
+      type: 'error',
+    })
+  })
+}
+
+const deleteProject = (data) => {
+  ElMessageBox.alert('是否要删除项目？', '提示', { 
+    showCancelButton: true,
+    confirmButtonText: '是',
+    cancelButtonText: '否',
+  }).then(() => {
+    deleteProjectSubmit(data)
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
+
+const deleteProjectSubmit = (data) => {
+  deleteItem('projects', data.id).then(res=>{
+    ElMessage({
+      message: '删除项目成功',
+      type: 'success',
+    })
+    getList()
+  }).catch((err) => {
+    console.log(err)
+    ElMessage({
+      message: '删除项目失败',
+      type: 'error',
+    })
+  })
+}
+
+const editProject = (data) => {
+  isEdit.value = true
+  form.deployment_name = data.attributes.name
+  form.template_name = data.attributes.template
+  form.description = data.attributes.description
+  form.expiration_time = data.attributes.exp
+  dialogVisible.value = true
+}
 
 const rules = reactive({
   deployment_name: [
@@ -423,9 +511,21 @@ $sizeToPc: 12px;
           .projectHomeMore {
             position: absolute;
             right: 23px;
-            top: 30.25px;
+            top: 22px;
             /* 01 Netural/N000 */
-            background: #FFFFFF;
+            background: transparent;
+
+            .el-icon {
+              color: #fff;
+              font-size: 20px;
+              width: 20px;
+              margin-left: 6px;
+            }
+
+            .el-icon:hover {
+              box-shadow: 0px 0px 1px rgba(155, 153, 153, 0.884), 0px 8px 16px rgba(167, 163, 163, 0.979);
+              border: none;
+            }
           }
         }
 
