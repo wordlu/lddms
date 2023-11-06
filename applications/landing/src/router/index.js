@@ -4,6 +4,7 @@ import landing from '../views/project/landing'
 import projects from '../views/project/projects'
 import spaces from '../views/project/spaces'
 import wovespaces from '../views/project/wovespaces'
+import dataprojects from '../views/project/dataprojects'
 const routerHistory = createWebHistory()
 
 const routes = [
@@ -30,6 +31,11 @@ const routes = [
         path: 'wovespaces',
         name: 'wovespaces',
         component: wovespaces
+      },
+      {
+        path: 'dataprojects',
+        name: 'dataprojects',
+        component: dataprojects
       }
       // {
       //   path: 'projectInfo/:id',

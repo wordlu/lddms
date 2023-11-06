@@ -80,6 +80,9 @@ export default {
           },{
             title: '数据编制空间研发',
             url: '/landing/wovespaces'
+          },{
+            title: '数据项目研发',
+            url: '/landing/dataproject'
           }]
         },
       ]
