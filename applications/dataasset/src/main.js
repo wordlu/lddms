@@ -28,7 +28,7 @@ function render(props) {
     router,
     store,
     render: h => h(App)
-  }).$mount('#dataSet'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
+  }).$mount('#dataasset'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
   
 }
 
@@ -45,10 +45,12 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
-  const { dmsApi,setting,icons } = props;
+  const { dmsApi,setting,icons,dataassetApi } = props;
   Vue.prototype.$icons = icons;
   Vue.prototype.$CommandInfoIsVisible = setting; //显示隐藏方法共享
   Vue.prototype.$api = dmsApi; //api方法共享
+  Vue.prototype.$dataassetApi = dataassetApi;
+  
   render(props);
 }
 

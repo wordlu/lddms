@@ -5,9 +5,50 @@
       stripe
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
-        prop="name"
-        
+        prop="id"
+        show-overflow-tooltip
         label="数据集名称">
+      </el-table-column>
+      <el-table-column
+        label="采集城市">
+        <template slot-scope="scope">
+          {{ scope.row.city?scope.row.city.toString():'' }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="采集方式">
+        <template slot-scope="scope"></template>
+      </el-table-column>
+      <el-table-column
+        label="采集项目">
+        <template slot-scope="scope">
+          {{ scope.row.projectflag }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="采集车">
+        <template slot-scope="scope">
+          京K88888
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="采集人员">
+        <template slot-scope="scope">
+          李浩东
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="采集时间">
+        <template slot-scope="scope">
+          2023-11-4 12:34:55
+        </template>
+      </el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="存放地址">
+        <template slot-scope="scope">
+          {{ scope.row.prefix }}
+        </template>
       </el-table-column>
       <el-table-column
         label="标签">
@@ -16,21 +57,46 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="原始数据大小">
+        <template slot-scope="scope">
+          {{ byteToTB(scope.row.size) }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="采集硬件">
+        <template slot-scope="scope">
+          innoviz 128 线 * 6
+        </template>
+      </el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="集成方案">
+        <template slot-scope="scope">
+        </template>
+      </el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="质量分数">
+        <template slot-scope="scope">
+          {{ scope.row.score }}
+        </template>
+      </el-table-column>
+      <el-table-column
         prop="category"
         align="center"
         label="类型">
         <template slot-scope="scope">
-          <!-- {{ byteToTB(scope.row.size) }} -->
-          {{ formatterType(scope.row.category) }}
+          {{ scope.row.datatype?scope.row.datatype.toString():'' }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="updated"
         label="时间">
         <template slot-scope="scope">
           {{ formatter(scope.row.updated,"yyyy-MM-dd hh:mm:ss") }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         prop="name"
         label="操作"
@@ -109,8 +175,7 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id,
-        sort:'-created',
-        "filter[created][min]":'2000-01-01 00:00:00'
+        sort:'-created'
       }
     }
   },
@@ -154,7 +219,7 @@ export default {
       return tagsArr;
     },  
     getList(){
-      this.$api['findAll']('datasets',this.params).then(res=>{
+      this.$dataassetApi['findAll']('datasets',this.params).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })
@@ -170,17 +235,17 @@ export default {
     handleCommand(command, row) {
       if(command == '数据详情'){
         // this.$emit('showDetailClick', row);
-        this.$router.push(`/project/sceneView/${this.$route.params.id}`)
+        this.$router.push({name:'visualization',params:{dataset:row.id,prefix:row.prefix}})
       }else if(command == '删除'){
         this.$confirm('确认删除？')
         .then(_ => {
-          this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
-            this.getList()
-            this.$message({
-              message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
-              type: 'success'
-            });
-          })
+          // this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
+          //   this.getList()
+          //   this.$message({
+          //     message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
+          //     type: 'success'
+          //   });
+          // })
         })
         .catch(_ => {});
       }else if(command == '编辑'){
@@ -252,9 +317,9 @@ export default {
 .dataSet_table{
   height: 100%;
   padding-top: 15px;
-  .el-table__header-wrapper{
-    display: none;
-  }
+  // .el-table__header-wrapper{
+  //   display: none;
+  // }
   .paging{
     display: flex;
     justify-content: center;
@@ -262,7 +327,6 @@ export default {
     padding-top: 20px;
   }
   .cell{
-    // width: 240px;
     font-family: 'Noto Sans SC';
     font-style: normal;
     font-weight: 400;

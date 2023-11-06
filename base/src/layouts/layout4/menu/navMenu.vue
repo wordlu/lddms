@@ -114,6 +114,18 @@ export default {
           title: '触发器',
           type: 'elMenuItem',
         }]
+      } else if (window.location.pathname.indexOf('dataasset') > -1) {
+        this.subMenu = [
+          {
+          index: '/dataasset/overview',
+          title: '数组总览',
+          type: 'elMenuItem',
+          },
+          {
+          index: '/dataasset/search',
+          title: '数据搜索',
+          type: 'elMenuItem',
+        }]
       } else {
         this.subMenu = []
       }

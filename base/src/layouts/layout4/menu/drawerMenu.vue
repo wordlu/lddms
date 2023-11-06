@@ -16,20 +16,19 @@
         <div class="col">
           <div class="category-item" v-for="category in categoryArray" :key="category.title">
             <div class="title ">{{ category.title }}</div>
-              <div class="products">
-                <div class="item "  v-for="item in category.productArray" :key="item.title" @click="clickdrawerMenu(item.url)">
-                  <div class="info">
-                    <i class="el-icon-first-aid-kit"></i>
-                    <span class="product-name">{{ item.title }}</span>
-                  </div>
-                  <i class="el-icon-right"></i>
+            <div class="products">
+              <div class="item "  v-for="item in category.productArray" :key="item.title" @click="clickdrawerMenu(item.url)">
+                <div class="info">
+                  <i class="el-icon-first-aid-kit"></i>
+                  <span class="product-name">{{ item.title }}</span>
                 </div>
+                <i class="el-icon-right"></i>
               </div>
+            </div>
           </div>
         </div>
       </div>
     </el-drawer>
-    
   </div>
 </template>
 <script>

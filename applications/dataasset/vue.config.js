@@ -1,14 +1,14 @@
 const { defineConfig } = require('@vue/cli-service')
 const path = require('path')
 const packageName = require('./package.json').name;
-const port = process.env.port || process.env.npm_config_port || 9080 // dev port 
+const port = process.env.port || process.env.npm_config_port || 8095 // dev port 
 var webpack = require('webpack');
 
 function resolve(dir) {
   return path.join(__dirname, dir)
 }
 module.exports = defineConfig({
-  publicPath: `/apps/dataSet`,
+  publicPath: `/apps/dataasset`,
   transpileDependencies: true,
   lintOnSave:false,
   devServer:{
