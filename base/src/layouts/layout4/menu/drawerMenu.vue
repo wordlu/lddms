@@ -74,14 +74,14 @@ export default {
         }, {
           title: '算法/模型研发',
           productArray: [{
-            title: '算法库',
+            title: '算法库研发',
             url: '/landing/landing'
           },{
             title: '数据编制空间研发',
             url: '/landing/wovespaces'
           },{
             title: '数据项目研发',
-            url: '/landing/dataproject'
+            url: '/landing/dataprojects'
           }]
         },
       ]

@@ -7,19 +7,19 @@
         <!-- 表头 -->
         <div class="list-header">
           <div class="left">
-            <svg-icon icon-class="projectList" class="projectListSvg"/>
+            <svg-icon icon-class="projectList" class="projectListSvg" />
             <span class="list-header-title">数据项目研发</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet"/>
+            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet" />
           </div>
         </div>
         <!-- 列表 -->
         <div class="list-container">
-          <div v-for="(item,index) in projectList"  class="project-item" :key="index">
+          <div v-for="(item, index) in projectList" class="project-item" :key="index">
             <!-- 背景 -->
-            <svg-icon icon-class="projectHomeCard" style="width:282px;height:140px"/>
+            <svg-icon icon-class="projectHomeCard" style="width:282px;height:140px" />
             <!-- 项目详情 -->
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
@@ -28,34 +28,104 @@
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
-                {{ formatter(item.attributes.created,"yyyy-MM-dd hh:mm:ss") }}
+                {{ formatter(item.attributes.created, "yyyy-MM-dd hh:mm:ss") }}
               </div>
               <!-- 所有者 -->
               <div class="project-item-info-owner">
-                <svg-icon icon-class="projectHomeOwner" style="width:20px;height:20px;margin-right: 4px;"/>
+                <svg-icon icon-class="projectHomeOwner" style="width:20px;height:20px;margin-right: 4px;" />
                 {{ item.attributes.owner }}
               </div>
             </div>
             <!-- 操作按钮 -->
-            <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px"/>
+            <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" />
           </div>
 
           <div class="add-project-item" @click="addProject">
-            <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
+            <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px" />
           </div>
         </div>
       </div>
     </div>
+
+    <el-dialog v-model="dialogVisible" class="add-space-dialog" title="创建项目" :width="700">
+      <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
+        <el-form-item label="项目名称" prop="deployment_name">
+          <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
+        </el-form-item>
+        <el-form-item label="模板名称" prop="template_name">
+          <el-select v-model="form.template_name" placeholder="请选择">
+            <el-option label="template-project" value="template-project" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="描述" prop="description">
+          <el-input v-model="form.description" autocomplete="off" />
+        </el-form-item>
+        <el-form-item label="失效时间" prop="expiration_time">
+          <el-date-picker v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
+            date-format="MMM DD, YYYY" time-format="HH:mm" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="cancel(formRef)">取消</el-button>
+          <el-button type="primary" @click="submitForm(formRef)">
+            确认
+          </el-button>
+        </span>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script setup>
-import { getCurrentInstance } from 'vue'
-import { useRouter , useRoute } from 'vue-router'
-import { fetchComponentsAction } from '@/api/flow';
+import { getCurrentInstance, reactive } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { fetchComponentsAction, autoDeployment } from '@/api/flow';
+import { findAll } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
+
+const dialogVisible = ref(false)
+const formLabelWidth = '140px'
+const projectList = ref([])
+
+const form = reactive({
+  deployment_name: '',
+  template_name: '',
+  description: '',
+  expiration_time: null,
+})
+const formRef = ref()
+
+const rules = reactive({
+  deployment_name: [
+    { required: true, message: '请输入项目名称', trigger: 'blur' },
+    {
+      required: true,
+      pattern: /^[a-zA-Z]([-a-zA-Z0-9]{0,30})$/,
+      message: "名称需以字母开头，可包含字母、数字及'-'，小于30个字符",
+      trigger: 'blur'
+    }
+  ],
+  template_name: [
+    { required: true, message: '请选择模板', trigger: 'blur' },
+  ],
+  description: [
+    { required: true, message: '请输入描述', trigger: 'blur' },
+  ],
+  expiration_time: [
+    { required: true, message: '请选择失效时间', trigger: 'blur' },
+  ]
+})
+
+const cancel = (formEl) => {
+  dialogVisible.value = false
+  if (!formEl) return
+  formEl.resetFields()
+}
+
 async function getComponentsAction(name) {
   const data = {
     LDProject: encodeURI(name)
@@ -64,24 +134,87 @@ async function getComponentsAction(name) {
   return res.frontend
 }
 
-async function toProjectInfo(row){ 
+const addProject = () => {
+  // contactMessageBox((err)=>{console.log(err)})
+  dialogVisible.value = true
+}
+
+const submitForm = async (formEl) => {
+  if (!formEl) return
+  await formEl.validate((valid, fields) => {
+    if (valid) {
+      creation()
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
+}
+
+const creation = () => {
+  try {
+    const params = {
+      "category": "project",
+      "deployment_name": form.deployment_name,
+      "template_name": form.template_name,
+      "description": form.description,
+      "expiration_time": formatter(form.expiration_time, "yyyy-MM-dd hh:mm:ss"),
+      "avatar": "cexun.ico",
+      "env": {}
+    }
+    autoDeployment(params).then((res) => {
+      ElMessage({
+        message: '创建成功',
+        type: 'success',
+      })
+      getList()
+      cancel(formRef.value)
+    }).catch(err => {
+      console.log(err)
+      ElMessage({
+        message: '添加失败',
+        type: 'error',
+      })
+    })
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+const getList = () => {
+  findAll('projects', {
+    'release': false
+  }).then((res) => {
+    projectList.value = res.data
+  }).catch(error => {
+    console.log(error)
+  })
+}
+
+async function toProjectInfo(row) {
+  if (row.attributes.status !== 'deployed') {
+    ElMessage({
+      message: '项目正在创建中，请稍后查看',
+      type: 'info',
+    })
+    return;
+  }
   const frontendArray = await getComponentsAction(row.name)
   const options = {
     domain: window.server.domain,
     path: "/",
   }
-  jsCookie.set('projectName',row.name);
-  jsCookie.set('projectId',row.id);
+  jsCookie.set('projectName', row.name);
+  jsCookie.set('projectId', row.id);
   jsCookie.set('frontendArray', frontendArray.toString());
-  jsCookie.set('projectName',row.name, options);
-  jsCookie.set('projectId',row.id, options);
+  jsCookie.set('projectName', row.name, options);
+  jsCookie.set('projectId', row.id, options);
   jsCookie.set('frontendArray', frontendArray.toString(), options);
 
   proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
-  if(row.type == 'navMenu'){
+  if (row.type == 'navMenu') {
     // 左侧菜单
-    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
-  }else{
+    window.history.pushState(null, '', `${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
+  } else {
     // 顶部导航菜单
     const hostprefix = window.location.hostname === 'localhost' ? '' : row.hostprefix + '.'
     const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
@@ -89,59 +222,48 @@ async function toProjectInfo(row){
     window.open(`${window.location.protocol}//${row.attributes.ingress}`)
   }
 }
+
+function formatter(thistime, fmt) {
+  if (!thistime) return '--';
+  const isUTC = String(thistime).indexOf('Z') > -1 ? 'UTC' : '';
+  let $this = new Date(thistime);
+  let o = {
+    'M+': $this[`get${isUTC}Month`]() + 1,
+    'd+': $this[`get${isUTC}Date`](),
+    'h+': $this[`get${isUTC}Hours`](),
+    'm+': $this[`get${isUTC}Minutes`](),
+    's+': $this[`get${isUTC}Seconds`](),
+    'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+    'S': $this[`get${isUTC}Milliseconds`]()
+  }
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+  }
+  for (var k in o) {
+    if (new RegExp('(' + k + ')').test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+    }
+  }
+  return fmt;
+}
+
+getList()
 </script>
 <script>
 import { h, ref } from 'vue'
-import { ElMessageBox, ElSwitch } from 'element-plus'
-import jsonData from '@/assets/pageConfig'
 import jsCookie from 'js-cookie';
 import { contactMessageBox } from "@/utils/messageBox"
-import { findAll } from '../../api/jsonApi'
 export default {
-  data(){
-    return{
-      projectList:[]
+  data() {
+    return {
+      projectList: []
     }
   },
-  created(){
-    this.getList()
+  created() {
   },
-  methods:{
+  methods: {
     clickProjectHomeSet() {
-      contactMessageBox((err)=>{console.log(err)})
-    },
-    formatter(thistime, fmt) {
-      if (!thistime) return '--';
-      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : '';
-      let $this = new Date(thistime);
-      let o = {
-        'M+': $this[`get${isUTC}Month`]() + 1,
-        'd+': $this[`get${isUTC}Date`](),
-        'h+': $this[`get${isUTC}Hours`](),
-        'm+': $this[`get${isUTC}Minutes`](),
-        's+': $this[`get${isUTC}Seconds`](),
-        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
-        'S': $this[`get${isUTC}Milliseconds`]()
-      }
-      if (/(y+)/.test(fmt)) {
-        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
-      }
-      for (var k in o) {
-        if (new RegExp('(' + k + ')').test(fmt)) {
-          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
-        }
-      }
-      return fmt;
-    },
-    getList(){
-      findAll('projects',{}).then((res)=>{
-        this.projectList = res.data
-      }).catch(error=>{
-        console.log(error)
-      })
-    },
-    addProject(){
-      contactMessageBox((err)=>{console.log(err)})
+      contactMessageBox((err) => { console.log(err) })
     }
   }
 }
@@ -150,19 +272,21 @@ export default {
 <style lang="scss">
 // UI 设计图比例 1440px 900px
 
-$sizeToPc:12px;
+$sizeToPc: 12px;
 
-#project_home{
+#project_home {
   width: 100%;
   height: calc(100vh - 130px);
   min-width: 600px;
   overflow: auto;
   display: flex;
   flex-direction: column;
-  .Home-page-details{
+
+  .Home-page-details {
     padding: 40px 120px 64px;
     background: #F3F4F7;
-    .welcome{
+
+    .welcome {
       height: 48px;
       //styleName: Title/text-5xl/I-EL-Medium;
       font-family: Poppins;
@@ -172,14 +296,15 @@ $sizeToPc:12px;
       letter-spacing: 0em;
       text-align: left;
     }
-    .welcome-list{
+
+    .welcome-list {
       height: auto;
       // width: 480px;
       border-radius: nullpx;
       display: block;
       margin-top: 12px;
       color: #5A5E72;
-      
+
       //styleName: General/text-md/I-EL-Regular;
       font-family: Roboto;
       font-size: 14px;
@@ -188,39 +313,44 @@ $sizeToPc:12px;
       letter-spacing: 0em;
       text-align: left;
 
-      .phone-number{
-        color: #FF7900!important;
+      .phone-number {
+        color: #FF7900 !important;
       }
     }
   }
 
-  .project-list-area{
+  .project-list-area {
     width: 100%;
     flex: 1;
     padding: 0 24px;
     display: flex;
-    
-    .project-list-content{
+
+    .project-list-content {
       width: 100%;
-      .list-header{
-        padding:  14px 0;
+
+      .list-header {
+        padding: 14px 0;
         display: flex;
         justify-content: space-between;
-        border-bottom:1px solid rgba(11, 12, 14, 0.08);
+        border-bottom: 1px solid rgba(11, 12, 14, 0.08);
         margin-left: 24px;
-        .left{
+
+        .left {
           display: flex;
           align-items: center;
         }
-        .right{
-          cursor:pointer;
+
+        .right {
+          cursor: pointer;
         }
-        .projectListSvg{
+
+        .projectListSvg {
           width: 24px;
           height: 24px;
           margin-right: 11px;
         }
-        .list-header-title{
+
+        .list-header-title {
           width: 120px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
@@ -234,29 +364,31 @@ $sizeToPc:12px;
         }
       }
 
-      .list-container{
+      .list-container {
         padding: 24.5px 0;
         display: flex;
         flex-wrap: wrap;
-        .project-item{
-          width:282px;
-          height:140px;
+
+        .project-item {
+          width: 282px;
+          height: 140px;
           background: linear-gradient(259.28deg, #FFC123 0%, #FF3232 100%);
           border-radius: 12px;
           margin-left: 24px;
           margin-bottom: 10px;
           position: relative;
-          cursor:pointer;
+          cursor: pointer;
           box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
 
-          .project-item-info{
+          .project-item-info {
             position: absolute;
-            width:282px;
-            height:140px;
+            width: 282px;
+            height: 140px;
             left: 0;
             top: 0;
             padding: 16px;
-            .project-item-info-name{
+
+            .project-item-info-name {
               font-family: 'Poppins';
               font-style: normal;
               font-weight: 600;
@@ -264,7 +396,8 @@ $sizeToPc:12px;
               line-height: 28px;
               color: #FFFFFF;
             }
-            .project-item-info-date{
+
+            .project-item-info-date {
               margin-top: 4px;
               font-family: 'Poppins';
               font-style: normal;
@@ -273,7 +406,8 @@ $sizeToPc:12px;
               line-height: 22px;
               color: rgba(255, 255, 255, 0.75);
             }
-            .project-item-info-owner{
+
+            .project-item-info-owner {
               display: flex;
               align-items: center;
               font-family: 'Inter';
@@ -286,7 +420,7 @@ $sizeToPc:12px;
             }
           }
 
-          .projectHomeMore{
+          .projectHomeMore {
             position: absolute;
             right: 23px;
             top: 30.25px;
@@ -295,13 +429,13 @@ $sizeToPc:12px;
           }
         }
 
-        .project-item:hover{
+        .project-item:hover {
           box-shadow: 0px 0px 1px rgba(155, 153, 153, 0.884), 0px 8px 16px rgba(167, 163, 163, 0.979);
         }
 
-        .add-project-item{
-          width:282px;
-          height:140px;
+        .add-project-item {
+          width: 282px;
+          height: 140px;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -309,12 +443,12 @@ $sizeToPc:12px;
           background: #F9F9FB;
           margin-left: 18px;
           /* Light/Depth-Z300 */
-          cursor:pointer;
+          cursor: pointer;
           box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
           border-radius: 12px
         }
 
-        .add-project-item:hover{
+        .add-project-item:hover {
           background: #f1f1f3;
         }
       }
@@ -322,13 +456,14 @@ $sizeToPc:12px;
   }
 }
 
-.el-message-box{
+.el-message-box {
   width: 480px;
   // height: 200px;
   font-size: 14px;
   box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
-  border-radius: 12px!important;
-  .el-message-box__title{
+  border-radius: 12px !important;
+
+  .el-message-box__title {
     font-family: 'Noto Sans SC';
     font-style: normal;
     font-weight: 600;
@@ -336,40 +471,45 @@ $sizeToPc:12px;
     line-height: 28px;
     color: #313235;
   }
-  .el-message-box__btns{
+
+  .el-message-box__btns {
     padding-top: 16px;
-    .el-button--primary{
-      background-color: #FF7900!important;
-      border-color: #FF7900!important;
-      color: #ffffff!important;
+
+    .el-button--primary {
+      background-color: #FF7900 !important;
+      border-color: #FF7900 !important;
+      color: #ffffff !important;
     }
-    .el-button{
+
+    .el-button {
       background: #F3F4F7;
       color: #2D2F39;
     }
-    .el-button:hover{
+
+    .el-button:hover {
       color: #2D2F39;
       border-color: #DCDFE6;
     }
-    .el-button--primary:hover{
+
+    .el-button--primary:hover {
       color: #ffffff;
     }
   }
 }
 
 @media (max-width:1440px) {
-  #project_home{
-    .project-list-content{
+  #project_home {
+    .project-list-content {
       width: 100%;
-      .list-container{
+
+      .list-container {
         display: flex;
         flex-wrap: wrap;
-        .project-item{
+
+        .project-item {
           margin-bottom: 10px;
         }
       }
     }
   }
-}
-
-</style>
+}</style>

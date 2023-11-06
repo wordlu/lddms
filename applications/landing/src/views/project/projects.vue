@@ -134,7 +134,9 @@ export default {
       return fmt;
     },
     getList(){
-      findAll('projects',{}).then((res)=>{
+      findAll('projects',{
+        'release': true
+      }).then((res)=>{
         this.projectList = res.data
       }).catch(error=>{
         console.log(error)

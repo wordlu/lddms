@@ -109,9 +109,7 @@ export default {
           //     type: 'success'
           //   });
           //  })
-          debugger
           addItem('tags',this.ruleForm).then(res=>{
-            debugger
             this.$emit('setAddTagsInnerVisible')
             this.$message({
               message: `标签 ${this.ruleForm.name} 创建成功`,
