@@ -53,10 +53,15 @@
       </div>
     </div>
 
-    <el-dialog v-model="dialogVisible" class="add-space-dialog" :title="isEdit ? '编辑项目' : '创建项目'" :width="700">
+    <el-dialog 
+      v-model="dialogVisible" 
+      class="add-space-dialog" 
+      :title="isEdit ? '编辑项目' : '创建项目'" 
+      :before-close="cancel"
+      :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item label="项目名称" prop="deployment_name">
-          <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
+          <el-input :disabled="isEdit" v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择" :disabled="isEdit">
@@ -64,22 +69,22 @@
           </el-select>
         </el-form-item>
         <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" autocomplete="off" />
+          <el-input :disabled="isEdit" v-model="form.description" autocomplete="off" />
         </el-form-item>
         <el-form-item label="失效时间" prop="expiration_time">
-          <el-date-picker v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
+          <el-date-picker :disabled="isEdit" v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
         </el-form-item>
-        <el-form-item label="绑定工作空间" prop="template_name">
-          <el-select multiple v-model="form.template_name" placeholder="请选择">
-            <el-option label="template-project" value="template-project" />
+        <el-form-item label="绑定工作空间" prop="spaces">
+          <el-select multiple v-model="form.spaces" placeholder="请选择">
+            <el-option v-for="item in spaceList" :key="item.id" :label="item.id" :value="item.id" />
           </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="cancel(formRef)">取消</el-button>
-          <el-button type="primary" @click="submitForm(formRef)">
+          <el-button @click="cancel">取消</el-button>
+          <el-button type="primary" @click="submitForm">
             确认
           </el-button>
         </span>
@@ -88,11 +93,11 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance, reactive } from 'vue'
+import { getCurrentInstance, reactive, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
-import { fetchComponentsAction, autoDeployment } from '@/api/flow';
+import { fetchComponentsAction, autoDeployment, autoDeploymentPut } from '@/api/flow';
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
@@ -102,19 +107,23 @@ const router = useRouter()
 const dialogVisible = ref(false)
 const formLabelWidth = '140px'
 const projectList = ref([])
+const spaceList = ref([])
 
 const isEdit = ref(false)
+const editData = ref(null)
 
 const form = reactive({
   deployment_name: '',
   template_name: '',
   description: '',
   expiration_time: null,
+  spaces: []
 })
 const formRef = ref()
 
+//发布项目
 const deployProject = (data) => {
-  ElMessageBox.alert('是否要部署项目？', '提示', { 
+  ElMessageBox.alert('是否要发布项目？', '提示', { 
     showCancelButton: true,
     confirmButtonText: '是',
     cancelButtonText: '否',
@@ -127,14 +136,11 @@ const deployProject = (data) => {
 }
 
 const deployProjectSubmit = (data) => {
-  const params = {
-    "type": "projects",
-    "id": data.id,
-    "attributes": {
-        "release": true
-    }
+  const paramsValue = {
+    "project": data.id,
+    "action": "release"
   }
-  updateItem('projects', {data: params}).then(res=>{
+  autoDeploymentPut(paramsValue).then(res=>{
     ElMessage({
       message: '发布项目成功',
       type: 'success',
@@ -178,13 +184,24 @@ const deleteProjectSubmit = (data) => {
   })
 }
 
+// 打开编辑弹窗
 const editProject = (data) => {
+  editData.value = data
+  const params = {
+    deployment_name: data.attributes.name,
+    template_name: data.attributes.template,
+    description: data.attributes.description,
+    expiration_time: data.attributes.exp,
+    spaces: data.relationships.spaces.data.map(it => it.id)
+  }
   isEdit.value = true
-  form.deployment_name = data.attributes.name
-  form.template_name = data.attributes.template
-  form.description = data.attributes.description
-  form.expiration_time = data.attributes.exp
-  dialogVisible.value = true
+  getwovespace().then(res => {
+    spaceList.value = res.data
+    dialogVisible.value = true
+    nextTick(() => {
+      Object.assign(form, params)
+    })
+  })
 }
 
 const rules = reactive({
@@ -208,10 +225,10 @@ const rules = reactive({
   ]
 })
 
-const cancel = (formEl) => {
+const cancel = () => {
   dialogVisible.value = false
-  if (!formEl) return
-  formEl.resetFields()
+  formRef.value.resetFields()
+  editData.value = null
 }
 
 async function getComponentsAction(name) {
@@ -223,21 +240,70 @@ async function getComponentsAction(name) {
 }
 
 const addProject = () => {
-  // contactMessageBox((err)=>{console.log(err)})
-  dialogVisible.value = true
+  isEdit.value = false
+  getwovespace().then(res => {
+    spaceList.value = res.data
+    dialogVisible.value = true
+  })
 }
 
-const submitForm = async (formEl) => {
-  if (!formEl) return
-  await formEl.validate((valid, fields) => {
+const getwovespace = async() => {
+  const spaces = await findAll('spaces', {
+    'filter[project]': ' '
+  })
+  return spaces
+}
+
+const submitForm = async() => {
+  // if (!formEl) return
+  await formRef.value.validate((valid, fields) => {
     if (valid) {
-      creation()
+        isEdit.value ? editProjectData() : creation()
     } else {
       console.log('error submit!', fields)
     }
   })
 }
 
+//编辑项目
+const editProjectData = async () => {
+  try {
+    const currentSpaces = editData.value.relationships.spaces.data.map(it => it.id)
+    const newSpaces = form.spaces
+    const addspaces = newSpaces.filter(it => !currentSpaces.includes(it))
+    const deletespaces = currentSpaces.filter(it => !newSpaces.includes(it))
+    if (addspaces.length > 0) {
+      const paramsValue = {
+        "project": form.deployment_name,
+        "workspaces": addspaces,
+        "action": "bond"
+      }
+      await autoDeploymentPut(paramsValue)
+    }
+    if (deletespaces.length > 0) {
+      const paramsValue = {
+        "project": form.deployment_name,
+        "workspaces": deletespaces,
+        "action": "unbond"
+      }
+      await autoDeploymentPut(paramsValue)
+    }
+    ElMessage({
+      message: '修改成功',
+      type: 'success',
+    })
+    getList()
+    cancel()
+  } catch (error) {
+    ElMessage({
+      message: '编辑失败',
+      type: 'error',
+    })
+    console.log(error)
+  }
+}
+
+//创建项目
 const creation = () => {
   try {
     const params = {
@@ -250,12 +316,22 @@ const creation = () => {
       "env": {}
     }
     autoDeployment(params).then((res) => {
-      ElMessage({
-        message: '创建成功',
-        type: 'success',
-      })
-      getList()
-      cancel(formRef.value)
+      // 绑定工作空间
+      if (form.spaces.length > 0) {
+        const paramsValue = {
+          "project": form.deployment_name,
+          "workspaces": form.spaces,
+          "action": "bond"
+        }
+        autoDeploymentPut(paramsValue).then((putres) => {
+          ElMessage({
+            message: '创建成功',
+            type: 'success',
+          })
+          getList()
+          cancel()
+        })
+      }
     }).catch(err => {
       console.log(err)
       ElMessage({
@@ -336,15 +412,16 @@ function formatter(thistime, fmt) {
 }
 
 getList()
+
 </script>
 <script>
 import { h, ref } from 'vue'
 import jsCookie from 'js-cookie';
 import { contactMessageBox } from "@/utils/messageBox"
+import objects from '@/store/modules/objects';
 export default {
   data() {
     return {
-      projectList: []
     }
   },
   created() {
@@ -404,6 +481,12 @@ $sizeToPc: 12px;
       .phone-number {
         color: #FF7900 !important;
       }
+    }
+  }
+
+  .add-space-dialog {
+    .el-select {
+      width: 100%;
     }
   }
 

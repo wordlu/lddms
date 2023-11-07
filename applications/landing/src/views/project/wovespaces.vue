@@ -54,7 +54,6 @@
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择">
-            <!-- template-base、template-kpi、template-scene、template-label -->
             <el-option label="template-base" value="template-base" />
             <el-option label="template-kpi" value="template-kpi" />
             <el-option label="template-scene" value="template-scene" />
@@ -139,7 +138,6 @@ async function getComponentsAction(name) {
 }
 
 const addProject = () => {
-  // contactMessageBox((err)=>{console.log(err)})
   dialogVisible.value = true
 }
 
