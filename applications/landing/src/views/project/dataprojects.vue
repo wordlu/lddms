@@ -40,7 +40,7 @@
             <!-- 操作按钮 -->
             <!-- <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" /> -->
             <div class="projectHomeMore">
-              <el-icon><Promotion @click="deployProject(item)"/></el-icon>
+              <el-icon><Upload @click="deployProject(item)"/></el-icon>
               <el-icon><Delete @click="deleteProject(item)"/></el-icon>
               <el-icon><Edit @click="editProject(item)"/></el-icon>
             </div>
@@ -96,7 +96,7 @@
 import { getCurrentInstance, reactive, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
+import { Upload , Delete , Edit ,} from '@element-plus/icons-vue'
 import { fetchComponentsAction, autoDeployment, autoDeploymentPut } from '@/api/flow';
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 

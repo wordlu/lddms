@@ -37,7 +37,11 @@
               </div>
             </div>
             <!-- 操作按钮 -->
-            <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" />
+            <!-- <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" /> -->
+            <div class="projectHomeMore">
+              <el-icon><Delete @click="deleteProject(item)"/></el-icon>
+              <!-- <el-icon><Edit @click="editProject(item)"/></el-icon> -->
+            </div>
           </div>
 
           <div class="add-project-item" @click="addProject">
@@ -82,9 +86,10 @@
 <script setup>
 import { getCurrentInstance, reactive, } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { fetchComponentsAction, autoDeployment } from '@/api/flow'
-import { findAll } from '@/api/jsonApi'
+import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
 
@@ -139,6 +144,35 @@ async function getComponentsAction(name) {
 
 const addProject = () => {
   dialogVisible.value = true
+}
+
+const deleteProject = (data) => {
+  ElMessageBox.alert('是否要删除空间？', '提示', { 
+    showCancelButton: true,
+    confirmButtonText: '是',
+    cancelButtonText: '否',
+  }).then(() => {
+    deleteProjectSubmit(data)
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
+
+const deleteProjectSubmit = (data) => {
+  deleteItem('spaces', data.id).then(res=>{
+    ElMessage({
+      message: '删除空间成功',
+      type: 'success',
+    })
+    getList()
+  }).catch((err) => {
+    console.log(err)
+    ElMessage({
+      message: '删除空间失败',
+      type: 'error',
+    })
+  })
 }
 
 const submitForm = async (formEl) => {
@@ -433,9 +467,21 @@ $sizeToPc: 12px;
           .projectHomeMore {
             position: absolute;
             right: 23px;
-            top: 30.25px;
+            top: 22px;
             /* 01 Netural/N000 */
-            background: #FFFFFF;
+            background: transparent;
+
+            .el-icon {
+              color: #fff;
+              font-size: 20px;
+              width: 20px;
+              margin-left: 6px;
+            }
+
+            .el-icon:hover {
+              box-shadow: 0px 0px 1px rgba(155, 153, 153, 0.884), 0px 8px 16px rgba(167, 163, 163, 0.979);
+              border: none;
+            }
           }
         }
 
