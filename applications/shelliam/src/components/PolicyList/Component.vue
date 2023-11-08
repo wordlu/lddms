@@ -66,6 +66,7 @@ import  { ref } from "vue"
 import axios from "axios"
 import jsCookie from 'js-cookie'
 import { ElTable } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 interface Row {
   id: string
@@ -152,27 +153,54 @@ const RefreshData = () => {
 }
 
 const remove = () => {
-    const ids = multipleSelection.value.map(x => x.id)
-    console.log(ids)
-    const headers = {
-      "Content-Type": "application/json",
-      "Accept": "application/json",
-      "Ld-Project": window.server.client_name,
-      "Authorization": jsCookie.get('Token')
-    }
-    try {
-        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
-            params: {
-                ids: ids.join(',')
-            },
-            headers: headers
-        }).then((res) => {
-                console.log(res)
-                queryPolicyData(current.value)
+    ElMessageBox.confirm(
+        '确认删除?',
+        'Warning',
+        {
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+            type: 'warning',
+        }
+    )
+        .then(() => {
+            //  删除逻辑
+
+            const ids = multipleSelection.value.map(x => x.id)
+            console.log(ids)
+            const headers = {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Ld-Project": window.server.client_name,
+                "Authorization": jsCookie.get('Token')
+            }
+            try {
+                axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
+                    params: {
+                        ids: ids.join(',')
+                    },
+                    headers: headers
+                }).then((res) => {
+                    ElMessage({
+                message:  '删除成功',
+                type: 'success',
+                })
+                    console.log(res)
+                    queryPolicyData(current.value)
+                }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
             })
-    } catch (error) {
-        console.log(error)
-    }
+            } catch (error) {
+                console.log(error)
+            }
+            //删除逻辑结束
+        })
+        .catch(() => {
+        })
+
 }
 
 queryPolicyData(0)

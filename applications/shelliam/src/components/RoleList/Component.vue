@@ -76,7 +76,7 @@ import axios from "axios"
 import  { ArrowRight, Plus, Refresh, Delete} from "@element-plus/icons-vue"
 import jsCookie from 'js-cookie'
 import  { ref, onMounted } from "vue"
-import { ElTable } from 'element-plus'
+import { ElTable ,ElMessage, ElMessageBox} from 'element-plus'
 
 interface Option {
     id: String,
@@ -177,27 +177,56 @@ const create = () => {
     window.history.pushState(null,'',`/dmsshell/rolecreation`)
 }
 
+
+
 const remove = () => {
-    const headers = {
-      "Content-Type": "application/json",
-      "Accept": "application/json",
-      "Ld-Project": window.server.client_name,
-      "Authorization": jsCookie.get('Token')
-    }
-    const ids = multipleSelection.value.map(x => x.id)
-    const find = options.value.find(x => x.value == select.value)
-    try {
-        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/clients/${find.id}/roles`, {
-          params: {
-              ids: ids.join(',')
-          },
-          headers: headers
-        }).then((res) => {
-          queryRoleData(find.id)
+    ElMessageBox.confirm(
+        '确认删除?',
+        'Warning',
+        {
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+            type: 'warning',
+        }
+    )
+        .then(() => {
+            //  删除逻辑
+
+            const headers = {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Ld-Project": window.server.client_name,
+                "Authorization": jsCookie.get('Token')
+            }
+            const ids = multipleSelection.value.map(x => x.id)
+            const find = options.value.find(x => x.value == select.value)
+            try {
+                axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/clients/${find.id}/roles`, {
+                    params: {
+                        ids: ids.join(',')
+                    },
+                    headers: headers
+                }).then((res) => {
+                    ElMessage({
+                message:  '删除成功',
+                type: 'success',
+                })
+                    queryRoleData(find.id)
+                }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
+            })
+            } catch (error) {
+                console.log(error)
+            }
+            //删除逻辑结束
         })
-    } catch (error) {
-        console.log(error)
-    }
+        .catch(() => {
+        })
+
 }
 
 </script>

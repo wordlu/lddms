@@ -35,6 +35,7 @@ import axios from "axios"
 import  { ref, reactive } from "vue"
 // import type { TabsPaneContext } from 'element-plus'
 import RolePolicy from "./RolePolicy.vue"
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 // interface User {
 //   name: string
@@ -48,25 +49,53 @@ const router = useRouter()
 const query = reactive(router.currentRoute.value.query)
 
 const remove = () => {
-    const headers = {
-      "Content-Type": "application/json",
-      "Accept": "application/json",
-      "Ld-Project": window.server.client_name,
-      "Authorization": jsCookie.get('Token')
-    }
-    try {
-        axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles`, {
-          params: {
-              ids: query.roleId
-          },
-          headers: headers
-        }).then((res) => {
-          window.history.pushState(null,'',`/dmsshell/rolelist`)
+    ElMessageBox.confirm(
+        '确认删除?',
+        'Warning',
+        {
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+            type: 'warning',
+        }
+    )
+        .then(() => {
+            //  删除逻辑
+
+            const headers = {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Ld-Project": window.server.client_name,
+                "Authorization": jsCookie.get('Token')
+            }
+            try {
+                axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles`, {
+                    params: {
+                        ids: query.roleId
+                    },
+                    headers: headers
+                }).then((res) => {
+                    ElMessage({
+                message:  '删除成功',
+                type: 'success',
+                })
+                    window.history.pushState(null, '', `/dmsshell/rolelist`)
+                }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
+            })
+            } catch (error) {
+                console.log(error)
+            }
+            //删除逻辑结束
         })
-    } catch (error) {
-        console.log(error)
-    }
+        .catch(() => {
+        })
+
 }
+
 
 </script>
 
