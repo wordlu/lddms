@@ -9,7 +9,7 @@
             <el-form-item label="用户名">
                 <el-input v-model="form.username" />
             </el-form-item>
-            <el-form-item label="邮件">
+            <el-form-item label="邮箱">
                 <el-input v-model="form.email" />
             </el-form-item>
             <el-form-item label="密码">
