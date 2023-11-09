@@ -118,7 +118,7 @@ const rules = reactive({
     }
   ],
   template_name: [
-    { required: true, message: '请选择模板', trigger: 'blur' },
+    { required: true, message: '请选择模板', trigger: 'change' },
   ],
   description: [
     { required: true, message: '请输入描述', trigger: 'blur' },

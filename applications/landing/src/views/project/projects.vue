@@ -23,7 +23,7 @@
             <!-- 项目详情 -->
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
-              <div class="project-item-info-name">
+              <div class="project-item-info-name" :title="item.attributes.name">
                 {{ item.attributes.name }}
               </div>
               <!-- 时间 -->
@@ -305,6 +305,7 @@ $sizeToPc:12px;
               font-size: 18px;
               line-height: 28px;
               color: #FFFFFF;
+              width: 200px;
             }
             .project-item-info-date{
               margin-top: 4px;

@@ -24,7 +24,7 @@
             <!-- 项目详情 -->
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
-              <div class="project-item-info-name">
+              <div class="project-item-info-name" :title="item.attributes.name">
                 {{ item.attributes.name }}
               </div>
               <!-- 时间 -->
@@ -123,6 +123,13 @@ const formRef = ref()
 
 //发布项目
 const deployProject = (data) => {
+  if (data.attributes.status !== "deployed") {
+    ElMessage({
+      message: '项目暂未创建完成，不能部署',
+      type: 'warning',
+    })
+    return;
+  }
   ElMessageBox.alert('是否要发布项目？', '提示', { 
     showCancelButton: true,
     confirmButtonText: '是',
@@ -186,6 +193,13 @@ const deleteProjectSubmit = (data) => {
 
 // 打开编辑弹窗
 const editProject = (data) => {
+  if (data.attributes.status !== "deployed") {
+    ElMessage({
+      message: '项目暂未创建完成，不能编辑',
+      type: 'warning',
+    })
+    return;
+  }
   editData.value = data
   const params = {
     deployment_name: data.attributes.name,
@@ -215,7 +229,7 @@ const rules = reactive({
     }
   ],
   template_name: [
-    { required: true, message: '请选择模板', trigger: 'blur' },
+    { required: true, message: '请选择模板', trigger: 'change' },
   ],
   description: [
     { required: true, message: '请输入描述', trigger: 'blur' },
@@ -249,7 +263,8 @@ const addProject = () => {
 
 const getwovespace = async() => {
   const spaces = await findAll('spaces', {
-    'filter[project]': ' '
+    'status': 'deployed',
+    'filter[project]': '',
   })
   return spaces
 }
@@ -315,7 +330,7 @@ const creation = () => {
       "avatar": "cexun.ico",
       "env": {}
     }
-    autoDeployment(params).then((res) => {
+    autoDeployment(params).then(async (res) => {
       // 绑定工作空间
       if (form.spaces.length > 0) {
         const paramsValue = {
@@ -323,15 +338,14 @@ const creation = () => {
           "workspaces": form.spaces,
           "action": "bond"
         }
-        autoDeploymentPut(paramsValue).then((putres) => {
-          ElMessage({
-            message: '创建成功',
-            type: 'success',
-          })
-          getList()
-          cancel()
-        })
+        await autoDeploymentPut(paramsValue)
       }
+      ElMessage({
+        message: '创建成功',
+        type: 'success',
+      })
+      getList()
+      cancel()
     }).catch(err => {
       console.log(err)
       ElMessage({
@@ -346,7 +360,7 @@ const creation = () => {
 
 const getList = () => {
   findAll('projects', {
-    'release': false
+    'release': false,
   }).then((res) => {
     projectList.value = res.data
   }).catch(error => {
@@ -566,6 +580,11 @@ $sizeToPc: 12px;
               font-size: 18px;
               line-height: 28px;
               color: #FFFFFF;
+              width: 160px;
+              text-overflow: ellipsis;
+              overflow: hidden;
+              word-break: break-all;
+              white-space: nowrap;
             }
 
             .project-item-info-date {

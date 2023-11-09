@@ -3,7 +3,7 @@ function setQuery(module,params){
   if(params){
     let matrix = Object.entries(params)
     //清除空属性
-    matrix = filterArrayNull(matrix)
+    // matrix = filterArrayNull(matrix)
     //设置url
     matrix.forEach((item,index)=>{
       if(index == 0){
