@@ -7,6 +7,7 @@ var webpack = require('webpack');
 function resolve(dir) {
   return path.join(__dirname, dir)
 }
+
 module.exports = defineConfig({
   publicPath: `/apps/dataasset`,
   transpileDependencies: true,
@@ -17,16 +18,15 @@ module.exports = defineConfig({
       'Access-Control-Allow-Origin': '*',
     },
     open: true,
-    
     proxy:{
-      '/api': {
-        target: 'http://ca.dms.10.86.46.254.nip.io',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/api':'/api'
-        }
-      },
+      // '/api': {
+      //   target: 'http://ca.dms.10.86.46.254.nip.io',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/api':'/api'
+      //   }
+      // }
     },
     client:{
       overlay: false
@@ -51,7 +51,7 @@ module.exports = defineConfig({
         vue$: "vue/dist/vue.esm.js",
         '@': resolve('src')
       }
-    },
+    }
   },
   chainWebpack: config => {
     // set svg-sprite-loader

@@ -101,7 +101,7 @@ import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
 import fileManager from '@/components/fileManager/fileManager.vue';
 import { contactMessageBox } from "@/utils/messageBox"
-
+ 
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager, addTripTags
@@ -161,7 +161,6 @@ export default {
       addConnectorInnerVisible:false,
       iconsall:[],
       showFilterContent:false,
-
       // 新增trip相关标签的筛选
       reAllTagsTrip:0,
       oneClearTagTrip:{},
