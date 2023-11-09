@@ -24,7 +24,7 @@
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
               <div class="project-item-info-name">
-                {{ item.attributes.name }}
+                {{ item.attributes.alias ?  item.attributes.alias : item.attributes.name}}
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
@@ -55,6 +55,9 @@
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item label="空间名称" prop="deployment_name">
           <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
+        </el-form-item>
+        <el-form-item label="中文名称" prop="alias">
+          <el-input v-model="form.alias" autocomplete="off" placeholder="请填写中文名称" />
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择">
@@ -101,6 +104,7 @@ const projectList = ref([])
 
 const form = reactive({
   deployment_name: '',
+  alias: '',
   template_name: '',
   description: '',
   expiration_time: null,
@@ -190,6 +194,7 @@ const creation = () => {
   try {
     const params = {
       "category": "workspace",
+      "alias": form.alias,
       "deployment_name": form.deployment_name,
       "template_name": form.template_name,
       "description": form.description,
