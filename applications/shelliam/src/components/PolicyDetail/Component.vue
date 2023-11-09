@@ -52,9 +52,11 @@ import  { ArrowRight } from "@element-plus/icons-vue"
 import JsonDetail from "./JsonDetail.vue"
 import  { ref } from "vue"
 import { useRoute } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import jsCookie from 'js-cookie'
 import axios from "axios"
+
+
 
 const policyDetails = ref<any>({})
 const route = useRoute();
@@ -106,14 +108,35 @@ const onsave = (edt: string) => {
       axios.put(`http://${window.server.ssoPrefix}/api/access-policy/policies/${route.params.id}`, params, {
               headers: headers
           }).then((res) => {
+            ElMessage({
+                    message: '操作成功',
+                    type: 'success',
+                })
               window.history.pushState(null,'',`/dmsshell/policies`)
-          })
+          }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
+            })
   } catch (error) {
       console.log(error)
   }
 }
 
 const remove = () => {
+    ElMessageBox.confirm(
+    '确认删除策略?',
+    'Warning',
+    {
+      confirmButtonText: '删除',
+      cancelButtonText: '取消',
+      type: 'warning',
+    }
+  )
+    .then(() => {
+    //  删除逻辑
     const headers = {
       "Content-Type": "application/json",
       "Accept": "application/json",
@@ -127,12 +150,29 @@ const remove = () => {
             },
             headers: headers
         }).then((res) => {
+            ElMessage({
+                message:  '删除成功',
+                type: 'success',
+                })
                 console.log(res)
                 window.history.pushState(null,'',`/dmsshell/policies`)
+            }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
             })
     } catch (error) {
         console.log(error)
     }
+    // 
+    })
+    .catch(() => {
+    })
+
+
+    
 }
 
 const getPolicyDetail = () => {
@@ -145,7 +185,13 @@ const getPolicyDetail = () => {
   axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies/${route.params.id}`, {headers}).then((res) => {
     policyDetails.value = res.data
     text.value = JSON.stringify(res.data.statements)
-  })
+  }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
+            })
 }
 getPolicyDetail()
 

@@ -38,6 +38,7 @@ import axios from "axios"
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref, reactive, onMounted } from "vue"
 import jsCookie from 'js-cookie'
+import { ElMessage } from 'element-plus'
 
 interface Row {
     name: '',
@@ -110,7 +111,18 @@ const creation = () => {
             }, {
                 headers: headers
             }).then((res) => {
+                ElMessage({
+                message:  '添加成功',
+                type: 'success',
+                })
+
                 window.history.pushState(null,'',`/dmsshell/rolelist`)
+            }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
             })
     } catch (error) {
         console.log(error)

@@ -23,7 +23,7 @@
             <!-- 项目详情 -->
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
-              <div class="project-item-info-name">
+              <div class="project-item-info-name" :title="item.attributes.name">
                 {{ item.attributes.name }}
               </div>
               <!-- 时间 -->
@@ -37,12 +37,15 @@
               </div>
             </div>
             <!-- 操作按钮 -->
-            <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px"/>
+            <!-- <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px"/> -->
+            <div class="projectHomeMore">
+              <el-icon><Download @click="deployCancelProject(item)"/></el-icon>
+            </div>
           </div>
 
-          <div class="add-project-item" @click="addProject">
+          <!-- <div class="add-project-item" @click="addProject">
             <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -51,17 +54,65 @@
 <script setup>
 import { getCurrentInstance } from 'vue'
 import { useRouter , useRoute } from 'vue-router'
-import { fetchComponentsAction } from '@/api/flow';
+import { Download } from '@element-plus/icons-vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { fetchComponentsAction, autoDeploymentPut } from '@/api/flow';
 
 const { proxy } = getCurrentInstance()
 
+const projectList = ref([])
 const router = useRouter()
+
 async function getComponentsAction(name) {
   const data = {
     LDProject: encodeURI(name)
   }
   const res = await fetchComponentsAction(data)
   return res.frontend
+}
+
+//发布项目
+const deployCancelProject = (data) => {
+  ElMessageBox.alert('是否要撤销已发布的项目？', '提示', { 
+    showCancelButton: true,
+    confirmButtonText: '是',
+    cancelButtonText: '否',
+  }).then(() => {
+    deployCancelProjectSubmit(data)
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
+
+const deployCancelProjectSubmit = (data) => {
+  const paramsValue = {
+    "project": data.id,
+    "action": "unrelease"
+  }
+  autoDeploymentPut(paramsValue).then(res=>{
+    ElMessage({
+      message: '撤销发布项目成功',
+      type: 'success',
+    })
+    getList()
+  }).catch((err) => {
+    console.log(err)
+    ElMessage({
+      message: '撤销发布项目失败',
+      type: 'error',
+    })
+  })
+}
+
+const getList = () => {
+  findAll('projects',{
+    'release': true
+  }).then((res)=>{
+    projectList.value = res.data
+  }).catch(error=>{
+    console.log(error)
+  })
 }
 
 async function toProjectInfo(row){ 
@@ -89,6 +140,9 @@ async function toProjectInfo(row){
     window.open(`${window.location.protocol}//${row.attributes.ingress}`)
   }
 }
+
+getList()
+
 </script>
 <script>
 import { h, ref } from 'vue'
@@ -100,11 +154,9 @@ import { findAll } from '../../api/jsonApi'
 export default {
   data(){
     return{
-      projectList:[]
     }
   },
   created(){
-    this.getList()
   },
   methods:{
     clickProjectHomeSet() {
@@ -133,16 +185,6 @@ export default {
       }
       return fmt;
     },
-    getList(){
-      findAll('projects',{}).then((res)=>{
-        this.projectList = res.data
-      }).catch(error=>{
-        console.log(error)
-      })
-    },
-    addProject(){
-      contactMessageBox((err)=>{console.log(err)})
-    }
   }
 }
 </script>
@@ -263,6 +305,7 @@ $sizeToPc:12px;
               font-size: 18px;
               line-height: 28px;
               color: #FFFFFF;
+              width: 200px;
             }
             .project-item-info-date{
               margin-top: 4px;
@@ -286,12 +329,24 @@ $sizeToPc:12px;
             }
           }
 
-          .projectHomeMore{
+          .projectHomeMore {
             position: absolute;
             right: 23px;
-            top: 30.25px;
+            top: 22px;
             /* 01 Netural/N000 */
-            background: #FFFFFF;
+            background: transparent;
+
+            .el-icon {
+              color: #fff;
+              font-size: 20px;
+              width: 20px;
+              margin-left: 6px;
+            }
+
+            .el-icon:hover {
+              box-shadow: 0px 0px 1px rgba(155, 153, 153, 0.884), 0px 8px 16px rgba(167, 163, 163, 0.979);
+              border: none;
+            }
           }
         }
 

@@ -10,10 +10,20 @@ export function fetchComponentsAction(query) {
   })
 }
 
+// 创建项目
 export function autoDeployment(data){
   return request({
     url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
     method: 'post',
+    data
+  })
+}
+
+// 绑定/解绑项目和工作空间
+export function autoDeploymentPut(data){
+  return request({
+    url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
+    method: 'put',
     data
   })
 }

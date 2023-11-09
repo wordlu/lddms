@@ -54,7 +54,7 @@
             </div>
         </div>
 
-        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色">
+        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加权限">
           <el-table
               ref="multipleAddPolicyTableRef"
               :data="gridData"

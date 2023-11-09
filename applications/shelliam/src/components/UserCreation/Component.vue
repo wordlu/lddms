@@ -9,7 +9,7 @@
             <el-form-item label="用户名">
                 <el-input v-model="form.username" />
             </el-form-item>
-            <el-form-item label="邮件">
+            <el-form-item label="邮箱">
                 <el-input v-model="form.email" />
             </el-form-item>
             <el-form-item label="密码">
@@ -96,6 +96,10 @@ const creation = () => {
             }).then((res) => {
                 console.log(res)
                 // window.location = "/userlist"
+                ElMessage({
+                message:  '添加成功',
+                type: 'success',
+                })
                 window.history.pushState(null,'',`/dmsshell/userlist`)
             }).catch(err => {
               const {response: {data: {errorMessage}}} = err
