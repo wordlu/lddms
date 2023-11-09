@@ -61,7 +61,7 @@
       :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item label="项目名称" prop="deployment_name">
-          <el-input :disabled="isEdit" v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
+          <el-input :disabled="isEdit" v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-'" />
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择" :disabled="isEdit">
@@ -209,8 +209,8 @@ const rules = reactive({
     { required: true, message: '请输入项目名称', trigger: 'blur' },
     {
       required: true,
-      pattern: /^[a-zA-Z]([-a-zA-Z0-9]{0,30})$/,
-      message: "名称需以字母开头，可包含字母、数字及'-'，小于30个字符",
+      pattern: /^[a-z]([-a-z0-9]{0,30})$/,
+      message: "名称需以小写字母开头，可包含小写字母、数字及'-'",
       trigger: 'blur'
     }
   ],

@@ -97,7 +97,6 @@ const deployCancelProjectSubmit = (data) => {
     })
     getList()
   }).catch((err) => {
-    debugger
     console.log(err)
     ElMessage({
       message: '撤销发布项目失败',
