@@ -109,8 +109,18 @@ const remove = () => {
     axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
       headers: headers
     }).then((res) => {
+      ElMessage({
+                message:  '删除成功',
+                type: 'success',
+                })
       window.history.pushState(null,'',`/dmsshell/userlist`)
-    })
+    }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
+            })
   } catch (error) {
     console.log(error)
   }

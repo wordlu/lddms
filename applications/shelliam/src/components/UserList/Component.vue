@@ -64,6 +64,7 @@ import  { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
 import jsCookie from 'js-cookie'
 // import http from '@/api/http';
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 interface Row {
   id: string,
@@ -146,7 +147,19 @@ const change = () => {
 }
 
 const remove = () => {
-    const ids = multipleSelection.value.map(x => x.id)
+    ElMessageBox.confirm(
+        '确认删除?',
+        'Warning',
+        {
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+            type: 'warning',
+        }
+    )
+        .then(() => {
+            //  删除逻辑
+
+            const ids = multipleSelection.value.map(x => x.id)
     console.log(ids)
     const headers = {
       "Content-Type": "application/json",
@@ -161,13 +174,29 @@ const remove = () => {
             },
             headers: headers
         }).then((res) => {
+            ElMessage({
+                    message: '操作成功',
+                    type: 'success',
+                })
                 console.log(res)
                 queryUserData(current.value)
+            }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
             })
     } catch (error) {
         console.log(error)
     }
+            //删除逻辑结束
+        })
+        .catch(() => {
+        })
+
 }
+
 
 const formatter = (thistime:any, fmt:string) => {
   if (!thistime) return '--'

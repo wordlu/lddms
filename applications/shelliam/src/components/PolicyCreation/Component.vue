@@ -98,8 +98,18 @@ const onsave = (edt: string) => {
       axios.post(`http://${window.server.ssoPrefix}/api/access-policy/policies`, params, {
               headers: headers
           }).then((res) => {
+            ElMessage({
+                    message: '操作成功',
+                    type: 'success',
+                })
               window.history.pushState(null,'',`/dmsshell/policies`)
-          })
+          }).catch(err => {
+                const {response: {data: {errorMessage}}} = err
+                ElMessage({
+                    message: errorMessage ? errorMessage : '操作失败',
+                    type: 'error',
+                })
+            })
     } catch (error) {
         console.log(error)
     }

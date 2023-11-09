@@ -96,6 +96,10 @@ const creation = () => {
             }).then((res) => {
                 console.log(res)
                 // window.location = "/userlist"
+                ElMessage({
+                message:  '添加成功',
+                type: 'success',
+                })
                 window.history.pushState(null,'',`/dmsshell/userlist`)
             }).catch(err => {
               const {response: {data: {errorMessage}}} = err
