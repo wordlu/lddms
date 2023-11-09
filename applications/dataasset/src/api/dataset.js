@@ -15,3 +15,13 @@ export function func_file_tree(data) {
     method: 'get'
   })
 }
+
+// chart相关
+export function func_charts_adapter(data){
+  return request({
+    url: 'http://dms.10.86.14.200.nip.io/api/func-charts-adapter/',
+    // url: 'http://10.86.24.100:8000/',
+    method: 'post',
+    data
+  })
+}
