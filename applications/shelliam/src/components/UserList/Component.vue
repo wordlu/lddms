@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="mid-panel">
-                <el-input v-model="search" class="search-bar" placeholder="搜索用户名称" @change="change" :prefix-icon="Search"/>
+                <el-input v-model="search" class="search-bar" placeholder="搜索用户名称" @change="change" @input="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
                         <el-button type="text" :icon="ArrowRightBold"  @click="nextPage"/>
