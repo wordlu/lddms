@@ -50,7 +50,6 @@
       :activeRow="activeRow" 
       :iconsall="iconsall"
       v-if="showDetailVisible"/>
-
   </div>
 </template>
 

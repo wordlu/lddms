@@ -6,7 +6,7 @@
 export default {
   data(){
     return{
-      iframeUrl:'http://127.0.0.1:5174/visualization'
+      iframeUrl:'/bevfront/visualization'
     }
   },
   created(){
