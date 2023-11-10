@@ -125,7 +125,7 @@ const rules = reactive({
     { required: true, message: '请输入空间名称', trigger: 'blur' },
     {
       required: true,
-      pattern: /^[a-zA-Z]([-a-zA-Z0-9]{0,30})$/,
+      pattern: /^[a-z]([-a-z0-9]{0,30})$/,
       message: "名称需以字母开头，可包含字母、数字及'-'，小于30个字符",
       trigger: 'blur'
     }
