@@ -61,7 +61,7 @@
       :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item label="项目名称" prop="deployment_name">
-          <el-input :disabled="isEdit" v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-'" />
+          <el-input :disabled="isEdit" v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符" />
         </el-form-item>
         <el-form-item label="中文名称" prop="alias">
           <el-input v-model="form.alias" autocomplete="off" placeholder="请填写中文名称" />
@@ -116,7 +116,7 @@ const { proxy } = getCurrentInstance()
 const router = useRouter()
 
 const dialogVisible = ref(false)
-const formLabelWidth = '140px'
+const formLabelWidth = '120px'
 const projectList = ref([])
 const spaceList = ref([])
 
@@ -241,7 +241,7 @@ const rules = reactive({
     {
       required: true,
       pattern: /^[a-z]([-a-z0-9]{0,30})$/,
-      message: "名称需以小写字母开头，可包含小写字母、数字及'-'",
+      message: "名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符",
       trigger: 'blur'
     }
   ],
