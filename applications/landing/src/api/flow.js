@@ -19,6 +19,15 @@ export function autoDeployment(data){
   })
 }
 
+// 删除项目
+export function autoDeploymentDelete(data){
+  return request({
+    url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
+    method: 'delete',
+    data
+  })
+}
+
 // 绑定/解绑项目和工作空间
 export function autoDeploymentPut(data){
   return request({
