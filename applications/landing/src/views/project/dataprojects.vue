@@ -68,7 +68,8 @@
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择" :disabled="isEdit">
-            <el-option label="template-project" value="template-project" />
+            <el-option label="project-template" value="project-template" />
+            <el-option label="project-template-label" value="project-template-label" />
           </el-select>
         </el-form-item>
         <el-form-item label="描述" prop="description">
