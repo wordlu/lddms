@@ -91,7 +91,7 @@ import { getCurrentInstance, reactive, } from 'vue'
 import { useRouter } from 'vue-router'
 import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { fetchComponentsAction, autoDeployment } from '@/api/flow'
+import { fetchComponentsAction, autoDeployment, autoDeploymentDelete } from '@/api/flow'
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
@@ -164,7 +164,11 @@ const deleteProject = (data) => {
 }
 
 const deleteProjectSubmit = (data) => {
-  deleteItem('spaces', data.id).then(res=>{
+  const params = {
+    "deployment_name": data.id,
+    "category": "workspace"
+  }
+  autoDeploymentDelete(params).then(res=>{
     ElMessage({
       message: '删除空间成功',
       type: 'success',

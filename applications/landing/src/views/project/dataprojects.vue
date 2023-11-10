@@ -100,7 +100,7 @@ import { getCurrentInstance, reactive, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Upload , Delete , Edit ,} from '@element-plus/icons-vue'
-import { fetchComponentsAction, autoDeployment, autoDeploymentPut } from '@/api/flow';
+import { fetchComponentsAction, autoDeployment, autoDeploymentPut, autoDeploymentDelete } from '@/api/flow';
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 
 const { proxy } = getCurrentInstance()
@@ -180,7 +180,11 @@ const deleteProject = (data) => {
 }
 
 const deleteProjectSubmit = (data) => {
-  deleteItem('projects', data.id).then(res=>{
+  const params = {
+    "deployment_name": data.id,
+    "category": "project"
+  }
+  autoDeploymentDelete(params).then(res=>{
     ElMessage({
       message: '删除项目成功',
       type: 'success',
@@ -193,6 +197,19 @@ const deleteProjectSubmit = (data) => {
       type: 'error',
     })
   })
+  // deleteItem('projects', data.id).then(res=>{
+  //   ElMessage({
+  //     message: '删除项目成功',
+  //     type: 'success',
+  //   })
+  //   getList()
+  // }).catch((err) => {
+  //   console.log(err)
+  //   ElMessage({
+  //     message: '删除项目失败',
+  //     type: 'error',
+  //   })
+  // })
 }
 
 // 打开编辑弹窗
