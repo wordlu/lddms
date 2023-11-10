@@ -128,7 +128,7 @@ const form = reactive({
   alias: '',
   template_name: '',
   description: '',
-  env: '',
+  env: '{}',
   expiration_time: null,
   spaces: []
 })

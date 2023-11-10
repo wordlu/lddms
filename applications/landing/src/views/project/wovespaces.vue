@@ -113,7 +113,7 @@ const projectList = ref([])
 const form = reactive({
   deployment_name: '',
   alias: '',
-  env: '',
+  env: '{}',
   template_name: '',
   description: '',
   expiration_time: null,
