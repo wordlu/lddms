@@ -74,6 +74,14 @@
           <el-date-picker v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
         </el-form-item>
+        <el-form-item label="环境变量" prop="env">
+          <el-input
+            type="textarea"
+            :rows="3"
+            placeholder="请输入json字符串"
+            v-model="form.env">
+          </el-input>
+        </el-form-item>
       </el-form>
       <template #footer>
         <span class="dialog-footer">
@@ -105,6 +113,7 @@ const projectList = ref([])
 const form = reactive({
   deployment_name: '',
   alias: '',
+  env: '',
   template_name: '',
   description: '',
   expiration_time: null,
@@ -125,12 +134,32 @@ const rules = reactive({
     { required: true, message: '请选择模板', trigger: 'change' },
   ],
   description: [
-    { required: true, message: '请输入描述', trigger: 'blur' },
+    { required: false, message: '请输入描述', trigger: 'blur' },
   ],
   expiration_time: [
     { required: true, message: '请选择失效时间', trigger: 'blur' },
-  ]
+  ],
+  env: [
+    { 
+      required: false,
+      validator: (rule, value, callback) => {
+        return isJsonString(value)
+      },
+      message: '请输入JSON字符串',
+      trigger: ['blur', 'change']
+    }
+  ],
 })
+
+
+function isJsonString(str) {
+  try {
+    JSON.parse(str)
+    return true
+  } catch (err) {
+    return false
+  }
+}
 
 const cancel = (formEl) => {
   dialogVisible.value = false
@@ -204,7 +233,7 @@ const creation = () => {
       "description": form.description,
       "expiration_time": formatter(form.expiration_time, "yyyy-MM-dd hh:mm:ss"),
       "avatar": "cexun.ico",
-      "env": {}
+      "env": JSON.parse(form.env),
     }
     autoDeployment(params).then((res) => {
       ElMessage({

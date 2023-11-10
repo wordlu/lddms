@@ -83,6 +83,14 @@
             <el-option v-for="item in spaceList" :key="item.id" :label="item.id" :value="item.id" />
           </el-select>
         </el-form-item>
+        <el-form-item label="环境变量" prop="env">
+          <el-input
+            type="textarea"
+            :rows="3"
+            placeholder="请输入json字符串"
+            v-model="form.env">
+          </el-input>
+        </el-form-item>
       </el-form>
       <template #footer>
         <span class="dialog-footer">
@@ -120,6 +128,7 @@ const form = reactive({
   alias: '',
   template_name: '',
   description: '',
+  env: '',
   expiration_time: null,
   spaces: []
 })
@@ -197,19 +206,6 @@ const deleteProjectSubmit = (data) => {
       type: 'error',
     })
   })
-  // deleteItem('projects', data.id).then(res=>{
-  //   ElMessage({
-  //     message: '删除项目成功',
-  //     type: 'success',
-  //   })
-  //   getList()
-  // }).catch((err) => {
-  //   console.log(err)
-  //   ElMessage({
-  //     message: '删除项目失败',
-  //     type: 'error',
-  //   })
-  // })
 }
 
 // 打开编辑弹窗
@@ -253,12 +249,31 @@ const rules = reactive({
     { required: true, message: '请选择模板', trigger: 'change' },
   ],
   description: [
-    { required: true, message: '请输入描述', trigger: 'blur' },
+    { required: false, message: '请输入描述', trigger: 'blur' },
   ],
   expiration_time: [
     { required: true, message: '请选择失效时间', trigger: 'blur' },
-  ]
+  ],
+  env: [
+    { 
+      required: false,
+      validator: (rule, value, callback) => {
+        return isJsonString(value)
+      },
+      message: '请输入JSON字符串',
+      trigger: ['blur', 'change']
+    }
+  ],
 })
+
+function isJsonString(str) {
+  try {
+    JSON.parse(str)
+    return true
+  } catch (err) {
+    return false
+  }
+}
 
 const cancel = () => {
   dialogVisible.value = false
@@ -350,7 +365,7 @@ const creation = () => {
       "description": form.description,
       "expiration_time": formatter(form.expiration_time, "yyyy-MM-dd hh:mm:ss"),
       "avatar": "cexun.ico",
-      "env": {}
+      "env": JSON.parse(form.env)
     }
     autoDeployment(params).then(async (res) => {
       // 绑定工作空间
