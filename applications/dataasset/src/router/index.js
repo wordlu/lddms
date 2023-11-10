@@ -21,7 +21,7 @@ const routes = [{
         component: overview
       },
       {
-        path: 'visualization/:dataset/:prefix',
+        path: 'visualization/:dataset/:app_name/:prefix',
         name: 'visualization',
         component: visualization
       },

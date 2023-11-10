@@ -17,7 +17,9 @@
       </el-table-column>
       <el-table-column
         label="采集方式">
-        <template slot-scope="scope"></template>
+        <template slot-scope="scope">
+          {{ scope.row.roadclass?scope.row.roadclass.toString():'' }}
+        </template>
       </el-table-column>
       <el-table-column
         label="采集项目">
@@ -28,19 +30,19 @@
       <el-table-column
         label="采集车">
         <template slot-scope="scope">
-          京K88888
+          {{ scope.row.vehicle?scope.row.vehicle.toString():''}}
         </template>
       </el-table-column>
       <el-table-column
         label="采集人员">
         <template slot-scope="scope">
-          李浩东
+          {{ scope.row.drivers?scope.row.drivers.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
         label="采集时间">
         <template slot-scope="scope">
-          2023-11-4 12:34:55
+          {{ formatter(scope.row.collecttime,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <el-table-column
@@ -66,15 +68,15 @@
         show-overflow-tooltip
         label="采集硬件">
         <template slot-scope="scope">
-          innoviz 128 线 * 6
+          {{ scope.row.sensor?scope.row.sensor.toString():'' }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="集成方案">
         <template slot-scope="scope">
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="质量分数">
@@ -235,7 +237,7 @@ export default {
     handleCommand(command, row) {
       if(command == '数据详情'){
         // this.$emit('showDetailClick', row);
-        this.$router.push({name:'visualization',params:{dataset:row.id,prefix:row.prefix}})
+        this.$router.push({name:'visualization',params:{dataset:row.id,prefix:row.prefix,app_name:'dataset'}})
       }else if(command == '删除'){
         this.$confirm('确认删除？')
         .then(_ => {

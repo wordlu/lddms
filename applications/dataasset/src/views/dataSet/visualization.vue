@@ -10,7 +10,7 @@ export default {
     }
   },
   created(){
-    this.iframeUrl += `?dataset=${this.$route.params.dataset}&prefix=${this.$route.params.prefix}`
+    this.iframeUrl += `?dataset=${this.$route.params.dataset}&prefix=${this.$route.params.prefix}&app_name=dataset`
   }
 }
 </script>
