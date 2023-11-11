@@ -22,11 +22,11 @@
                 <el-input v-model="search" class="search-bar" placeholder="搜索策略名称" @change="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
+                        <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
                     </div>
-                    <el-text size="large">{{ current }}</el-text>
+                    <el-text size="large">{{ current + 1 }}</el-text>
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
+                        <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
                     </div>
                 </div>
             </div>
@@ -60,8 +60,8 @@
               :data="gridData"
               :height="400"
               style="width: 100%"
-              @selection-change="handleAddRoleSelectionChange"
-          >
+              @selection-change="handleAddRoleSelectionChange">
+
               <el-table-column type="selection" width="55" />
               <el-table-column property="id" label="ID">
               </el-table-column>
@@ -106,7 +106,7 @@ const query = reactive(router.currentRoute.value.query)
 
 const dialogTableVisible = ref(false)
 
-const current = ref(1)
+const current = ref(0)
 const step = ref(10)
 const search = ref('')
 const tableData = ref<any>([])
@@ -235,9 +235,10 @@ const getAllPolicy = (page:number) => {
     "Authorization": jsCookie.get('Token')
   }
   const params = {
-    offset: step.value * page,
-    limit: step.value,
-    name: search.value
+    // offset: step.value * page,
+    // limit: step.value,
+    // name: search.value
+    limit: 999,
   }
   axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
     headers: headers,
