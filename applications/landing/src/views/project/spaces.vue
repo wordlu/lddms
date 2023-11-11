@@ -24,7 +24,7 @@
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
               <div class="project-item-info-name">
-                {{ item.attributes.name }}
+                {{ item.attributes.alias}}
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
