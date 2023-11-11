@@ -57,7 +57,7 @@
           <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符" />
         </el-form-item>
         <el-form-item label="中文名称" prop="alias">
-          <el-input v-model="form.alias" autocomplete="off" placeholder="请填写中文名称" />
+          <el-input v-model="form.alias" :disabled="isEdit" autocomplete="off" placeholder="请填写中文名称" />
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择">
