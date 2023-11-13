@@ -10,12 +10,11 @@
                     <div class="info-detail">
                         <b>简介</b>
                         <br>
-                        <p>数据治理与集成是稳定高效的智能驾驶数据前处理方案，致力于提供异构采集数据源之间高速实现数据标准化过程，并构建</p>
-                        <p>数据资产地图功能的能力。支持离线、实时、以及两者混合的前处理方案。</p>
+                        <p style="text-align: left;text-indent: 32px;">数据治理与集成是稳定高效的智能驾驶数据前处理方案，致力于提供异构采集数据源之间高速实现数据标准化过程，并构建数据资产地图功能的能力。支持离线、实时、以及两者混合的前处理方案。</p>
                     </div>
-                    <div class="info-btn-group">
+                    <!-- <div class="info-btn-group">
                         <el-button type="danger" class="info-btn" >治理任务列表</el-button>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <div class="mid-panel">
@@ -31,7 +30,7 @@
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref } from "vue"
 
-const url = ref("https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg")
+const url = ref("http://dms.10.86.14.200.nip.io/icon/default/overview.jpg")
 
 </script>
 
@@ -57,6 +56,8 @@ const url = ref("https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0j
         flex-direction: row;
 
         .demo-image__lazy {
+          width: 100%;
+          margin-top: 20px;
             img {
                 width: 100%;
             }
