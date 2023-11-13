@@ -21,11 +21,11 @@
                 </el-input>
                 <div class="mid-group">
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
+                        <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
                     </div>
-                    <el-text size="large">{{ current }}</el-text>
+                    <el-text size="large">{{ current + 1 }}</el-text>
                     <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
+                        <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
                     </div>
                 </div>
             </div>
@@ -65,7 +65,7 @@ interface Role {
   date: string
 }
 
-const current = ref(1)
+const current = ref(0)
 const search = ref('')
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Role[]>([])

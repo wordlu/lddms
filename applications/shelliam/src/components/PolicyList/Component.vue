@@ -27,11 +27,11 @@
                 <el-input v-model="search" class="search-bar" placeholder="搜索权限名称" @change="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
-                        <el-button type="text" :icon="ArrowRightBold"  @click="nextPage"/>
+                        <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
                     </div>
-                    <el-text size="large">{{ current }}</el-text>
+                    <el-text size="large">{{ current + 1 }}</el-text>
                     <div class="ver-mid">
-                        <el-button type="text" :icon="ArrowLeftBold"  @click="prevPage"/>
+                        <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
                     </div>
                 </div>
             </div>
@@ -120,6 +120,7 @@ const queryPolicyData = (page: number) => {
           "Ld-Project": window.server.client_name,
           "Authorization": jsCookie.get('Token')
         }
+        // 没有返回count
         axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
           params: params, 
           headers: headers
