@@ -170,10 +170,10 @@ const deployProjectSubmit = (data) => {
     getList()
   }).catch((err) => {
     console.log(err)
-    ElMessage({
-      message: '发布项目失败',
-      type: 'error',
-    })
+    // ElMessage({
+    //   message: '发布项目失败',
+    //   type: 'error',
+    // })
   })
 }
 
@@ -203,10 +203,10 @@ const deleteProjectSubmit = (data) => {
     getList()
   }).catch((err) => {
     console.log(err)
-    ElMessage({
-      message: '删除项目失败',
-      type: 'error',
-    })
+    // ElMessage({
+    //   message: '删除项目失败',
+    //   type: 'error',
+    // })
   })
 }
 
@@ -353,10 +353,10 @@ const editProjectData = async () => {
     getList()
     cancel()
   } catch (error) {
-    ElMessage({
-      message: '编辑失败',
-      type: 'error',
-    })
+    // ElMessage({
+    //   message: '编辑失败',
+    //   type: 'error',
+    // })
     console.log(error)
   }
 }
@@ -392,10 +392,10 @@ const creation = () => {
       cancel()
     }).catch(err => {
       console.log(err)
-      ElMessage({
-        message: '添加失败',
-        type: 'error',
-      })
+      // ElMessage({
+      //   message: '添加失败',
+      //   type: 'error',
+      // })
     })
   } catch (error) {
     console.log(error)

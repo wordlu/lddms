@@ -205,10 +205,10 @@ const deleteProjectSubmit = (data) => {
     getList()
   }).catch((err) => {
     console.log(err)
-    ElMessage({
-      message: '删除空间失败',
-      type: 'error',
-    })
+    // ElMessage({
+    //   message: '删除空间失败',
+    //   type: 'error',
+    // })
   })
 }
 
@@ -244,10 +244,10 @@ const creation = () => {
       cancel(formRef.value)
     }).catch(err => {
       console.log(err)
-      ElMessage({
-        message: '添加失败',
-        type: 'error',
-      })
+      // ElMessage({
+      //   message: '添加失败',
+      //   type: 'error',
+      // })
     })
   } catch (error) {
     console.log(error)
