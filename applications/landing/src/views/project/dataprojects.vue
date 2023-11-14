@@ -80,12 +80,13 @@
             date-format="MMM DD, YYYY" time-format="HH:mm" />
         </el-form-item>
         <el-form-item label="绑定工作空间" prop="spaces">
-          <el-select multiple v-model="form.spaces" placeholder="请选择">
+          <el-select  multiple v-model="form.spaces" placeholder="请选择">
             <el-option v-for="item in spaceList" :key="item.id" :label="item.id" :value="item.id" />
           </el-select>
         </el-form-item>
         <el-form-item label="环境变量" prop="env">
           <el-input
+            :disabled="isEdit"
             type="textarea"
             :rows="3"
             placeholder="请输入json字符串"
@@ -223,8 +224,10 @@ const editProject = (data) => {
     deployment_name: data.attributes.name,
     template_name: data.attributes.template,
     description: data.attributes.description,
-    expiration_time: data.attributes.exp,
-    spaces: data.relationships.spaces.data.map(it => it.id)
+    expiration_time: formatter(data.attributes.exp, "yyyy-MM-dd hh:mm:ss"),
+    spaces: data.relationships.spaces.data.map(it => it.id),
+    env: JSON.stringify(data.attributes.env),
+    alias: data.attributes.alias
   }
   isEdit.value = true
   getwovespace().then(res => {
