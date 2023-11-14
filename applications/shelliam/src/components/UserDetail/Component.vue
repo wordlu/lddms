@@ -99,31 +99,53 @@ const resetPassword = () => {
 }
 
 const remove = () => {
-  const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Ld-Project": window.server.client_name,
-    "Authorization": jsCookie.get('Token')
-  }
-  try {
-    axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
-      headers: headers
-    }).then((res) => {
-      ElMessage({
-                message:  '删除成功',
-                type: 'success',
-                })
-      window.history.pushState(null,'',`/dmsshell/userlist`)
-    }).catch(err => {
-                const {response: {data: {errorMessage}}} = err
+
+
+  ElMessageBox.confirm(
+        '确认删除?',
+        'Warning',
+        {
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+            type: 'warning',
+        }
+    )
+        .then(() => {
+            //  删除逻辑
+
+            const headers = {
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+              "Ld-Project": window.server.client_name,
+              "Authorization": jsCookie.get('Token')
+            }
+            try {
+              axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
+                headers: headers
+              }).then((res) => {
                 ElMessage({
-                    message: errorMessage ? errorMessage : '操作失败',
-                    type: 'error',
-                })
-            })
-  } catch (error) {
-    console.log(error)
-  }
+                          message:  '删除成功',
+                          type: 'success',
+                          })
+                window.history.pushState(null,'',`/dmsshell/userlist`)
+              }).catch(err => {
+                          const {response: {data: {errorMessage}}} = err
+                          ElMessage({
+                              message: errorMessage ? errorMessage : '操作失败',
+                              type: 'error',
+                          })
+                      })
+            } catch (error) {
+              console.log(error)
+            }
+            //删除逻辑结束
+        })
+        .catch(() => {
+        })
+
+
+
+
 }
 
 const getUserDetail = () => {
