@@ -414,7 +414,7 @@ const getList = () => {
 
 //标注需要:标注项目编辑时不可选择空间
 const getSpaceDisabled = () => {
-  if (isEdit.value === true && editData.value.attributes && editData.value.attributes.template === 'project-template-label') return true;
+  if (isEdit.value === true && editData.value && editData.value.attributes && editData.value.attributes.template === 'project-template-label') return true;
   return false;
 }
 
