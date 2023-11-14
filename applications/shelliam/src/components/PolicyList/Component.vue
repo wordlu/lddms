@@ -24,7 +24,7 @@
                         <el-button :icon="Search" />
                     </template>
                 </el-input> -->
-                <el-input v-model="search" class="search-bar" placeholder="搜索权限名称" @change="change" :prefix-icon="Search"/>
+                <el-input v-model="search" class="search-bar" placeholder="搜索权限名称" @change="change" @input="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
                         <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
