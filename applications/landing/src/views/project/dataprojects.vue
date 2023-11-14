@@ -59,15 +59,15 @@
       :title="isEdit ? '编辑项目' : '创建项目'" 
       :before-close="cancel"
       :width="700">
-      <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
-        <el-form-item label="项目名称" prop="deployment_name">
+      <el-form :model="form" ref="formRef" :label-width="formLabelWidth" >
+        <el-form-item label="项目名称" prop="deployment_name" :rules="rules.deployment_name">
           <el-input :disabled="isEdit" v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符" />
         </el-form-item>
-        <el-form-item label="中文名称" prop="alias">
+        <el-form-item label="中文名称" prop="alias" :rules="rules.alias">
           <el-input :disabled="isEdit" v-model="form.alias" autocomplete="off" placeholder="请填写中文名称" />
         </el-form-item>
-        <el-form-item label="模板名称" prop="template_name">
-          <el-select v-model="form.template_name" placeholder="请选择" :disabled="isEdit">
+        <el-form-item label="模板名称" prop="template_name" :rules="rules.template_name" >
+          <el-select v-model="form.template_name" placeholder="请选择" :disabled="isEdit" @change="selectTemplate">
             <el-option label="project-template" value="project-template" />
             <el-option label="project-template-label" value="project-template-label" />
           </el-select>
@@ -75,17 +75,18 @@
         <el-form-item label="描述" prop="description">
           <el-input :disabled="isEdit" v-model="form.description" autocomplete="off" />
         </el-form-item>
-        <el-form-item label="失效时间" prop="expiration_time">
+        <el-form-item label="失效时间" prop="expiration_time" :rules="rules.expiration_time">
           <el-date-picker :disabled="isEdit" v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
         </el-form-item>
-        <el-form-item label="绑定工作空间" prop="spaces">
-          <el-select multiple v-model="form.spaces" placeholder="请选择">
+        <el-form-item label="绑定工作空间" prop="spaces" :rules="form.template_name!=='project-template-label' ? [{required: false}]:rules.spaces">
+          <el-select  multiple v-model="form.spaces" placeholder="请选择" :disabled="getSpaceDisabled()">
             <el-option v-for="item in spaceList" :key="item.id" :label="item.id" :value="item.id" />
           </el-select>
         </el-form-item>
         <el-form-item label="环境变量" prop="env">
           <el-input
+            :disabled="isEdit"
             type="textarea"
             :rows="3"
             placeholder="请输入json字符串"
@@ -223,8 +224,10 @@ const editProject = (data) => {
     deployment_name: data.attributes.name,
     template_name: data.attributes.template,
     description: data.attributes.description,
-    expiration_time: data.attributes.exp,
-    spaces: data.relationships.spaces.data.map(it => it.id)
+    expiration_time: formatter(data.attributes.exp, "yyyy-MM-dd hh:mm:ss"),
+    spaces: data.relationships.spaces.data.map(it => it.id),
+    env: JSON.stringify(data.attributes.env),
+    alias: data.attributes.alias
   }
   isEdit.value = true
   getwovespace().then(res => {
@@ -248,6 +251,9 @@ const rules = reactive({
   ],
   template_name: [
     { required: true, message: '请选择模板', trigger: 'change' },
+  ],
+  spaces: [
+    { required: true, message: '请选择空间', trigger: 'change' },
   ],
   description: [
     { required: false, message: '请输入描述', trigger: 'blur' },
@@ -404,6 +410,19 @@ const getList = () => {
   }).catch(error => {
     console.log(error)
   })
+}
+
+//标注需要:标注项目编辑时不可选择空间
+const getSpaceDisabled = () => {
+  if (isEdit.value === true && editData.value && editData.value.attributes && editData.value.attributes.template === 'project-template-label') return true;
+  return false;
+}
+
+//标注需要: 选择非标注项目时清除选择空间的校验
+const selectTemplate = (data) => {
+  if (data === "project-template") {
+    formRef.value.clearValidate(['spaces'])
+  }
 }
 
 async function toProjectInfo(row) {

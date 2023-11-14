@@ -124,6 +124,7 @@ const queryGovTasksData = (page: number) => {
     const params = {
       offset: step.value * page,
       limit: step.value,
+      sort: '-created',
       'filter[name][fuzzy-match]': search.value
     }
     findAll('tasks', params).then((res: any) => {
