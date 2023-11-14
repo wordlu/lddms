@@ -10,7 +10,7 @@
       remote
       placeholder="Search"
       class="header-search-select"
-      @change="change"
+      @change="change" @input="change"
     >
       <el-option v-for="item in options" :key="item.path" :value="item" :label="item.title.join(' > ')" />
     </el-select>

@@ -19,7 +19,7 @@
                         <el-button :icon="Search" />
                     </template>
                 </el-input> -->
-                <el-input v-model="search" class="search-bar" placeholder="搜索策略名称" @change="change" :prefix-icon="Search"/>
+                <el-input v-model="search" class="search-bar" placeholder="搜索策略名称" @change="change" @input="change" :prefix-icon="Search"/>
                 <div class="mid-group">
                     <div class="ver-mid">
                         <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
@@ -141,6 +141,9 @@ const refreshData = () => {
   getRolesPolicy(0)
   getAllPolicy(0)
 }
+const change = () => {
+  getRolesPolicy(0)
+}
 
 //删除权限
 const delPolicySubmit = () => {
@@ -205,7 +208,7 @@ const addRoleSubmit = () => {
 }
 
 
-//查询角色绑定的策略
+//查询角色绑定的策略  
 const getRolesPolicy = (page: number) => {
   const headers = {
     "Content-Type": "application/json",
@@ -215,7 +218,8 @@ const getRolesPolicy = (page: number) => {
   }
   const params = {
     offset: step.value * page,
-    limit: step.value
+    limit: step.value,
+    name: search.value
   }
   const url = `http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
   axios.get(url, {
