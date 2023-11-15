@@ -16,7 +16,7 @@
             <el-button
               v-loading.fullscreen.lock="fullscreenLoading"
               type="text"
-              @click="getList"
+              @click="getList('refresh')"
             >
               刷新
             </el-button>
@@ -410,7 +410,7 @@ const creation = () => {
   }
 }
 
-const getList = () => {
+const getList = (type) => {
   fullscreenLoading.value = true
   
   findAll('projects', {
@@ -418,6 +418,12 @@ const getList = () => {
   }).then((res) => {
     projectList.value = res.data
     fullscreenLoading.value = false
+    if (type === 'refresh') {
+      ElMessage({
+        message: '刷新成功',
+        type: 'success',
+      })
+    }
   }).catch(error => {
     fullscreenLoading.value = false
     console.log(error)

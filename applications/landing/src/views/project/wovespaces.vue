@@ -15,7 +15,7 @@
             <!-- <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="getList" /> -->
             <el-button
               type="text"
-              @click="getList"
+              @click="getList('refresh')"
             >
               刷新
             </el-button>
@@ -260,11 +260,17 @@ const creation = () => {
   }
 }
 
-const getList = () => {
+const getList = (type) => {
   findAll('spaces', {
     'release': false
   }).then((res) => {
     projectList.value = res.data
+    if (type === 'refresh') {
+      ElMessage({
+        message: '刷新成功',
+        type: 'success',
+      })
+    }
   }).catch(error => {
     console.log(error)
   })
