@@ -12,7 +12,14 @@
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet" />
+            <!-- <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="getList" /> -->
+            <el-button
+              v-loading.fullscreen.lock="fullscreenLoading"
+              type="text"
+              @click="getList"
+            >
+              刷新
+            </el-button>
           </div>
         </div>
         <!-- 列表 -->
@@ -113,6 +120,7 @@ import { Upload , Delete , Edit ,} from '@element-plus/icons-vue'
 import { fetchComponentsAction, autoDeployment, autoDeploymentPut, autoDeploymentDelete } from '@/api/flow';
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 
+const fullscreenLoading = ref(false)
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
@@ -403,11 +411,15 @@ const creation = () => {
 }
 
 const getList = () => {
+  fullscreenLoading.value = true
+  
   findAll('projects', {
     'release': false,
   }).then((res) => {
     projectList.value = res.data
+    fullscreenLoading.value = false
   }).catch(error => {
+    fullscreenLoading.value = false
     console.log(error)
   })
 }

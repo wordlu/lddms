@@ -12,7 +12,13 @@
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet" />
+            <!-- <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="getList" /> -->
+            <el-button
+              type="text"
+              @click="getList"
+            >
+              刷新
+            </el-button>
           </div>
         </div>
         <!-- 列表 -->
@@ -336,9 +342,9 @@ export default {
   created() {
   },
   methods: {
-    clickProjectHomeSet() {
-      contactMessageBox((err) => { console.log(err) })
-    },
+    // clickProjectHomeSet() {
+    //   contactMessageBox((err) => { console.log(err) })
+    // },
 
   }
 }

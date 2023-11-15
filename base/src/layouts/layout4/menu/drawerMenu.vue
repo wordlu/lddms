@@ -46,10 +46,12 @@ export default {
           }]
         }, {
           title: '系统管理',
-          productArray: [{
-            title: '工作空间列表',
-            url: '/landing/spaces'
-          }, {
+          productArray: [
+          // {
+          //   title: '工作空间列表',
+          //   url: '/landing/spaces'
+          // }, 
+          {
             title: '项目列表',
             url: '/landing/projects'
           }, {
