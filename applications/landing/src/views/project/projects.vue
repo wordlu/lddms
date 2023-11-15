@@ -14,7 +14,7 @@
           <div class="right">
             <!-- <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="getList"/> -->
             <el-button
-              @click="getList"
+              @click="getList('refresh')"
               type="text"
             >
               刷新
@@ -112,10 +112,16 @@ const deployCancelProjectSubmit = (data) => {
   })
 }
 
-const getList = () => {
+const getList = (type) => {
   findAll('projects',{
     'release': true
   }).then((res)=>{
+    if (type === 'refresh') {
+      ElMessage({
+        message: '刷新成功',
+        type: 'success',
+      })
+    }
     projectList.value = res.data
   }).catch(error=>{
     console.log(error)
