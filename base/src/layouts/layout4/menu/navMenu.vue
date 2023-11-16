@@ -16,13 +16,13 @@
             @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
         </el-submenu>
         <el-menu-item 
-            v-if="subMenuItem.type === 'elMenuItem'"
-            :key="sub_index"  :index="subMenuItem.index"
-            @click="setPath(subMenuItem)">
-            <template slot="title">
-              <i class="el-icon-document" style="color: #909399;"></i>
-              <span slot="title">{{ subMenuItem.title }}</span>
-            </template>
+          v-if="subMenuItem.type === 'elMenuItem'"
+          :key="sub_index" :index="subMenuItem.index"
+          @click="setPath(subMenuItem)">
+          <template slot="title">
+            <i class="el-icon-document" style="color: #909399;"></i>
+            <span slot="title">{{ subMenuItem.title }}</span>
+          </template>
         </el-menu-item>
       </template>
       

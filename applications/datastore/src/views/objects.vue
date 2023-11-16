@@ -20,8 +20,8 @@ interface User {
   date: string
   name: string
   address: string
-  type?:string
-  size?:number
+  type?: string
+  size?: number
 }
 
 const objects = ref()
@@ -35,7 +35,7 @@ const handleSelectionChange = (val: User[]) => {
   multipleSelection.value = val
 }
 
-//上传文件大小转换   
+//上传文件大小转换
 function byteChange(byte:number) {
   if (!byte) return;
   let size = "";
@@ -195,11 +195,10 @@ function formatter(thistime:any, fmt:any) {
         <el-table
           ref="multipleTableRef"
           :data="objects"
-          style="width: 100%"
+          style="width: 100%;height: 70vh;"
           @row-click="rowClick"
           @selection-change="handleSelectionChange"
-          v-loading="loading"
-        >
+          v-loading="loading">
           <el-table-column type="selection" width="55" />
           <el-table-column width="50">
             <template #default="scope">
@@ -256,7 +255,6 @@ function formatter(thistime:any, fmt:any) {
     &-input{
       width: 400px;
     }
-
     .createBucket{
       color: #ffffff!important;
     }
