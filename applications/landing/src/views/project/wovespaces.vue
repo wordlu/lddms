@@ -12,7 +12,13 @@
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet" />
+            <!-- <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="getList" /> -->
+            <el-button
+              type="text"
+              @click="getList('refresh')"
+            >
+              刷新
+            </el-button>
           </div>
         </div>
         <!-- 列表 -->
@@ -54,17 +60,17 @@
     <el-dialog v-model="dialogVisible" class="add-space-dialog" title="创建空间" :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item label="空间名称" prop="deployment_name">
-          <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以字母开头，可包含字母、数字、下划线及'-'" />
+          <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符" />
         </el-form-item>
         <el-form-item label="中文名称" prop="alias">
-          <el-input v-model="form.alias" autocomplete="off" placeholder="请填写中文名称" />
+          <el-input v-model="form.alias" :disabled="isEdit" autocomplete="off" placeholder="请填写中文名称" />
         </el-form-item>
         <el-form-item label="模板名称" prop="template_name">
           <el-select v-model="form.template_name" placeholder="请选择">
-            <el-option label="template-base" value="template-base" />
-            <el-option label="template-kpi" value="template-kpi" />
-            <el-option label="template-scene" value="template-scene" />
-            <el-option label="template-label" value="template-label" />
+            <el-option label="space-template-label" value="space-template-label" />
+            <el-option label="space-template-base" value="space-template-base" />
+            <el-option label="space-template-kpi" value="space-template-kpi" />
+            <el-option label="space-template-scene" value="space-template-scene" />
           </el-select>
         </el-form-item>
         <el-form-item label="描述" prop="description">
@@ -73,6 +79,14 @@
         <el-form-item label="失效时间" prop="expiration_time">
           <el-date-picker v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
+        </el-form-item>
+        <el-form-item label="环境变量" prop="env">
+          <el-input
+            type="textarea"
+            :rows="3"
+            placeholder="请输入json字符串"
+            v-model="form.env">
+          </el-input>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -99,12 +113,13 @@ const { proxy } = getCurrentInstance()
 const router = useRouter()
 
 const dialogVisible = ref(false)
-const formLabelWidth = '140px'
+const formLabelWidth = '120px'
 const projectList = ref([])
 
 const form = reactive({
   deployment_name: '',
   alias: '',
+  env: '{}',
   template_name: '',
   description: '',
   expiration_time: null,
@@ -116,8 +131,8 @@ const rules = reactive({
     { required: true, message: '请输入空间名称', trigger: 'blur' },
     {
       required: true,
-      pattern: /^[a-zA-Z]([-a-zA-Z0-9]{0,30})$/,
-      message: "名称需以字母开头，可包含字母、数字及'-'，小于30个字符",
+      pattern: /^[a-z]([-a-z0-9]{0,30})$/,
+      message: "名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符",
       trigger: 'blur'
     }
   ],
@@ -125,12 +140,32 @@ const rules = reactive({
     { required: true, message: '请选择模板', trigger: 'change' },
   ],
   description: [
-    { required: true, message: '请输入描述', trigger: 'blur' },
+    { required: false, message: '请输入描述', trigger: 'blur' },
   ],
   expiration_time: [
     { required: true, message: '请选择失效时间', trigger: 'blur' },
-  ]
+  ],
+  env: [
+    { 
+      required: false,
+      validator: (rule, value, callback) => {
+        return isJsonString(value)
+      },
+      message: '请输入JSON字符串',
+      trigger: ['blur', 'change']
+    }
+  ],
 })
+
+
+function isJsonString(str) {
+  try {
+    JSON.parse(str)
+    return true
+  } catch (err) {
+    return false
+  }
+}
 
 const cancel = (formEl) => {
   dialogVisible.value = false
@@ -176,10 +211,10 @@ const deleteProjectSubmit = (data) => {
     getList()
   }).catch((err) => {
     console.log(err)
-    ElMessage({
-      message: '删除空间失败',
-      type: 'error',
-    })
+    // ElMessage({
+    //   message: '删除空间失败',
+    //   type: 'error',
+    // })
   })
 }
 
@@ -204,7 +239,7 @@ const creation = () => {
       "description": form.description,
       "expiration_time": formatter(form.expiration_time, "yyyy-MM-dd hh:mm:ss"),
       "avatar": "cexun.ico",
-      "env": {}
+      "env": JSON.parse(form.env),
     }
     autoDeployment(params).then((res) => {
       ElMessage({
@@ -215,21 +250,27 @@ const creation = () => {
       cancel(formRef.value)
     }).catch(err => {
       console.log(err)
-      ElMessage({
-        message: '添加失败',
-        type: 'error',
-      })
+      // ElMessage({
+      //   message: '添加失败',
+      //   type: 'error',
+      // })
     })
   } catch (error) {
     console.log(error)
   }
 }
 
-const getList = () => {
+const getList = (type) => {
   findAll('spaces', {
     'release': false
   }).then((res) => {
     projectList.value = res.data
+    if (type === 'refresh') {
+      ElMessage({
+        message: '刷新成功',
+        type: 'success',
+      })
+    }
   }).catch(error => {
     console.log(error)
   })
@@ -307,9 +348,9 @@ export default {
   created() {
   },
   methods: {
-    clickProjectHomeSet() {
-      contactMessageBox((err) => { console.log(err) })
-    },
+    // clickProjectHomeSet() {
+    //   contactMessageBox((err) => { console.log(err) })
+    // },
 
   }
 }
@@ -329,9 +370,12 @@ $sizeToPc: 12px;
 
   .add-space-dialog {
 
-    .el-input,
+    // .el-input,
+    // .el-select {
+    //   width: 400px;
+    // }
     .el-select {
-      width: 400px;
+      width: 100%;
     }
   }
 

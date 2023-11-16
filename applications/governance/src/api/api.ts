@@ -19,3 +19,11 @@ export function funcGovernanceLog(query:any) {
     params: query
   })
 }
+
+export function getMdData(query) {
+  return request({
+    url: `http://dms.10.86.14.200.nip.io/${query.path}`,
+    method: 'get',
+    params: {}
+  })
+}

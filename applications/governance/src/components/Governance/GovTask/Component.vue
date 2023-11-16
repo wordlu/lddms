@@ -17,7 +17,7 @@
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索任务名称" @change="change" :prefix-icon="Search" />
+        <el-input v-model="search" class="search-bar" placeholder="搜索任务名称" @change="change" @input="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
             <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
@@ -124,6 +124,7 @@ const queryGovTasksData = (page: number) => {
     const params = {
       offset: step.value * page,
       limit: step.value,
+      sort: '-created',
       'filter[name][fuzzy-match]': search.value
     }
     findAll('tasks', params).then((res: any) => {

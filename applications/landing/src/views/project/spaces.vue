@@ -12,7 +12,13 @@
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet"/>
+            <!-- <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="getList"/> -->
+            <el-button
+              @click="getList('refresh')"
+              type="text"
+            >
+              刷新
+            </el-button>
           </div>
         </div>
         <!-- 列表 -->
@@ -24,7 +30,7 @@
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
               <div class="project-item-info-name">
-                {{ item.attributes.name }}
+                {{ item.attributes.alias}}
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
@@ -44,6 +50,7 @@
             <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
           </div> -->
         </div>
+        <el-empty v-if="projectList.length === 0" :image-size="200"></el-empty>
       </div>
     </div>
   </div>
@@ -134,11 +141,17 @@ export default {
       }
       return fmt;
     },
-    getList(){
+    getList(type){
       findAll('spaces',{
         'release': true
       }).then((res)=>{
         this.projectList = res.data
+        if (type === 'refresh') {
+          ElMessage({
+            message: '刷新成功',
+            type: 'success',
+          })
+        }
       }).catch(error=>{
         console.log(error)
       })

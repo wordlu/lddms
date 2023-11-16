@@ -91,7 +91,7 @@ interface Row {
     date: string
 }
 
-const count = ref(5)
+const count = ref(0)
 // const step = ref(15)
 // const search = ref('')
 // const current = ref(1)
@@ -136,7 +136,7 @@ const queryRoleData = (id: string) => {
           headers: headers
         }).then((res) => {
           data.value = res.data
-          console.log(res)
+          count.value = res.data.length
         })
     } catch (error) {
         console.log(error)
