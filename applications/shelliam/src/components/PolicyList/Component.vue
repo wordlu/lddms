@@ -78,6 +78,7 @@ const count = ref(5)
 const search = ref('')
 const step = ref(10)
 const current = ref(1)
+const currentmax = ref(0)
 const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
@@ -144,6 +145,7 @@ const queryPolicyData = (page: number) => {
       }
     }).then((res) => {
       count.value = res.data.meta.count
+      currentmax.value = Math.ceil(count.value / step.value)
       console.log(res)
     })
   } catch (error) {
@@ -258,6 +260,10 @@ queryPolicyData(0)
 
       .el-button--text {
         color: #FF7900;
+      }
+
+      .el-button--text.is-disabled {
+        color: rgba(255, 121, 0, 0.4);
       }
 
       button {

@@ -76,6 +76,7 @@ const count = ref(0)
 const step = ref(10)
 const search = ref('')
 const current = ref(0)
+const currentmax = ref(0)
 const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
@@ -138,6 +139,7 @@ const queryUserData = (page: number) => {
       headers: headers
     }).then((res) => {
       count.value = res.data
+      currentmax.value = Math.ceil(count.value / step.value)
       console.log(res)
     })
   } catch (error) {
@@ -272,6 +274,10 @@ const formatter = (thistime: any, fmt: string) => {
 
       .el-button--text {
         color: #FF7900;
+      }
+
+      .el-button--text.is-disabled {
+        color: rgba(255, 121, 0, 0.4);
       }
 
       button {
