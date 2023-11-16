@@ -80,9 +80,9 @@ async function toProjectInfo(row){
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
   jsCookie.set('frontendArray', frontendArray.toString());
-  jsCookie.set('projectName',row.name, options);
-  jsCookie.set('projectId',row.id, options);
-  jsCookie.set('frontendArray', frontendArray.toString(), options);
+  // jsCookie.set('projectName',row.name, options);
+  // jsCookie.set('projectId',row.id, options);
+  // jsCookie.set('frontendArray', frontendArray.toString(), options);
 
   proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
   if(row.type == 'navMenu'){
