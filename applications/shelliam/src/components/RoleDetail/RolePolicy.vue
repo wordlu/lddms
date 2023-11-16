@@ -54,7 +54,10 @@
             </div>
         </div>
 
-        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加权限">
+        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" title="添加权限">
+          <div class="search-policy">
+            <el-input v-model="searchPolicy" class="search-bar" placeholder="搜索策略名称" @change="policychange" @input="policychange" :prefix-icon="Search" />
+          </div>
           <el-table
               ref="multipleAddPolicyTableRef"
               :data="gridData"
@@ -109,6 +112,7 @@ const dialogTableVisible = ref(false)
 const current = ref(0)
 const step = ref(10)
 const search = ref('')
+const searchPolicy = ref('')
 const tableData = ref<any>([])
 const gridData = ref<any>([])
 const multipleAddPolicyTableRef = ref<InstanceType<typeof ElTable>>()
@@ -143,6 +147,10 @@ const refreshData = () => {
 }
 const change = () => {
   getRolesPolicy(0)
+}
+
+const policychange = () => {
+  getAllPolicy(0)
 }
 
 //删除权限
@@ -241,7 +249,7 @@ const getAllPolicy = (page:number) => {
   const params = {
     // offset: step.value * page,
     // limit: step.value,
-    // name: search.value
+    name: searchPolicy.value,
     limit: 999,
   }
   axios.get(`http://${window.server.ssoPrefix}/api/access-policy/policies`, {
@@ -284,20 +292,24 @@ getAllPolicy(0)
         font-weight: 700;
     }
 
+    .search-policy {
+      text-align: left;
+    }
+
     .panel {
         margin-top: 15px;
         flex-grow: 1;
         // border: 1px solid grey;
     }
 
+    .search-bar {
+      max-width: 300px;
+      padding: 10px
+    }
+
     .mid-panel {
         display:flex;
         flex-direction: row;
-        
-        .search-bar {
-            max-width: 300px;
-            padding: 10px
-        }
 
         .mid-group {
             flex-grow: 1;

@@ -56,6 +56,9 @@
     </div>
 
     <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色">
+      <div class="search-policy">
+        <el-input v-model="searchRole" class="search-bar" placeholder="搜索角色名称" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
+      </div>
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
         @selection-change="handleAddRoleSelectionChange">
         <el-table-column type="selection" width="55" />
@@ -105,6 +108,7 @@ interface Role {
 const route = useRoute();
 
 const dialogTableVisible = ref(false)
+const searchRole = ref('')
 
 const current = ref(1)
 const search = ref('')
@@ -231,6 +235,10 @@ const getUserRoles = () => {
   })
 }
 
+const rolechange = () => {
+  getAllRoles()
+}
+
 //查询所有角色
 const getAllRoles = () => {
   const headers = {
@@ -239,8 +247,13 @@ const getAllRoles = () => {
     "Ld-Project": window.server.client_name,
     "Authorization": jsCookie.get('Token')
   }
+  const params = {
+    name: searchRole.value,
+    limit: 999,
+  }
   axios.get(`http://${window.server.ssoPrefix}/api/access-policy/roles`, {
-    headers: headers
+    headers: headers,
+    params: params
   }).then((res) => {
     const rolesArr = res.data.filter((it: any) => it.roles && it.roles.length > 0)
     const roles = rolesArr.map((it: any) => {
@@ -288,20 +301,26 @@ getAllRoles()
     font-weight: 700;
   }
 
+  .search-policy {
+    text-align: left;
+  }
+
   .panel {
     margin-top: 15px;
     flex-grow: 1;
     // border: 1px solid grey;
   }
 
+  .search-bar {
+    max-width: 300px;
+    padding: 10px
+  }
+
   .mid-panel {
     display: flex;
     flex-direction: row;
 
-    .search-bar {
-      max-width: 300px;
-      padding: 10px
-    }
+    
 
     .mid-group {
       flex-grow: 1;

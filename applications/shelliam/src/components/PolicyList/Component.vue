@@ -20,11 +20,6 @@
         </div>
       </div>
       <div class="mid-panel">
-        <!-- <el-input v-model="search" class="search-bar">
-                    <template #prepend>
-                        <el-button :icon="Search" />
-                    </template>
-                </el-input> -->
         <el-input v-model="search" class="search-bar" placeholder="搜索权限名称" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
