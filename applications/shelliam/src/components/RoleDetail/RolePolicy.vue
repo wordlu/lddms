@@ -7,7 +7,7 @@
                         <b>策略</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="info" plain class="info-btn" @click="dialogTableVisible = true">添加权限</el-button>
+                        <el-button type="info" plain class="info-btn" @click="addRolePolicy">添加权限</el-button>
                         <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="delPolicySubmit">删除</el-button>
                         <el-button type="info" plain class="info-btn" @click="refreshData">刷新</el-button>
                     </div>
@@ -54,7 +54,7 @@
             </div>
         </div>
 
-        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" title="添加权限">
+        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" title="添加权限" :before-close="dialogTableClose">
           <div class="search-policy">
             <el-input v-model="searchPolicy" class="search-bar" placeholder="搜索策略名称" @change="policychange" @input="policychange" :prefix-icon="Search" />
           </div>
@@ -79,7 +79,7 @@
           </el-table>
           <template #footer>
             <span class="dialog-footer">
-              <el-button @click="dialogTableVisible = false">取消</el-button>
+              <el-button  @click="dialogTableClose">取消</el-button>
               <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
                 确认
               </el-button>
@@ -127,6 +127,16 @@ const handleSelectionChange = (val: Role[]) => {
     else isDeleteBtnDisabled.value = false
 }
 
+const dialogTableClose = () => { 
+  searchPolicy.value = '' 
+  dialogTableVisible.value = false 
+} 
+ 
+const addRolePolicy = () => { 
+  getAllPolicy(0)
+  dialogTableVisible.value = true 
+} 
+
 const handleAddRoleSelectionChange = (val: Role[]) => {
   multipleAddPolicySelection.value = val
     if (multipleAddPolicySelection.value.length === 1) isSubmitBtnDisabled.value = false
@@ -170,7 +180,8 @@ const delPolicySubmit = () => {
       headers: headers
   }).then((res) => {
     getRolesPolicy(0)
-    dialogTableVisible.value = false
+    // dialogTableVisible.value = false
+    dialogTableClose() 
     multipleTableRef.value.clearSelection()
     ElMessage({
       message: '删除权限成功',
@@ -201,7 +212,8 @@ const addRoleSubmit = () => {
       headers: headers
   }).then((res) => {
     getRolesPolicy(0)
-    dialogTableVisible.value = false
+    // dialogTableVisible.value = false
+    dialogTableClose() 
     multipleAddPolicyTableRef.value.clearSelection()
     ElMessage({
       message: '添加权限成功',
@@ -261,7 +273,7 @@ const getAllPolicy = (page:number) => {
 }
 
 getRolesPolicy(0)
-getAllPolicy(0)
+// getAllPolicy(0)
 
 </script>
 
