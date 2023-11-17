@@ -7,7 +7,7 @@
             <b>角色</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="addUserRole">添加角色</el-button>
+            <el-button type="primary" class="info-btn" @click="dialogTableVisible = true">添加角色</el-button>
             <el-button type="info" plain class="info-btn" @click="delRoleSubmit"
               :disabled="isDeleteBtnDisabled">删除</el-button>
             <el-button type="info" plain class="info-btn" @click="refreshData">刷新</el-button>
@@ -54,8 +54,8 @@
         </el-table>
       </div>
     </div>
-      
-    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色" :before-close="dialogTableClose">
+
+    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色">
       <div class="search-policy">
         <el-input v-model="searchRole" class="search-bar" placeholder="搜索角色名称" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
       </div>
@@ -78,7 +78,7 @@
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">取消</el-button>
+          <el-button @click="dialogTableVisible = false">取消</el-button>
           <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
             确认
           </el-button>
@@ -121,16 +121,6 @@ const multipleAddRoleSelection = ref<Role[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
 const isSubmitBtnDisabled = ref<boolean>(true)
 
-const dialogTableClose = () => {
-  searchRole.value = ''
-  dialogTableVisible.value = false
-}
-
-const addUserRole = () => {
-  getAllRoles()
-  dialogTableVisible.value = true
-}
-
 const handleSelectionChange = (val: Role[]) => {
   multipleSelection.value = val
   if (multipleSelection.value.length === 1) isDeleteBtnDisabled.value = false
@@ -172,7 +162,7 @@ const delRoleSubmit = () => {
     headers: headers
   }).then((res) => {
     getUserRoles()
-    dialogTableClose()
+    dialogTableVisible.value = false
     multipleTableRef.value.clearSelection()
     ElMessage({
       message: '删除角色成功',
@@ -203,7 +193,7 @@ const addRoleSubmit = () => {
     headers: headers
   }).then((res) => {
     getUserRoles()
-    dialogTableClose()
+    dialogTableVisible.value = false
     multipleAddRoleTableRef.value.clearSelection()
     ElMessage({
       message: '添加角色成功',
@@ -279,6 +269,7 @@ const getAllRoles = () => {
 }
 
 getUserRoles()
+getAllRoles()
 
 </script>
 
