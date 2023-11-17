@@ -36,7 +36,10 @@
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" 
+          @select="handlerSelect"
+          @row-click="rowClickHandle"
+          @selection-change="handleSelectionChange" highlight-current-row>
           <el-table-column type="selection" width="55" />
           <el-table-column property="name" label="客户端名称">
             <template #default="scope">
@@ -60,6 +63,7 @@
         <el-input v-model="searchRole" class="search-bar" placeholder="搜索角色名称" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
       </div>
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
+        @select="handlerAddRoleSelect"
         @selection-change="handleAddRoleSelectionChange">
         <el-table-column type="selection" width="55" />
         <el-table-column property="name" label="客户端名称">
@@ -118,16 +122,19 @@ const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleAddRoleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Role[]>([])
 const multipleAddRoleSelection = ref<Role[]>([])
-const isDeleteBtnDisabled = ref<boolean>(true)
+const isDeleteBtnDisabled = ref<boolean>(false)
 const isSubmitBtnDisabled = ref<boolean>(true)
 
 const handleSelectionChange = (val: Role[]) => {
+  if (val.length > 1) return;
   multipleSelection.value = val
+  console.log(multipleSelection.value)
   if (multipleSelection.value.length === 1) isDeleteBtnDisabled.value = false
   else isDeleteBtnDisabled.value = true
 }
 
 const handleAddRoleSelectionChange = (val: Role[]) => {
+  if (val.length > 1) return;
   multipleAddRoleSelection.value = val
   if (multipleAddRoleSelection.value.length === 1) isSubmitBtnDisabled.value = false
   else isSubmitBtnDisabled.value = true
@@ -135,6 +142,34 @@ const handleAddRoleSelectionChange = (val: Role[]) => {
 
 const change = () => {
   getUserRoles()
+}
+
+// 表格某一行的单击事件
+function rowClickHandle(row:any) {
+  const selectData = multipleSelection.value
+  multipleTableRef.value.clearSelection()
+  if (selectData.length == 1) {
+    const [item] = selectData;
+    const shouldSelect = item !== row;
+    multipleTableRef.value.toggleRowSelection(row, shouldSelect);
+  } else {
+    multipleTableRef.value.toggleRowSelection(row, true);
+  }
+}
+
+// 当用户手动勾选数据行的 Checkbox 时触发的事件
+const handlerSelect = (selection:any, row:any) => {
+  // 清除 所有勾选项
+  multipleTableRef.value.clearSelection()
+  if(selection.length == 0) return
+  multipleTableRef.value.toggleRowSelection(row,true)
+}
+
+const handlerAddRoleSelect = (selection:any, row:any) => {
+  // 清除 所有勾选项
+  multipleAddRoleTableRef.value.clearSelection()
+  if(selection.length == 0) return
+  multipleAddRoleTableRef.value.toggleRowSelection(row,true)
 }
 
 //刷新数据
@@ -296,6 +331,11 @@ getAllRoles()
   display: flex;
   flex-direction: column;
   margin: 0;
+
+  ::v-deep .el-table th.el-table__cell:nth-child(1) .cell {
+    visibility: hidden;
+  }
+
 
   .bread-font {
     font-weight: 700;

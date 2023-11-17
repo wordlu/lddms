@@ -116,12 +116,14 @@ const multipleAddPolicySelection = ref<Role[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
 const isSubmitBtnDisabled = ref<boolean>(true)
 const handleSelectionChange = (val: Role[]) => {
+  if (val.length > 1) return;
   multipleSelection.value = val
   if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
   else isDeleteBtnDisabled.value = false
 }
 
 const handleAddRoleSelectionChange = (val: Role[]) => {
+  if (val.length > 1) return;
   multipleAddPolicySelection.value = val
   if (multipleAddPolicySelection.value.length === 1) isSubmitBtnDisabled.value = false
   else isSubmitBtnDisabled.value = true
