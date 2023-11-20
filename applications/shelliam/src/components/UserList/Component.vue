@@ -8,7 +8,7 @@
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">用户<span class="count">({{ count }})</span></b>
+            <b class="title">{{t("用户")}}<span class="count">({{ count }})</span></b>
             <p class="desc">系统管理 用户是具有长期凭证的身份，用于与账户中的 亮道科技 进行交互。</p>
           </div>
           <div class="info-btn-group">
@@ -63,6 +63,7 @@ import { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
 import jsCookie from 'js-cookie'
 // import http from '@/api/http';
+import { t } from "@/languages"
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 interface Row {
