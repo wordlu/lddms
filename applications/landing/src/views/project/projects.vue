@@ -319,6 +319,10 @@ $sizeToPc:12px;
               line-height: 28px;
               color: #FFFFFF;
               width: 200px;
+              text-overflow: ellipsis;
+              overflow: hidden;
+              word-break: break-all;
+              white-space: nowrap;
             }
             .project-item-info-date{
               margin-top: 4px;
