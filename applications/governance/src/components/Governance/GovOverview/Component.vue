@@ -31,7 +31,7 @@
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref } from "vue"
 
-const url = ref("http://dms.10.86.14.200.nip.io/icon/default/overview.jpg")
+const url = ref(`http://dms${window.server.domain}/icon/default/overview.jpg`)
 
 </script>
 

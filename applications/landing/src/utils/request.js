@@ -7,7 +7,7 @@
   let resetTokenExpire = 0
  
   const service = axios.create({
-    baseURL: 'http://dms.10.86.14.200.nip.io/api/shell/models',
+    baseURL: `http://dms${window.server.domain}/api/shell/models`,
     withCredentials: true, // 跨域请求时携带cookie
     timeout: 6000000,
     headers: {
