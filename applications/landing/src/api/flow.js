@@ -2,7 +2,7 @@ import request from '@/utils/request'
 
 export function fetchComponentsAction(query) {
   return request({
-    url: 'http://sso.10.86.14.200.nip.io/api/access-policy/action',
+    url: `http://${window.server.ssoPrefix}/api/access-policy/action`,
     method: 'get',
     headers: {
       'Ld-Project': query.LDProject
@@ -13,7 +13,7 @@ export function fetchComponentsAction(query) {
 // 创建项目
 export function autoDeployment(data){
   return request({
-    url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
+    url: `http://dms${window.server.domain}/api/auto-deployment`,
     method: 'post',
     data
   })
@@ -22,7 +22,7 @@ export function autoDeployment(data){
 // 删除项目
 export function autoDeploymentDelete(data){
   return request({
-    url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
+    url: `http://dms${window.server.domain}/api/auto-deployment`,
     method: 'delete',
     data
   })
@@ -31,7 +31,7 @@ export function autoDeploymentDelete(data){
 // 绑定/解绑项目和工作空间
 export function autoDeploymentPut(data){
   return request({
-    url: 'http://dms.10.86.14.200.nip.io/api/auto-deployment',
+    url: `http://dms${window.server.domain}/api/auto-deployment`,
     method: 'put',
     data
   })

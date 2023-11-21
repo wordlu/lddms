@@ -19,8 +19,7 @@ export function func_file_tree(data) {
 // chart相关
 export function func_charts_adapter(data){
   return request({
-    url: 'http://dms.10.86.14.200.nip.io/api/func-charts-adapter/',
-    // url: 'http://10.86.24.100:8000/',
+    url: `http://dms${window.server.domain}/api/func-charts-adapter/`,
     method: 'post',
     data
   })
