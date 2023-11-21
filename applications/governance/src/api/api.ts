@@ -1,6 +1,10 @@
 import request from '../utils/request'
 import { setQuery } from "./lib/setQuery"
 
+declare global {
+  interface Window { server: any; }
+}
+
 export function funcGovernanceTask(data:any) {
   return request({
     url: `http://dms${window.server.domain}/api/func-governance-task`,
