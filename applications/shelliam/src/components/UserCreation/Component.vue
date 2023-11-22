@@ -15,13 +15,24 @@
       <el-form-item label="公司">
         <el-input v-model="form.company" />
       </el-form-item>
-      <el-form-item label="邮箱">
+      <el-form-item label="邮箱" :rules="[
+          {
+            message: '请输入邮箱地址',
+            trigger: 'blur',
+          },
+          {
+            type: 'email',
+            message: '请输入正确的邮箱地址',
+            trigger: ['blur', 'change'],
+          },
+        ]"
+        prop="email">
         <el-input v-model="form.email" />
       </el-form-item>
-      <el-form-item label="密码">
-        <el-input type="password" v-model="form.password" />
+      <el-form-item label="密码" prop="password">
+        <el-input type="password" v-model="form.password"  />
       </el-form-item>
-      <el-form-item label="再次输入密码">
+      <el-form-item label="再次输入密码" prop="sec">
         <el-input type="password" v-model="form.sec" />
       </el-form-item>
       <el-form-item>
@@ -60,19 +71,41 @@ const form = reactive<Row>({
   sec: ''
 })
 
+const validatePass = (rule: any, value: any, callback: any) => {
+  if (value === '') {
+    callback(new Error('请输入密码'))
+  } else {
+    if (form.sec !== '') {
+      if (!formRef.value) return
+      formRef.value.validateField('checkPass', () => null)
+    }
+    callback()
+  }
+}
+
+const validatePass2 = (rule: any, value: any, callback: any) => {
+  if (value === '') {
+    callback(new Error('请确认密码'))
+  } else if (value !== form.password) {
+    callback(new Error("两次密码不一致!"))
+  } else {
+    callback()
+  }
+}
+
 const rules = reactive<FormRules<Row>>({
   username: [
     { required: true, message: 'Please input Activity name', trigger: 'blur' },
     { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
   ],
   email: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
   ],
   password: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+    { validator: validatePass, trigger: 'blur' }
   ],
+  sec:[
+    { validator: validatePass2, trigger: 'blur' }
+  ]
 })
 
 const submitForm = async (formEl: any) => {
@@ -81,7 +114,6 @@ const submitForm = async (formEl: any) => {
   await formEl.validate((valid: any, fields: any) => {
     if (valid) {
       creation()
-
     } else {
       console.log('error submit!', fields)
     }
