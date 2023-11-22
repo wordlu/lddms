@@ -63,7 +63,6 @@ import { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
 import jsCookie from 'js-cookie'
 // import http from '@/api/http';
-import { t } from "@/languages"
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 interface Row {
