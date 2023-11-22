@@ -11,7 +11,7 @@
     headers: {
       'Content-Type':'application/vnd.api+json'
     },
-    baseURL:'http://dms.10.86.14.200.nip.io/api/shell/models',
+    baseURL:`http://dms${window.server.domain}/api/shell/models`,
   })
   service.interceptors.request.use( config => {
     let token =  Cookies.get('Token');

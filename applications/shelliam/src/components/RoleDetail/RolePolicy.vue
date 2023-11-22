@@ -1,103 +1,97 @@
 <template>
-    <div class="container">
-        <div class="panel">
-            <div class="title-panel">
-                <div class="info">
-                    <div class="info-detail">
-                        <b>策略</b>
-                    </div>
-                    <div class="info-btn-group">
-                        <el-button type="info" plain class="info-btn" @click="addRolePolicy">添加权限</el-button>
-                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="delPolicySubmit">删除</el-button>
-                        <el-button type="info" plain class="info-btn" @click="refreshData">刷新</el-button>
-                    </div>
-                </div>
-            </div>
-            <div class="mid-panel">
-                <!-- <el-input v-model="search" class="search-bar">
-                    <template #prepend>
-                        <el-button :icon="Search" />
-                    </template>
-                </el-input> -->
-                <el-input v-model="search" class="search-bar" placeholder="搜索策略名称" @change="change" @input="change" :prefix-icon="Search"/>
-                <div class="mid-group">
-                    <div class="ver-mid">
-                        <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
-                    </div>
-                    <el-text size="large">{{ current + 1 }}</el-text>
-                    <div class="ver-mid">
-                        <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="list">
-            <div class="list-panel">
-                <el-table
-                    ref="multipleTableRef"
-                    :data="tableData"
-                    style="width: 100%"
-                    @selection-change="handleSelectionChange"
-                >
-                    <el-table-column type="selection" width="55" />
-                    <el-table-column property="id" label="ID">
-                    </el-table-column>
-                    <el-table-column property="name" label="策略名称" >
-                        <template #default="scope">
-                            <el-button link >{{ scope.row.name }}</el-button>
-                        </template>
-                    </el-table-column>
-                    <el-table-column label="描述" >
-                        <template #default="scope">{{ scope.row.description }}</template>
-                    </el-table-column>
-                </el-table>
-            </div>
-        </div>
-
-        <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" title="添加权限" :before-close="dialogTableClose">
-          <div class="search-policy">
-            <el-input v-model="searchPolicy" class="search-bar" placeholder="搜索策略名称" @change="policychange" @input="policychange" :prefix-icon="Search" />
+  <div class="container">
+    <div class="panel">
+      <div class="title-panel">
+        <div class="info">
+          <div class="info-detail">
+            <b>策略</b>
           </div>
-          <el-table
-              ref="multipleAddPolicyTableRef"
-              :data="gridData"
-              :height="400"
-              style="width: 100%"
-              @selection-change="handleAddRoleSelectionChange">
-
-              <el-table-column type="selection" width="55" />
-              <el-table-column property="id" label="ID">
-              </el-table-column>
-              <el-table-column property="name" label="策略名称" >
-                  <template #default="scope">
-                      <el-button link >{{ scope.row.name }}</el-button>
-                  </template>
-              </el-table-column>
-              <el-table-column label="描述" >
-                  <template #default="scope">{{ scope.row.description }}</template>
-              </el-table-column>
-          </el-table>
-          <template #footer>
-            <span class="dialog-footer">
-              <el-button  @click="dialogTableClose">取消</el-button>
-              <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
-                确认
-              </el-button>
-            </span>
-          </template>
-        </el-dialog>
-
+          <div class="info-btn-group">
+            <el-button type="info" plain class="info-btn" @click="addRolePolicy">添加权限</el-button>
+            <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled"
+              @click="delPolicySubmit">删除</el-button>
+            <el-button type="info" plain class="info-btn" @click="refreshData">刷新</el-button>
+          </div>
+        </div>
+      </div>
+      <div class="mid-panel">
+        <el-input v-model="search" class="search-bar" placeholder="搜索策略名称" @change="change" @input="change"
+          :prefix-icon="Search" />
+        <div class="mid-group">
+          <div class="ver-mid">
+            <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
+          </div>
+          <el-text size="large">{{ current + 1 }}</el-text>
+          <div class="ver-mid">
+            <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
+          </div>
+        </div>
+      </div>
     </div>
+    <div class="list">
+      <div class="list-panel">
+        <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" 
+          @select="handlerSelect"
+          @selection-change="handleSelectionChange">
+          <el-table-column type="selection" width="55" />
+          <el-table-column property="id" label="ID">
+          </el-table-column>
+          <el-table-column property="name" label="策略名称">
+            <template #default="scope">
+              <el-button link>{{ scope.row.name }}</el-button>
+            </template>
+          </el-table-column>
+          <el-table-column label="描述">
+            <template #default="scope">{{ scope.row.description }}</template>
+          </el-table-column>
+        </el-table>
+      </div>
+    </div>
+
+    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" title="添加权限" :before-close="dialogTableClose">
+      <div class="search-policy">
+        <el-input v-model="searchPolicy" class="search-bar" placeholder="搜索策略名称" @change="policychange"
+          @input="policychange" :prefix-icon="Search" />
+      </div>
+      <el-table ref="multipleAddPolicyTableRef" :data="gridData" 
+        :height="400" style="width: 100%"
+        @selection-change="handleAddRoleSelectionChange"
+        @select="handlerAddRoleSelect"
+      >
+
+        <el-table-column type="selection" width="55" />
+        <el-table-column property="id" label="ID">
+        </el-table-column>
+        <el-table-column property="name" label="策略名称">
+          <template #default="scope">
+            <el-button link>{{ scope.row.name }}</el-button>
+          </template>
+        </el-table-column>
+        <el-table-column label="描述">
+          <template #default="scope">{{ scope.row.description }}</template>
+        </el-table-column>
+      </el-table>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="dialogTableClose">取消</el-button>
+          <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
+            确认
+          </el-button>
+        </span>
+      </template>
+    </el-dialog>
+
+  </div>
 </template>
 
 <script lang="ts" setup>
-import  { ref, reactive } from "vue"
+import { ref, reactive } from "vue"
 import { ElTable, ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
 // @ts-ignore 
 import axios from "axios"
 import jsCookie from 'js-cookie'
-import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
 
 interface Role {
   id: string
@@ -122,27 +116,43 @@ const multipleAddPolicySelection = ref<Role[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
 const isSubmitBtnDisabled = ref<boolean>(true)
 const handleSelectionChange = (val: Role[]) => {
-    multipleSelection.value = val
-    if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-    else isDeleteBtnDisabled.value = false
+  if (val.length > 1) return;
+  multipleSelection.value = val
+  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
+  else isDeleteBtnDisabled.value = false
 }
 
 const dialogTableClose = () => { 
   searchPolicy.value = '' 
   dialogTableVisible.value = false 
 } 
- 
+
 const addRolePolicy = () => { 
   getAllPolicy(0)
   dialogTableVisible.value = true 
-} 
-
-const handleAddRoleSelectionChange = (val: Role[]) => {
-  multipleAddPolicySelection.value = val
-    if (multipleAddPolicySelection.value.length === 1) isSubmitBtnDisabled.value = false
-    else isSubmitBtnDisabled.value = true
 }
 
+const handleAddRoleSelectionChange = (val: Role[]) => {
+  if (val.length > 1) return;
+  multipleAddPolicySelection.value = val
+  if (multipleAddPolicySelection.value.length === 1) isSubmitBtnDisabled.value = false
+  else isSubmitBtnDisabled.value = true
+}
+
+// 当用户手动勾选数据行的 Checkbox 时触发的事件
+const handlerAddRoleSelect = (selection:any, row:any) => {
+  // 清除 所有勾选项
+  multipleAddPolicyTableRef.value.clearSelection()
+  if(selection.length == 0) return
+  multipleAddPolicyTableRef.value.toggleRowSelection(row,true)
+}
+
+const handlerSelect = (selection:any, row:any) => {
+  // 清除 所有勾选项
+  multipleTableRef.value.clearSelection()
+  if(selection.length == 0) return
+  multipleTableRef.value.toggleRowSelection(row,true)
+}
 const nextPage = () => {
   getRolesPolicy(current.value + 1)
 }
@@ -177,11 +187,11 @@ const delPolicySubmit = () => {
     "Authorization": jsCookie.get('Token')
   }
   axios.put(`${url}`, params, {
-      headers: headers
+    headers: headers
   }).then((res) => {
     getRolesPolicy(0)
     // dialogTableVisible.value = false
-    dialogTableClose() 
+    dialogTableClose()
     multipleTableRef.value.clearSelection()
     ElMessage({
       message: '删除权限成功',
@@ -209,11 +219,11 @@ const addRoleSubmit = () => {
     "Authorization": jsCookie.get('Token')
   }
   axios.put(`${url}`, params, {
-      headers: headers
+    headers: headers
   }).then((res) => {
     getRolesPolicy(0)
     // dialogTableVisible.value = false
-    dialogTableClose() 
+    dialogTableClose()
     multipleAddPolicyTableRef.value.clearSelection()
     ElMessage({
       message: '添加权限成功',
@@ -243,7 +253,7 @@ const getRolesPolicy = (page: number) => {
   }
   const url = `http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
   axios.get(url, {
-    params: params, 
+    params: params,
     headers: headers
   }).then((res) => {
     tableData.value = res.data
@@ -251,7 +261,7 @@ const getRolesPolicy = (page: number) => {
 }
 
 //查询所有策略
-const getAllPolicy = (page:number) => {
+const getAllPolicy = (page: number) => {
   const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",
@@ -282,7 +292,8 @@ getRolesPolicy(0)
   background: #FF7900;
   border: none;
 }
-.user-tabs > .el-tabs__content {
+
+.user-tabs>.el-tabs__content {
   padding: 32px;
   color: #6b778c;
   font-size: 32px;
@@ -290,101 +301,105 @@ getRolesPolicy(0)
 }
 
 .ver-mid {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;    
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
 }
 
 .container {
-    display:flex;
-    flex-direction: column;
-    margin: 0 30px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 30px;
 
-    .bread-font {
-        font-weight: 700;
+  ::v-deep .el-table th.el-table__cell:nth-child(1) .cell {
+    visibility: hidden;
+  }
+
+
+  .bread-font {
+    font-weight: 700;
+  }
+
+  .search-policy {
+    text-align: left;
+  }
+
+  .panel {
+    margin-top: 15px;
+    flex-grow: 1;
+    // border: 1px solid grey;
+  }
+
+  .search-bar {
+    max-width: 300px;
+    padding: 10px
+  }
+
+  .mid-panel {
+    display: flex;
+    flex-direction: row;
+
+    .mid-group {
+      flex-grow: 1;
+      width: 100px;
+      display: flex;
+      flex-direction: row-reverse;
+      margin: 0 15px;
+
+      button {
+        margin: 0 15px
+      }
     }
+  }
 
-    .search-policy {
-      text-align: left;
-    }
+  .title-panel {
+    // background-color: white;
+    display: flex;
+    flex-direction: row;
 
-    .panel {
-        margin-top: 15px;
-        flex-grow: 1;
-        // border: 1px solid grey;
-    }
+    .info {
+      padding: 10px;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
 
-    .search-bar {
-      max-width: 300px;
-      padding: 10px
-    }
-
-    .mid-panel {
-        display:flex;
-        flex-direction: row;
-
-        .mid-group {
-            flex-grow: 1;
-            width: 100px;
-            display: flex;
-            flex-direction: row-reverse;
-            margin: 0 15px;
-
-            button {
-                margin: 0 15px
-            }
-        }
-    }
-
-    .title-panel {
-        // background-color: white;
-        display: flex;
-        flex-direction: row;
-
-        .info {
-            padding: 10px;
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-
-            .info-detail {
-                display: flex;
-                flex-direction: column;
-
-                b {
-                    display: flex;
-                }
-
-                p {
-                    font-weight: 400;
-                    margin-top: 2px;
-                }
-            }
-
-            .info-btn-group {
-                flex-grow: 1;
-                width: 100px;
-                display: flex;
-                flex-direction: row-reverse;
-
-                .info-btn {
-                    margin: 5px;
-                }
-            }
-        }
-    }
-
-    .summary {
-        margin-top: 15px;
-        // border: 1px soild gray;
+      .info-detail {
         display: flex;
         flex-direction: column;
-    }
 
-    .list {
-        // border-top: 1px solid gray;
-        margin-top: 10px;
+        b {
+          display: flex;
+        }
+
+        p {
+          font-weight: 400;
+          margin-top: 2px;
+        }
+      }
+
+      .info-btn-group {
+        flex-grow: 1;
+        width: 100px;
+        display: flex;
+        flex-direction: row-reverse;
+
+        .info-btn {
+          margin: 5px;
+        }
+      }
     }
+  }
+
+  .summary {
+    margin-top: 15px;
+    // border: 1px soild gray;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list {
+    // border-top: 1px solid gray;
+    margin-top: 10px;
+  }
 }
-
 </style>

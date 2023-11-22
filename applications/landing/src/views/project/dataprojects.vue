@@ -577,6 +577,9 @@ $sizeToPc: 12px;
     .el-select {
       width: 100%;
     }
+    .el-date-editor.el-input {
+      width: 100%;
+    }
   }
 
   .project-list-area {

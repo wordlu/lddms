@@ -3,7 +3,7 @@
     <!-- <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
       <el-menu-item v-for="(sub_item,sub_index) in subMenu" :key="sub_index" :index="sub_item.path" @click="setPath(sub_item)">{{generateTitle(sub_item.meta.title,sub_item.meta)}}</el-menu-item>
     </el-menu> -->
-    <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse" :default-openeds="opends">
+    <el-menu :default-active="$route.path" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse" :default-openeds="opends">
       <template v-for="(subMenuItem,sub_index) in subMenu" >
         <el-submenu :key="sub_index"  :index="subMenuItem.index" v-if="subMenuItem.type === 'elSubmenu'">
           <template slot="title">
@@ -25,7 +25,6 @@
           </template>
         </el-menu-item>
       </template>
-      
     </el-menu>
     <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i>
   </div>
@@ -44,7 +43,7 @@ export default {
   data() {
     return {
       isCollapse: false,
-      defaultActive:'',
+      // defaultActive:'',
       subMenu: [],
       opends: ['1']
     };
@@ -60,7 +59,7 @@ export default {
     }
   },
   created(){
-    this.defaultActive = this.$route.path
+    // this.defaultActive = this.$route.path
     this.getAllMenu()
   },
   methods: {

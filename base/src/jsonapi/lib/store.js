@@ -46,7 +46,7 @@ const store = {
       note:"sso前端数据库配置接口前缀"
     },
     {
-      prefix:"http://dms.10.86.14.200.nip.io/api/shell-dataasset/models",
+      prefix:`http://dms${window.server.domain}/api/shell-dataasset/models`,
       alias:'dataasset',
       api:'dataassetApi',
       note:"数据资产管理"
