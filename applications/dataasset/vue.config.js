@@ -19,14 +19,14 @@ module.exports = defineConfig({
     },
     open: true,
     proxy:{
-      // '/api': {
-      //   target: 'http://ca.dms.10.86.46.254.nip.io',
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/api':'/api'
-      //   }
-      // }
+      '/langs': {
+        target: 'http://dms.10.86.14.200.nip.io',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/langs':'/langs'
+        }
+      }
     },
     client:{
       overlay: false
