@@ -510,6 +510,7 @@ const actions = {
           )
         }
         console.log(accessRoutes,'accessRoutes')
+        console.log(state.localeData_route_zh,'state.localeData_route_zh')
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         resolve(accessRoutes)

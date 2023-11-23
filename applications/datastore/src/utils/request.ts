@@ -1,11 +1,15 @@
 import axios from 'axios'
 import jsCookie from "js-cookie"
 
+declare global {
+  interface Window { server: any; }
+}
+
 const request = axios.create({
   headers: {
     'Content-Type':'application/vnd.api+json'
   },
-	baseURL:'http://ca.dms.ld.10.86.14.200.sslip.io/api/storage/models',
+	baseURL:`http://dms${window.server.domain}/api/storage/models`,
 	timeout: 3600000,
 })
 
