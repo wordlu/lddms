@@ -16,7 +16,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集名称"
+          :placeholder="$t(`common['搜索数据集名称']`)"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable

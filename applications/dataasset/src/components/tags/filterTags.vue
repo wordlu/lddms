@@ -3,14 +3,14 @@
     <div class="filter-btn" @click.stop="openFilterContent">
       <svg-icon icon-class="dataSetListFilter" class="dataSetListFilter" style="width:15px;height:15px"/>
       <span>
-        筛选
+        {{ $t('common["筛选"]') }}
       </span>
       <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight" style="width:12px;height:12px"/>
     </div>
     <div class="filter-btn-content" ref="filterContent" v-show="showFilterContent">
       <div class="filter-bar">
         <el-autocomplete
-          placeholder="搜索标签"
+          :placeholder="$t(`common['搜索标签']`)"
           prefix-icon="el-icon-search"
           style="height:32px;width:208px"
           :fetch-suggestions="querySearchAsync"
@@ -21,7 +21,7 @@
         </el-autocomplete>
 
         <button class="refilter-btn" type='button' @click="reFilter">
-          重置筛选
+          {{ $t('common["重置筛选"]') }}
         </button>
       </div>
 
