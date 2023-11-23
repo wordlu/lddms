@@ -51,9 +51,9 @@
               <el-button link>{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column label="创建时间">
+          <!-- <el-table-column label="创建时间">
             <template #default="scope">{{ scope.row.date }}</template>
-          </el-table-column>
+          </el-table-column> -->
         </el-table>
       </div>
     </div>
@@ -76,9 +76,9 @@
             <el-button link>{{ scope.row.name }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间">
+        <!-- <el-table-column label="创建时间">
           <template #default="scope">{{ scope.row.date }}</template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column label="操作">
           <template #default="scope">
             <el-button type="primary" @click="addRoleSubmit(scope.row)">
