@@ -6,7 +6,7 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>数据资产</span>
+        <span>{{ $t('overview["数据资产"]') }}</span>
       </div>
       <div class="btn-add">
         <!-- <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据集</el-button> -->

@@ -24,10 +24,20 @@ axios.get('/langs/dataasset/zh.json').then(res=>{
   console.log(err,'err')
 })
 
+axios.get('/langs/common/zh.json').then(res=>{
+  i18n.mergeLocaleMessage('zh', res.data)
+}).catch((err)=>{
+  console.log(err,'err')
+})
+
 axios.get('/langs/dataasset/en.json').then(res=>{
   i18n.mergeLocaleMessage('en', res.data)
-  console.log(res.data,'res.data')
-  console.log(i18n.t('overview["个数"]'))
+}).catch((err)=>{
+  console.log(err,'err')
+})
+
+axios.get('/langs/common/en.json').then(res=>{
+  i18n.mergeLocaleMessage('en', res.data)
 }).catch((err)=>{
   console.log(err,'err')
 })

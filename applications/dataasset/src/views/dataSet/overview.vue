@@ -5,7 +5,7 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>数据资产</span>
+        <span>{{ $t('overview["数据资产"]') }}</span>
       </div>
       <div class="btn-add">
         <!-- <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据集</el-button> -->
@@ -17,32 +17,32 @@
           <div class="num">{{ projectSize }}</div>
           <div class="title">{{ $t('overview["个数"]') }}</div>
         </div>
-        <div class="date">数据截止至: {{ formatter(projectDate, "yyyy-MM-dd hh:mm:ss") }}</div>
+        <div class="date">{{ $t('overview["数据截止至"]') }}: {{ formatter(projectDate, "yyyy-MM-dd hh:mm:ss") }}</div>
       </div>
       <div class="data-show-item">
         <div class="content">
           <div class="num">{{ sceneSize }}</div>
-          <div class="title">总场景数</div>
+          <div class="title">{{ $t('overview["总场景数"]') }}</div>
         </div>
-        <div class="date">数据截止至: {{ formatter(sceneDate, "yyyy-MM-dd hh:mm:ss") }}</div>
+        <div class="date">{{ $t('overview["数据截止至"]') }}: {{ formatter(sceneDate, "yyyy-MM-dd hh:mm:ss") }}</div>
       </div>
       <div class="data-show-item">
         <div class="content">
           <div class="num">{{ byteToTB(storeSize) }}</div>
-          <div class="title">总存储量</div>
+          <div class="title">{{ $t('overview["总存储量"]') }}</div>
         </div>
-        <div class="date">数据截止至: {{ formatter(storeDate, "yyyy-MM-dd hh:mm:ss") }}</div>
+        <div class="date">{{ $t('overview["数据截止至"]') }}: {{ formatter(storeDate, "yyyy-MM-dd hh:mm:ss") }}</div>
       </div>
     </div>
     <div class="chart-show" ref="chartShow">
       <div class="chart-show-title">
-        <div class="title">数据分布图</div>
+        <div class="title">{{ $t('overview["数据分布图"]') }}</div>
         <div class="options">
-          <el-select v-model="value1" class="m-2" placeholder="请选择" size="small" @change="selectValue1">
-            <el-option label="存储量" value="size" />
-            <el-option label="个数" value="count" />
+          <el-select v-model="value1" class="m-2" :placeholder="$t(`common['请选择']`)" size="small" @change="selectValue1">
+            <el-option :label="$t(`overview['存储量']`)" value="size" />
+            <el-option :label="$t(`overview['个数']`)" value="count" />
           </el-select>
-          <el-select v-model="value2" class="m-2" placeholder="请选择" size="small" @change="selectValue2">
+          <el-select v-model="value2" class="m-2" :placeholder="$t(`common['请选择']`)" size="small" @change="selectValue2">
             <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </div>
@@ -69,22 +69,6 @@ export default {
       storeDate: null,
       value1: 'size',
       value2: '项目',
-      options: [{
-        value: '项目',
-        label: '项目分布',
-      }, {
-        value: '天气',
-        label: '天气分布',
-      }, {
-        value: '道路',
-        label: '道路分布',
-      }, {
-        value: '场景',
-        label: '场景分布',
-      }, {
-        value: '城市',
-        label: '城市分布',
-      }],
       allData: {
         data: [],
         activeContent: {
@@ -105,14 +89,34 @@ export default {
     this.getChart()
     this.allData.initWidth = this.$refs.chartShow.offsetWidth - 24 * 4
   },
+  computed: {
+    options() {
+      return [{
+        value: '项目',
+        label: this.$t(`overview['项目分布']`),
+      }, {
+        value: '天气',
+        label: this.$t(`overview['天气分布']`),
+      }, {
+        value: '道路',
+        label: this.$t(`overview['道路分布']`),
+      }, {
+        value: '场景',
+        label: this.$t(`overview['场景分布']`),
+      }, {
+        value: '城市',
+        label: this.$t(`overview['城市分布']`),
+      }]
+    }
+  },
   methods: {
-    Language(){
-      if(this.$i18n.locale === 'zh'){
+    Language() {
+      if (this.$i18n.locale === 'zh') {
         this.$i18n.locale = 'en'
-        localStorage.setItem('lang','en')
-      }else{
+        localStorage.setItem('lang', 'en')
+      } else {
         this.$i18n.locale = 'zh'
-        localStorage.setItem('lang','zh')
+        localStorage.setItem('lang', 'zh')
       }
     },
     selectValue1() {
