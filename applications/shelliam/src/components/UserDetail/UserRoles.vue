@@ -60,13 +60,13 @@
 
     <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色" :before-close="dialogTableClose">
       <div class="search-policy">
-        <el-input v-model="searchRole" class="search-bar" placeholder="搜索角色名称" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
+        <el-input v-model="searchRole" class="search-bar" placeholder="搜索角色或者客户端名称" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
       </div>
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
         @select="handlerAddRoleSelect"
         @selection-change="handleAddRoleSelectionChange">
-        <!-- <el-table-column type="selection" width="55" /> -->
-        <el-table-column property="name" label="客户端名称">
+        <el-table-column type="selection" width="55" />
+        <el-table-column property="clientId" label="客户端名称">
           <template #default="scope">
             <el-button link>{{ scope.row.clientId }}</el-button>
           </template>

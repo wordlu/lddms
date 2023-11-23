@@ -6,33 +6,61 @@
       <el-breadcrumb-item>创建用户</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="账号">
+      <el-form-item label="账号" :rules="[
+        {
+          required: true,
+          message: '请输入账号',
+          trigger: 'blur',
+        },
+        
+      ]" prop="username">
         <el-input v-model="form.username" />
       </el-form-item>
-      <el-form-item label="用户姓名">
+
+      <el-form-item label="用户姓名" :rules="[
+        {
+          required: true,
+          message: '请输入用户姓名',
+          trigger: 'blur',
+        },
+        {
+          message: '请输入用户姓名',
+          trigger: ['blur', 'change'],
+        },
+      ]" prop="name" >
         <el-input v-model="form.name" />
       </el-form-item>
       <el-form-item label="公司">
         <el-input v-model="form.company" />
       </el-form-item>
       <el-form-item label="邮箱" :rules="[
-          {
-            message: '请输入邮箱地址',
-            trigger: 'blur',
-          },
-          {
-            type: 'email',
-            message: '请输入正确的邮箱地址',
-            trigger: ['blur', 'change'],
-          },
-        ]"
-        prop="email">
+        {
+          required: true,
+          message: '请输入邮箱地址',
+          trigger: 'blur',
+        },
+        {
+          type: 'email',
+          message: '请输入正确的邮箱地址',
+          trigger: ['blur', 'change'],
+        },
+      ]" prop="email">
         <el-input v-model="form.email" />
       </el-form-item>
-      <el-form-item label="密码" prop="password">
-        <el-input type="password" v-model="form.password"  />
+      <el-form-item label="密码" prop="password" :rules="[
+        { required: true,
+          validator: validatePass,
+          trigger: 'blur',
+        },
+      ]">
+        <el-input type="password" v-model="form.password" />
       </el-form-item>
-      <el-form-item label="再次输入密码" prop="sec">
+      <el-form-item label="再次输入密码" prop="sec" :rules="[
+        { required: true,
+          validator: validatePass,
+          trigger: 'blur',
+        },
+      ]">
         <el-input type="password" v-model="form.sec" />
       </el-form-item>
       <el-form-item>
@@ -47,9 +75,8 @@
 import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
-import type { FormRules } from "element-plus"
 import jsCookie from 'js-cookie'
-import { ElMessage } from 'element-plus'
+import { ElMessage ,FormRules } from 'element-plus'
 
 interface Row {
   username: '',
@@ -95,9 +122,10 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
 
 const rules = reactive<FormRules<Row>>({
   username: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
   ],
+  name: [
+  ],
+  
   email: [
   ],
   password: [

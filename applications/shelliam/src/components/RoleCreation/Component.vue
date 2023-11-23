@@ -9,7 +9,17 @@
             label-width="120px" 
             class="form" status-icon>
             
-            <el-form-item label="角色名">
+            <el-form-item label="角色名" :rules="[
+        {
+          required: true,
+          message: '请输入角色名',
+          trigger: 'blur',
+        },
+        {
+          message: '请输入角色名',
+          trigger: ['blur', 'change'],
+        },
+      ]" prop="name">
                 <el-input v-model="form.name" />
             </el-form-item>
             <el-form-item label="角色描述">
@@ -39,6 +49,7 @@ import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref, reactive, onMounted } from "vue"
 import jsCookie from 'js-cookie'
 import { ElMessage } from 'element-plus'
+import type { FormRules } from "element-plus"
 
 interface Row {
     name: '',
@@ -82,6 +93,11 @@ onMounted(() => {
     } catch (error) {
         console.log(error)
     }
+})
+
+const rules = reactive<FormRules<Row>>({
+  name: [
+  ],
 })
 
 const submitForm = async (formEl: any) => {

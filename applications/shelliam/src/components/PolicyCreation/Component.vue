@@ -13,7 +13,17 @@
             </div> 
             <div class="detail-pane">
               <el-form :model="policyDetails" label-width="80px">
-                <el-form-item label="策略名称">
+                <el-form-item label="策略名称" :rules="[
+        {
+          required: true,
+          message: '请输入策略名称',
+          trigger: 'blur',
+        },
+        {
+          message: '请输入策略名称',
+          trigger: ['blur', 'change'],
+        },
+      ]" prop="name" >
                   <el-input v-model="policyDetails.name" />
                 </el-form-item>
                 <el-form-item label="策略描述">
@@ -32,8 +42,9 @@
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
 import JsonDetail from "./JsonDetail.vue"
-import  { ref } from "vue"
-import { ElMessage } from 'element-plus'
+import { ref, reactive } from "vue"
+import type {  } from "element-plus"
+import { ElMessage ,FormRules } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
 import axios from "axios"
@@ -79,6 +90,13 @@ const isJSON = (str:string) => {
       type: 'error',
     })
 }
+
+const rules = reactive<FormRules<Row>>({
+  username: [
+  ],
+  name: [
+  ],
+})
 
 const onsave = (edt: string) => {
   try {
