@@ -13,9 +13,9 @@
     </div>
     <div class="data-show">
       <div class="data-show-item">
-        <div class="content">
+        <div class="content" @click="Language">
           <div class="num">{{ projectSize }}</div>
-          <div class="title">总项目数</div>
+          <div class="title">{{ $t('overview["个数"]') }}</div>
         </div>
         <div class="date">数据截止至: {{ formatter(projectDate, "yyyy-MM-dd hh:mm:ss") }}</div>
       </div>
@@ -106,6 +106,15 @@ export default {
     this.allData.initWidth = this.$refs.chartShow.offsetWidth - 24 * 4
   },
   methods: {
+    Language(){
+      if(this.$i18n.locale === 'zh'){
+        this.$i18n.locale = 'en'
+        localStorage.setItem('lang','en')
+      }else{
+        this.$i18n.locale = 'zh'
+        localStorage.setItem('lang','zh')
+      }
+    },
     selectValue1() {
       this.getChart()
     },

@@ -29,7 +29,6 @@ function render(props) {
     i18n,
     render: h => h(App)
   }).$mount('#dataasset'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
-  
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath

@@ -135,6 +135,14 @@ module.exports = {
         pathRewrite:{
           '^/auth':'/auth'
         }
+      },
+      '/langs': {
+        target: 'http://dms.10.86.14.200.nip.io',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/langs':'/langs'
+        }
       }
     }
   },
