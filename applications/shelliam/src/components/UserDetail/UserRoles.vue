@@ -65,7 +65,7 @@
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
         @select="handlerAddRoleSelect"
         @selection-change="handleAddRoleSelectionChange">
-        <el-table-column type="selection" width="55" />
+        <!-- <el-table-column type="selection" width="55" /> -->
         <el-table-column property="name" label="客户端名称">
           <template #default="scope">
             <el-button link>{{ scope.row.clientId }}</el-button>
@@ -79,13 +79,21 @@
         <el-table-column label="创建时间">
           <template #default="scope">{{ scope.row.date }}</template>
         </el-table-column>
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-button type="primary" @click="addRoleSubmit(scope.row)">
+            添加
+          </el-button>
+            <!-- 添加{{ scope.row.date }} -->
+          </template>
+        </el-table-column>
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">取消</el-button>
-          <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
+          <el-button @click="dialogTableClose">关闭</el-button>
+          <!-- <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
             确认
-          </el-button>
+          </el-button> -->
         </span>
       </template>
     </el-dialog>
@@ -223,10 +231,10 @@ const delRoleSubmit = () => {
 }
 
 //添加角色
-const addRoleSubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleAddRoleSelection.value[0].clientDataId}`
+const addRoleSubmit = (row) => {
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${row.clientDataId}`
   const params = {
-    "role_id": `${multipleAddRoleSelection.value[0].id}`,
+    "role_id": `${row.id}`,
     "action": "bond"
   }
   const headers = {
@@ -241,7 +249,7 @@ const addRoleSubmit = () => {
     getUserRoles()
     // dialogTableVisible.value = false
     dialogTableClose()
-    multipleAddRoleTableRef.value.clearSelection()
+    // multipleAddRoleTableRef.value.clearSelection()
     ElMessage({
       message: '添加角色成功',
       type: 'success',

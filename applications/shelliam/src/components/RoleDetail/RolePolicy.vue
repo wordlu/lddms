@@ -59,7 +59,7 @@
         @select="handlerAddRoleSelect"
       >
 
-        <el-table-column type="selection" width="55" />
+        <!-- <el-table-column type="selection" width="55" /> -->
         <el-table-column property="id" label="ID">
         </el-table-column>
         <el-table-column property="name" label="策略名称">
@@ -70,13 +70,20 @@
         <el-table-column label="描述">
           <template #default="scope">{{ scope.row.description }}</template>
         </el-table-column>
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-button type="primary" @click="addRoleSubmit(scope.row)">
+            添加
+          </el-button>
+          </template>
+        </el-table-column>
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">取消</el-button>
-          <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
+          <el-button @click="dialogTableClose">关闭</el-button>
+          <!-- <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
             确认
-          </el-button>
+          </el-button> -->
         </span>
       </template>
     </el-dialog>
@@ -131,12 +138,17 @@ const addRolePolicy = () => {
   getAllPolicy(0)
   dialogTableVisible.value = true 
 }
-
 const handleAddRoleSelectionChange = (val: Role[]) => {
   if (val.length > 1) return;
   multipleAddPolicySelection.value = val
   if (multipleAddPolicySelection.value.length === 1) isSubmitBtnDisabled.value = false
   else isSubmitBtnDisabled.value = true
+
+  // if (multipleAddPolicySelection.value.length === 1&&val.length == 1) {
+
+  //   console.log(multipleAddPolicySelection,'multipleAddPolicySelection',val,isSubmitBtnDisabled);
+  //   addRoleSubmit()
+  // }
 }
 
 // 当用户手动勾选数据行的 Checkbox 时触发的事件
@@ -206,8 +218,9 @@ const delPolicySubmit = () => {
 }
 
 //添加权限
-const addRoleSubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleAddPolicySelection.value[0].id}/role-mappings/clients/${query.clientId}`
+const addRoleSubmit = (row) => {
+
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${row.id}/role-mappings/clients/${query.clientId}`
   const params = {
     "role_id": query.roleId,
     "action": "bond"
