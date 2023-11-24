@@ -12,11 +12,6 @@ let initialState = {
    * api { 接口调用 }
    */
   type:null,
-  //系统设置
-  settingActions:{
-    lang:'',
-    url:'',
-  },
   //数据交换
   dataActions:{
     
@@ -30,6 +25,7 @@ let initialState = {
 // 初始化 state
 const actions = initGlobalState(initialState);
 actions.onGlobalStateChange(async(state, prev) => {
+  console.log(state,'state')
   if(state.type == 'api'){
     await actions.setGlobalState({type:null})
     await store.dispatch('communication/callResourceModule',state.api)
