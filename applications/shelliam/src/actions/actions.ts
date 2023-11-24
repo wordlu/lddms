@@ -13,6 +13,7 @@ class Actions {
    * 设置 actions
    */
   setActions(actions:any) {
+    console.log(actions,'actions')
     this.actions = actions;
   }
 
