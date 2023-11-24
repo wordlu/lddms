@@ -1,21 +1,21 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/rolelist' }">角色</el-breadcrumb-item>
-            <el-breadcrumb-item>创建角色</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/rolelist' }">{{$t(`Menu['角色']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item>{{$t(`userlist['创建角色']`)}}</el-breadcrumb-item>
         </el-breadcrumb>
         <el-form  ref="formRef" :model="form"
             label-width="120px" 
             class="form" status-icon>
             
-            <el-form-item label="角色名">
+            <el-form-item :label="$t(`userlist['角色名']`)">
                 <el-input v-model="form.name" />
             </el-form-item>
-            <el-form-item label="角色描述">
+            <el-form-item :label="$t(`userlist['角色描述']`)">
                 <el-input v-model="form.description" />
             </el-form-item>
-            <el-form-item label="关联项目">
+            <el-form-item :label="$t(`userlist['关联项目']`)">
                 <el-select v-model="select" class="m-2" placeholder="Select" size="large" @change="selectChange">
                     <el-option
                         v-for="item in options"
@@ -26,8 +26,8 @@
                 </el-select>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
-                <el-button @click="cancel">取消</el-button>
+                <el-button type="primary" @click="submitForm(formRef)">{{$t(`common['确定']`)}}</el-button>
+                <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
             </el-form-item>
         </el-form>
     </div>

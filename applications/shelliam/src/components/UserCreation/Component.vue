@@ -1,21 +1,21 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">用户</el-breadcrumb-item>
-      <el-breadcrumb-item>创建用户</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['用户']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`userlist['创建用户']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="账号">
+      <el-form-item :label="$t(`userlist['账号']`)">
         <el-input v-model="form.username" />
       </el-form-item>
-      <el-form-item label="用户姓名">
+      <el-form-item :label="$t(`userlist['用户姓名']`)">
         <el-input v-model="form.name" />
       </el-form-item>
-      <el-form-item label="公司">
+      <el-form-item :label="$t(`userlist['公司']`)">
         <el-input v-model="form.company" />
       </el-form-item>
-      <el-form-item label="邮箱" :rules="[
+      <el-form-item :label="$t(`userlist['邮箱']`)" :rules="[
           {
             message: '请输入邮箱地址',
             trigger: 'blur',
@@ -29,15 +29,15 @@
         prop="email">
         <el-input v-model="form.email" />
       </el-form-item>
-      <el-form-item label="密码" prop="password">
+      <el-form-item :label="$t(`userlist['密码']`)" prop="password">
         <el-input type="password" v-model="form.password"  />
       </el-form-item>
-      <el-form-item label="再次输入密码" prop="sec">
+      <el-form-item :label="$t(`userlist['再次输入密码']`)" prop="sec">
         <el-input type="password" v-model="form.sec" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
-        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submitForm(formRef)">{{$t(`common['确认']`)}}</el-button>
+        <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
       </el-form-item>
     </el-form>
   </div>

@@ -2,7 +2,7 @@
   <div id="addData">
     <el-dialog
       v-dialogDrag
-      title="数据详情"
+      :title="$t(`common['数据详情']`)"
       v-loading="loading"
       :visible.sync="showDetailVisible"
       width="480px"
@@ -12,26 +12,26 @@
           <el-form-item label="数据集名称:" prop="name">
             {{ activeRow.name }}
           </el-form-item>
-          <el-form-item label="连接器类型:">
+          <el-form-item :label="$t(`common['连接器类型']`) + ':'">
             {{ activeConnectorCategory }}
           </el-form-item>
-          <el-form-item label="连接器名称:" prop="connector">
+          <el-form-item :label="$t(`common['连接器名称']`) + ':'" prop="connector">
             {{ formatterConnector(activeRow.connector) }}
           </el-form-item>
-          <el-form-item label="数据位置:" prop="prefix">
+          <el-form-item :label="$t(`common['数据位置']`) + ':'" prop="prefix">
             {{ activeRow.prefix }}
           </el-form-item>
-          <el-form-item label="数据类型:" prop="category">
+          <el-form-item :label="$t(`common['数据类型']`) + ':'" prop="category">
             {{ activeRow.category }}
           </el-form-item>
-          <el-form-item label="数据大小:" prop="size">
+          <el-form-item :label="$t(`common['数据大小']`) + ':'" prop="size">
             -
             <!-- {{ byteToTB(activeRow.size) }} -->
           </el-form-item>
-          <el-form-item label="创建时间:" prop="created">
+          <el-form-item :label="$t(`common['创建时间']`) + ':'" prop="created">
             {{formatter(activeRow.created, "yyyy-MM-dd hh:mm:ss")}}
           </el-form-item>
-          <el-form-item label="数据集tag标:" prop="tags">
+          <el-form-item :label="$t(`common['数据集tag标']`) + ':'" prop="tags">
             <tags :icons="filterTags(activeRow.tags)" style="width:240px"/>
           </el-form-item>
         </el-form>

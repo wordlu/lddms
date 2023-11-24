@@ -1,27 +1,27 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-      <el-breadcrumb-item>用户</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`Menu['用户']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">用户<span class="count">({{ count }})</span></b>
-            <p class="desc">系统管理 用户是具有长期凭证的身份，用于与账户中的 亮道科技 进行交互。</p>
+            <b class="title">{{$t(`Menu['用户']`)}}<span class="count">({{ count }})</span></b>
+            <p class="desc">{{$t(`userlist['系统管理 用户是具有长期凭证的身份，用于与账户中的 亮道科技 进行交互']`)}}</p>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建用户</el-button>
+            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{$t(`userlist['创建用户']`) }}</el-button>
             <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove"
-              :icon="Delete">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="queryUserData(current)" :icon="Refresh">刷新</el-button>
+              :icon="Delete">{{$t(`common['删除']`)}}</el-button>
+            <el-button type="info" plain class="info-btn" @click="queryUserData(current)" :icon="Refresh">{{$t(`common['刷新']`)}}</el-button>
           </div>
         </div>
       </div>
       <!-- 修改 -->
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索用户名称" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`common['搜索用户名称']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
@@ -39,15 +39,15 @@
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
           <el-table-column property="id" label="ID" width="300" />
-          <el-table-column property="username" label="用户名" width="300">
+          <el-table-column property="username" :label="$t(`userlist['用户名']`)" width="300">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link type="primary"
                 @click="rowClicked(scope.row)">{{ scope.row.username }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="enabled" label="是否活跃" width="120" />
-          <el-table-column property="emailVerified" label="是否验证" width="120" />
-          <el-table-column label="注册时间">
+          <el-table-column property="enabled" :label="$t(`userlist['是否活跃']`)" width="120" />
+          <el-table-column property="emailVerified" :label="$t(`userlist['是否验证']`)" width="120" />
+          <el-table-column :label="$t(`userlist['注册时间']`)">
             <template #default="scope">{{ formatter(scope.row.createdTimestamp, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>

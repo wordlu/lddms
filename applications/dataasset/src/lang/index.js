@@ -7,9 +7,7 @@ Vue.use(VueI18n);
  
 const messages = {
   en: {},
-  zh: {
-    all:'123'
-  },
+  zh: {},
   jp: {}
 };
 

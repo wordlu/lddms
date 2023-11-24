@@ -1,26 +1,26 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-      <el-breadcrumb-item>权限</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`Menu['权限']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">策略<span class="count">({{ count }})</span></b>
-            <p class="desc">策略是可对权限进行定义的对象。</p>
+            <b class="title">{{$t(`userlist['策略']`)}}<span class="count">({{ count }})</span></b>
+            <p class="desc">{{$t(`userlist['策略是可对权限进行定义的对象。']`)}}</p>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建策略</el-button>
+            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{$t(`userlist['创建策略']`)}}</el-button>
             <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove"
-              :icon="Delete">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="RefreshData" :icon="Refresh">刷新</el-button>
+              :icon="Delete">{{$t(`common['删除']`)}}</el-button>
+            <el-button type="info" plain class="info-btn" @click="RefreshData" :icon="Refresh">{{$t(`common['刷新']`)}}</el-button>
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索权限名称" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`userlist['搜索权限名称']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
@@ -37,7 +37,7 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="name" label="策略名">
+          <el-table-column property="name" :label="$t(`userlist['策略名']`)">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{
                 scope.row.name }}</el-button>
@@ -46,7 +46,7 @@
           <!-- <el-table-column label="注册时间" width="120">
                         <template #default="scope">{{ scope.row.date }}</template>
                     </el-table-column> -->
-          <el-table-column property="description" label="描述" />
+          <el-table-column property="description" :label="$t(`common['描述']`)" />
         </el-table>
       </div>
     </div>

@@ -13,7 +13,7 @@
     </div>
     <div class="data-show">
       <div class="data-show-item">
-        <div class="content" @click="Language">
+        <div class="content">
           <div class="num">{{ projectSize }}</div>
           <div class="title">{{ $t('overview["个数"]') }}</div>
         </div>
@@ -110,15 +110,6 @@ export default {
     }
   },
   methods: {
-    Language() {
-      if (this.$i18n.locale === 'zh') {
-        this.$i18n.locale = 'en'
-        localStorage.setItem('lang', 'en')
-      } else {
-        this.$i18n.locale = 'zh'
-        localStorage.setItem('lang', 'zh')
-      }
-    },
     selectValue1() {
       this.getChart()
     },
