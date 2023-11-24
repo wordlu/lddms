@@ -1,20 +1,20 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-            <el-breadcrumb-item>角色</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item>{{$t(`Menu['用户']`)}}</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b class="title">角色<span class="count">({{count}})</span></b>
-                        <p class="desc">系统管理 角色是您可以创建的身份，该身份具有特定权限，凭证在短期内有效。角色可以由您信任的实体承担。</p>
+                        <b class="title">{{$t(`Menu['角色']`)}}<span class="count">({{count}})</span></b>
+                        <p class="desc">{{$t(`userlist['系统管理 角色是您可以创建的身份，该身份具有特定权限，凭证在短期内有效。角色可以由您信任的实体承担']`)}}</p>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" @click="create"  :icon="Plus">创建角色</el-button>
-                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
-                        <el-button type="info" plain class="info-btn" @click="RefreshData" :icon="Refresh">刷新</el-button>
+                        <el-button type="primary" class="info-btn" @click="create"  :icon="Plus">{{$t(`userlist['创建角色']`)}}</el-button>
+                        <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">{{$t(`common['删除']`)}}</el-button>
+                        <el-button type="info" plain class="info-btn" @click="RefreshData" :icon="Refresh">{{$t(`common['刷新']`)}}</el-button>
                     </div>
                 </div>
             </div>
@@ -53,18 +53,18 @@
                 >
                     <el-table-column type="selection" width="55" />
                     <el-table-column property="id" label="ID" width="300" />
-                    <el-table-column property="name" label="角色名" width="300" >
+                    <el-table-column property="name" :label="$t(`userlist['角色名']`)" width="300" >
                         <template #default="scope">
                             <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
                         </template>
                     </el-table-column>
-                    <el-table-column label="是否用户角色"  width="120" >
+                    <el-table-column :label="$t(`userlist['是否用户角色']`)"  width="120" >
                         <template #default="scope">
                             <el-text v-if="scope.row.clientRole">是</el-text>
                             <el-text v-if="!scope.row.clientRole">否</el-text>
                         </template>
                     </el-table-column>
-                    <el-table-column property="description" label="描述" />
+                    <el-table-column property="description" :label="$t(`common['描述']`)" />
                 </el-table>
             </div>
         </div>

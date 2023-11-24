@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/rolelist' }">角色</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/rolelist' }">{{$t(`Menu['角色']`)}}</el-breadcrumb-item>
             <el-breadcrumb-item>{{ $route.params.id }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
@@ -12,7 +12,7 @@
                         <b>{{ $route.params.id }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn"  @click="remove">删除</el-button>
+                        <el-button type="primary" class="info-btn"  @click="remove">{{$t(`common['删除']`)}}</el-button>
                         <!-- <el-button type="info" plain class="info-btn" >重制密码</el-button> -->
                     </div>
                 </div>
@@ -21,7 +21,7 @@
         <div class="summary">
             <el-tabs v-model="activeName" class="user-tabs" >
                 <!-- <el-tab-pane label="角色" name="roles"><UserRoles></UserRoles></el-tab-pane> -->
-                <el-tab-pane label="权限" name="policies"><RolePolicy></RolePolicy></el-tab-pane>
+                <el-tab-pane :label="$t(`userlist['权限']`)" name="policies"><RolePolicy></RolePolicy></el-tab-pane>
             </el-tabs>
         </div>
     </div>
