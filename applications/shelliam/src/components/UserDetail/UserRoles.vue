@@ -144,17 +144,17 @@ const addUserRole = () => {
 }
 
 const handleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleSelection.value = val
   console.log(multipleSelection.value)
-  if (multipleSelection.value.length === 1) isDeleteBtnDisabled.value = false
+  if (multipleSelection.value.length >= 1) isDeleteBtnDisabled.value = false
   else isDeleteBtnDisabled.value = true
 }
 
 const handleAddRoleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleAddRoleSelection.value = val
-  if (multipleAddRoleSelection.value.length === 1) isSubmitBtnDisabled.value = false
+  if (multipleAddRoleSelection.value.length >= 1) isSubmitBtnDisabled.value = false
   else isSubmitBtnDisabled.value = true
 }
 
@@ -178,9 +178,9 @@ function rowClickHandle(row:any) {
 // 当用户手动勾选数据行的 Checkbox 时触发的事件
 const handlerSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleTableRef.value.toggleRowSelection(row,true)
+  // multipleTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleTableRef.value.toggleRowSelection(row,true)
 }
 
 const handlerAddRoleSelect = (selection:any, row:any) => {
@@ -200,9 +200,18 @@ const refreshData = () => {
 
 //删除角色
 const delRoleSubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
+  console.log('删除角色');
+  multipleAddRoleSelection.value
+  
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/roles`
+  // "role_id": `${multipleSelection.value[0].id}`,
+  
+
+  let roles = multipleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+
   const params = {
-    "role_id": `${multipleSelection.value[0].id}`,
+    "roles":roles,
     "action": "unbond"
   }
   const headers = {
