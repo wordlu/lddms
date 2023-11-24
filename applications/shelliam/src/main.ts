@@ -5,7 +5,6 @@ import 'element-plus/dist/index.css'
 import routers from './router/index'
 import store from './vuex/store'
 import i18n from './lang'
-import actions from './actions/actions'
 
 let instance:any = null
 let router = null
