@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/policies' }">策略</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/dmsshell/policies' }">{{$t(`userlist['策略']`)}}</el-breadcrumb-item>
             <el-breadcrumb-item>{{ policyDetails ? policyDetails.name : '' }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
@@ -12,21 +12,21 @@
                         <b>{{ policyDetails ? policyDetails.name : '' }}</b>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" @click="remove">删除</el-button>
+                        <el-button type="primary" class="info-btn" @click="remove">{{$t(`common['删除']`)}}</el-button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="summary">
             <div class="title-pane">
-                <div class="title">策略详细信息</div>
+                <div class="title">{{$t(`userlist['策略详细信息']`)}}</div>
             </div> 
             <div class="detail-pane">
               <el-form :model="policyDetails" label-width="80px">
-                <el-form-item label="策略名称">
+                <el-form-item :label="$t(`userlist['策略名称']`)">
                   <el-input v-model="policyDetails.name" />
                 </el-form-item>
-                <el-form-item label="策略描述">
+                <el-form-item :label="$t(`userlist['策略描述']`)">
                   <el-input v-model="policyDetails.description" />
                 </el-form-item>
               </el-form>

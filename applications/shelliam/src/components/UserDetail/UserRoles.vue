@@ -41,50 +41,50 @@
           @row-click="rowClickHandle"
           @selection-change="handleSelectionChange" highlight-current-row>
           <el-table-column type="selection" width="55" />
-          <el-table-column property="name" label="客户端名称">
+          <el-table-column property="name" :label="$t(`userlist['客户端名称']`)">
             <template #default="scope">
               <el-button link>{{ scope.row.clientId }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="name" label="角色名称">
+          <el-table-column property="name" :label="$t(`userlist['角色名']`)">
             <template #default="scope">
               <el-button link>{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column label="创建时间">
+          <el-table-column :label="$t(`common['创建时间']`)">
             <template #default="scope">{{ scope.row.date }}</template>
           </el-table-column>
         </el-table>
       </div>
     </div>
 
-    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" title="添加角色" :before-close="dialogTableClose">
+    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :title="$t(`userlist['添加角色']`)" :before-close="dialogTableClose">
       <div class="search-policy">
-        <el-input v-model="searchRole" class="search-bar" placeholder="搜索角色名称" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
+        <el-input v-model="searchRole" class="search-bar" :placeholder="$t(`userlist['搜索角色名称']`)" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
       </div>
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
         @select="handlerAddRoleSelect"
         @selection-change="handleAddRoleSelectionChange">
         <el-table-column type="selection" width="55" />
-        <el-table-column property="name" label="客户端名称">
+        <el-table-column property="name" :label="$t(`userlist['客户端名称']`)">
           <template #default="scope">
             <el-button link>{{ scope.row.clientId }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column property="name" label="角色名称">
+        <el-table-column property="name" :label="$t(`userlist['角色名称']`)">
           <template #default="scope">
             <el-button link>{{ scope.row.name }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间">
+        <el-table-column :label="$t(`common['创建时间']`)">
           <template #default="scope">{{ scope.row.date }}</template>
         </el-table-column>
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">取消</el-button>
+          <el-button @click="dialogTableClose">{{ $t(`common['取消']`) }}</el-button>
           <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
-            确认
+            {{ $t(`common['确认']`) }}
           </el-button>
         </span>
       </template>
