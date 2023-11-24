@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/governance/proposals' }">治理方案</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{$t(`Menu['治理集成']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/proposals' }">{{$t(`Menu['治理方案']`)}}</el-breadcrumb-item>
             <el-breadcrumb-item>{{ proposalDetails ? proposalDetails.name : '' }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
@@ -19,13 +19,13 @@
         </div>
         <div class="summary">
             <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
-                <el-tab-pane label="输入" name="input">
+                <el-tab-pane :label="$t(`overview['输入']`)" name="input">
                   <DsInput :details="proposalDetails"></DsInput>
                 </el-tab-pane>
-                <el-tab-pane label="治理详情" name="governance">
+                <el-tab-pane :label="$t(`overview['治理详情']`)" name="governance">
                   <ProposalDetail :details="proposalDetails"></ProposalDetail>
                 </el-tab-pane>
-                <el-tab-pane label="输出" name="output">
+                <el-tab-pane :label="$t(`overview['输出']`)" name="output">
                   <DsOutput :details="proposalDetails"></DsOutput>
                 </el-tab-pane>
             </el-tabs>

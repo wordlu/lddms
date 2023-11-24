@@ -16,6 +16,7 @@
     "js-cookie": "^3.0.5",
     "jsonapi-datastore": "^0.4.0-beta",
     "showdown": "^2.1.0",
+    "vue-i18n": "^9.7.1",
     "vue": "^3.2.13",
     "vue-class-component": "^8.0.0-0",
     "vue-router": "4.2.5",

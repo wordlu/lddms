@@ -1,17 +1,17 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-      <el-breadcrumb-item>简介</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{$t(`Menu['治理集成']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`common['简介']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b>简介</b>
+            <b>{{$t(`common['简介']`)}}</b>
             <br>
-            <p style="text-align: left;text-indent: 32px;">
-              数据治理与集成是稳定高效的智能驾驶数据前处理方案，致力于提供异构采集数据源之间高速实现数据标准化过程，并构建数据资产地图功能的能力。支持离线、实时、以及两者混合的前处理方案。</p>
+            <p style="text-align: left;text-indent: 32px;">{{$t(`overview['数据治理与集成是稳定高效的智能驾驶数据前处理方案，致力于提供异构采集数据源之间高速实现数据标准化过程，并构建数据资产地图功能的能力。支持离线、实时、以及两者混合的前处理方案。']`)}}
+              </p>
           </div>
           <!-- <div class="info-btn-group">
                         <el-button type="danger" class="info-btn" >治理任务列表</el-button>

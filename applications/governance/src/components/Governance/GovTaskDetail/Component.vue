@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/governance/tasks' }">治理任务</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{$t(`Menu['治理集成']`)}}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/governance/tasks' }">{{$t(`Menu['治理任务']`)}}</el-breadcrumb-item>
             <el-breadcrumb-item>{{ taskDetails ? taskDetails.name : '' }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
@@ -19,10 +19,10 @@
         </div>
         <div class="summary">
             <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
-                <el-tab-pane label="详情" name="detail">
+                <el-tab-pane :label="$t(`overview['详情']`)" name="detail">
                   <TaskDetail :details="taskDetails"></TaskDetail>
                 </el-tab-pane>
-                <el-tab-pane label="日志" name="log">
+                <el-tab-pane :label="$t(`overview['日志详情']`)" name="log">
                   <TaskLogs ref="taskLogs" :details="taskDetails ? taskDetails.steps : []"></TaskLogs>
                 </el-tab-pane>
             </el-tabs>

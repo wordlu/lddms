@@ -2,23 +2,23 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-      <el-breadcrumb-item>触发器</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{ $t(`Menu['治理集成']`) }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ $t(`Menu['触发器']`) }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">触发器<span class="count">({{ count }})</span></b>
+            <b class="title">{{ $t(`Menu['触发器']`) }}<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">刷新</el-button>
+            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">{{ $t(`common['刷新']`) }}</el-button>
             <!-- <el-button type="primary" class="info-btn">创建触发器</el-button> -->
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索触发器名称" @change="change" @input="change" :prefix-icon="Search" />
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`overview['搜索触发器名称']`)" @change="change" @input="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
             <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
@@ -35,14 +35,14 @@
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
           <el-table-column property="id" label="ID" width="150" />
-          <el-table-column property="name" label="触发器名" width="150">
+          <el-table-column property="name" :label="$t(`overview['触发器名']`)" width="150">
           </el-table-column>
-          <el-table-column property="desc" label="描述" />
-          <el-table-column property="cat" label="类型" />
-          <el-table-column label="创建时间">
+          <el-table-column property="desc" :label="$t(`common['描述']`)" />
+          <el-table-column property="cat" :label="$t(`common['类型']`)" />
+          <el-table-column :label="$t(`common['创建时间']`)">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
-          <el-table-column label="结束时间">
+          <el-table-column :label="$t(`common['结束时间']`)">
             <template #default="scope">{{ formatter(scope.row.modified, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>

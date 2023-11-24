@@ -2,15 +2,15 @@
   <div class="container">
     <div class="panel">
       <div class="mid-panel">
-        <el-descriptions title="任务详情">
+        <el-descriptions :title="$t(`overview['任务详情']`)">
           <el-descriptions-item label="ID:">{{getDetailValue('id')}}</el-descriptions-item>
-          <el-descriptions-item label="任务名称:">{{getDetailValue('name')}}</el-descriptions-item>
-          <el-descriptions-item label="任务描述：">{{getDetailValue('desc')}}</el-descriptions-item>
-          <el-descriptions-item label="类型：">{{getDetailValue('cat')}}</el-descriptions-item>
-          <el-descriptions-item label="状态：">{{getDetailValue('status')}}</el-descriptions-item>
-          <el-descriptions-item label="创建时间：">{{formatter(getDetailValue('created'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
-          <el-descriptions-item label="开始时间：">{{formatter(getDetailValue('start'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
-          <el-descriptions-item label="结束时间：">{{formatter(getDetailValue('end'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`overview['任务名']`)">{{getDetailValue('name')}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`overview['任务描述']`)">{{getDetailValue('desc')}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`common['类型']`)">{{getDetailValue('cat')}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`common['状态']`)">{{getDetailValue('status')}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`common['创建时间']`)">{{formatter(getDetailValue('created'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`common['开始时间']`)">{{formatter(getDetailValue('start'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
+          <el-descriptions-item :label="$t(`common['结束时间']`)">{{formatter(getDetailValue('end'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
         </el-descriptions>
       </div>
     </div>
