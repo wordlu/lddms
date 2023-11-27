@@ -123,10 +123,10 @@ const multipleAddPolicySelection = ref<Role[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
 const isSubmitBtnDisabled = ref<boolean>(true)
 const handleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleSelection.value = val
-  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-  else isDeleteBtnDisabled.value = false
+  if (multipleSelection.value.length >= 1) isDeleteBtnDisabled.value = false
+  else isDeleteBtnDisabled.value = true
 }
 
 const dialogTableClose = () => { 
@@ -161,9 +161,9 @@ const handlerAddRoleSelect = (selection:any, row:any) => {
 
 const handlerSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleTableRef.value.toggleRowSelection(row,true)
+  // multipleTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleTableRef.value.toggleRowSelection(row,true)
 }
 const nextPage = () => {
   getRolesPolicy(current.value + 1)
@@ -187,10 +187,18 @@ const policychange = () => {
 
 //删除权限
 const delPolicySubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  
+  let policies = multipleSelection.value.map(obj => (obj.id));
+  // console.log(multipleSelection.value,policies);
+  // return
+  
+  // let roles = multipleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
   const params = {
-    "role_id": query.roleId,
-    "action": "unbond"
+    // "role_id": query.roleId,
+    "action": "unbond",
+    'policies':policies
   }
   const headers = {
     "Content-Type": "application/json",
