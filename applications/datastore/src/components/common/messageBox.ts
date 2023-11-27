@@ -1,11 +1,10 @@
 import { ElMessageBox } from 'element-plus'
 import type { Action } from 'element-plus'
+import i18n from '@/lang'
 
 export function openMessageBox(title:string,message:string){
   ElMessageBox.alert(message, title, {
-    // if you want to disable its autofocus
-    // autofocus: false,
-    confirmButtonText: '确定',
+    confirmButtonText:  i18n.global.t(`common['确认']`),
     callback: (action: Action) => {}
   })
 }

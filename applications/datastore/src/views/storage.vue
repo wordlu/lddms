@@ -63,8 +63,8 @@ getStorages()
 
       <div>
         <el-button @click="getStorages" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox('系统提示','暂不支持该功能')"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox('系统提示','暂不支持该功能')">{{$t(`overview['新建存储']`)}}</el-button>
+        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['新建存储']`)}}</el-button>
       </div>
     </div>
     <div class="storage-container">

@@ -169,8 +169,8 @@ function formatter(thistime:any, fmt:any) {
       />
       <div>
         <el-button @click="getObjects" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox('系统提示','暂不支持该功能')"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox('系统提示','暂不支持该功能')">{{$t(`overview['创建文件夹']`)}}</el-button>
+        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['创建文件夹']`)}}</el-button>
         <el-button type="primary">
           {{$t(`overview['上传']`)}}
           <el-icon class="el-icon--right"><Upload /></el-icon>
