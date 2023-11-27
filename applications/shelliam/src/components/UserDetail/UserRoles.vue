@@ -91,9 +91,9 @@
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="dialogTableClose">关闭</el-button>
-          <!-- <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
+          <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
             确认
-          </el-button> -->
+          </el-button>
         </span>
       </template>
     </el-dialog>
@@ -185,9 +185,9 @@ const handlerSelect = (selection:any, row:any) => {
 
 const handlerAddRoleSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleAddRoleTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleAddRoleTableRef.value.toggleRowSelection(row,true)
+  // multipleAddRoleTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleAddRoleTableRef.value.toggleRowSelection(row,true)
 }
 
 //刷新数据
@@ -201,7 +201,6 @@ const refreshData = () => {
 //删除角色
 const delRoleSubmit = () => {
   console.log('删除角色');
-  multipleAddRoleSelection.value
   
   // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
   const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/roles`
@@ -241,11 +240,24 @@ const delRoleSubmit = () => {
 
 //添加角色
 const addRoleSubmit = (row) => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${row.clientDataId}`
+  
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/roles`
+  // "role_id": `${multipleSelection.value[0].id}`,
+  
+
+  let roles = multipleAddRoleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+
   const params = {
-    "role_id": `${row.id}`,
+    "roles":roles,
     "action": "bond"
   }
+
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${row.clientDataId}`
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${row.clientDataId}`
+  // const params = {
+  //   "role_id": `${row.id}`,
+  //   "action": "bond"
+  // }
   const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",
