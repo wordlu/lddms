@@ -98,9 +98,9 @@ function formatter(thistime:any, fmt:any) {
       <div>
         <el-button @click="gettags" :icon="Refresh"></el-button>
         <el-button color="#EB4747" :icon="Delete" @click="openMessageBox('系统提示','暂不支持该功能')"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox('系统提示','暂不支持该功能')">创建文件夹</el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox('系统提示','暂不支持该功能')">{{$t(`overview['创建文件夹']`)}}</el-button>
         <el-button type="primary" @click="openMessageBox('系统提示','暂不支持该功能')">
-          上传
+          {{$t(`overview['上传']`)}}
           <el-icon class="el-icon--right"><Upload /></el-icon>
         </el-button>
       </div>
@@ -111,7 +111,7 @@ function formatter(thistime:any, fmt:any) {
         <el-card class="box-card">
           <template #header>
             <div class="card-header">
-              <span>属性</span>
+              <span>{{$t(`common['属性']`)}}</span>
             </div>
           </template>
           <div style="height: 200px;"></div>
@@ -122,7 +122,7 @@ function formatter(thistime:any, fmt:any) {
         <el-card class="box-card">
           <template #header>
             <div class="card-header">
-              <span>标签</span>
+              <span>{{$t(`common['标签']`)}}</span>
             </div>
           </template>
           <div style="height: 200px;"></div>
