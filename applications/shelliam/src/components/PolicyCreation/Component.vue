@@ -99,6 +99,10 @@ const rules = reactive<FormRules<Row>>({
 })
 
 const onsave = (edt: string) => {
+    if (!policyDetails.value.name) {
+        return
+    } 
+
   try {
         const isjson = isJSON(edt)
         if (!isjson) return;
