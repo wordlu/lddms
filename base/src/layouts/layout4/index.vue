@@ -118,7 +118,8 @@ export default {
     },
     Language(val) {
       this.$i18n.locale = val
-      localStorage.setItem('lang', val)
+      // localStorage.setItem('language', val)
+      Cookies.set('language', val)
       actions.setGlobalState({lang:val});
     },
     logout(){

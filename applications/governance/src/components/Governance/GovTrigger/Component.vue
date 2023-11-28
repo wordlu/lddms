@@ -35,7 +35,7 @@
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
           <el-table-column property="id" label="ID" width="150" />
-          <el-table-column property="name" :label="$t(`overview['触发器名']`)" width="150">
+          <el-table-column property="name" :label="$t(`overview['触发器']`)" width="150">
           </el-table-column>
           <el-table-column property="desc" :label="$t(`common['描述']`)" />
           <el-table-column property="cat" :label="$t(`common['类型']`)" />

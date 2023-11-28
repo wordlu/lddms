@@ -49,7 +49,9 @@ export async function mount(props) {
   Vue.prototype.$CommandInfoIsVisible = setting; //显示隐藏方法共享
   Vue.prototype.$api = dmsApi; //api方法共享
   Vue.prototype.$dataassetApi = dataassetApi;
-  
+  props.onGlobalStateChange((state, prev) => {
+    i18n.locale = state.lang
+  });
   render(props);
 }
 
