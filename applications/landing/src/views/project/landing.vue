@@ -3,7 +3,7 @@
     <!-- header 信息 -->
     <div class="Home-page-details">
       <b class="welcome">
-        开发中，敬请期待...
+        {{$t(`dataprojects['开发中，敬请期待']`)}}...
       </b>
     </div>
   </div>
@@ -85,7 +85,7 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 80px;
+          // width: 80px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

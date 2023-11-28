@@ -21,10 +21,10 @@ const messages = {
 
 }
 export function getLanguage() {
-  // const chooseLanguage = Cookies.get('language')
-  // if (chooseLanguage) return chooseLanguage
+  const chooseLanguage = Cookies.get('language')
+  if (chooseLanguage) return chooseLanguage
 
-  // // if has not choose language
+  // if has not choose language
   // const language = (navigator.language || navigator.browserLanguage).toLowerCase()
   // const locales = Object.keys(messages)
   // for (const locale of locales) {
@@ -32,8 +32,7 @@ export function getLanguage() {
   //     return locale
   //   }
   // }
-  // debugger
-  return 'en'
+  return 'zh'
 }
 const i18n = new VueI18n({
   locale: getLanguage(),

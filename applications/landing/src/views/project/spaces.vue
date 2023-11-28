@@ -236,7 +236,7 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 120px;
+          // width: 120px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;
