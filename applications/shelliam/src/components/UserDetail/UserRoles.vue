@@ -79,14 +79,13 @@
         <!-- <el-table-column label="创建时间">
           <template #default="scope">{{ scope.row.date }}</template>
         </el-table-column> -->
-        <el-table-column label="操作">
+        <!-- <el-table-column label="操作">
           <template #default="scope">
             <el-button type="primary" @click="addRoleSubmit(scope.row)">
             添加
           </el-button>
-            <!-- 添加{{ scope.row.date }} -->
           </template>
-        </el-table-column>
+        </el-table-column> -->
       </el-table>
       <template #footer>
         <span class="dialog-footer">
