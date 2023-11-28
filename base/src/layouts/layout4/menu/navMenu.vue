@@ -56,6 +56,9 @@ export default {
   watch:{
     activeRouter(n,o){
       this.getAllMenu()
+    },
+    '$i18n.locale'(newValue) {
+      this.getAllMenu()
     }
   },
   created(){

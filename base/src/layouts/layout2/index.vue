@@ -103,6 +103,7 @@ export default {
       height: 32px;
     }
     .Dropdown{
+      z-index: 1;
       position: absolute;
       left: 163px;
       top: 28px;

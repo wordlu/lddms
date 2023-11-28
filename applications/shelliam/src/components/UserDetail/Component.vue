@@ -13,7 +13,7 @@
                     </div>
                     <div class="info-btn-group">
                         <el-button type="primary" class="info-btn" @click="remove">{{$t(`common['删除']`)}}</el-button>
-                        <el-button type="info" plain class="info-btn" @click="resetPassword">{{$t(`userlist['重制密码']`)}}</el-button>
+                        <el-button type="info" plain class="info-btn" @click="resetPassword">{{$t(`userlist['重置密码']`)}}</el-button>
                     </div>
                 </div>
             </div>

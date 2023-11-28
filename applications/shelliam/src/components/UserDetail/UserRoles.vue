@@ -4,13 +4,13 @@
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b>角色</b>
+            <b>{{ $t(`Menu['角色']`) }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="addUserRole">添加角色</el-button>
+            <el-button type="primary" class="info-btn" @click="addUserRole">{{ $t(`userlist['添加角色']`) }}</el-button>
             <el-button type="info" plain class="info-btn" @click="delRoleSubmit"
-              :disabled="isDeleteBtnDisabled">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="refreshData">刷新</el-button>
+              :disabled="isDeleteBtnDisabled">{{ $t(`common['删除']`) }}</el-button>
+            <el-button type="info" plain class="info-btn" @click="refreshData">{{ $t(`common['刷新']`) }}</el-button>
           </div>
         </div>
       </div>

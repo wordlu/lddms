@@ -4,7 +4,7 @@
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>角色</b>
+                        <b>{{ $t(`Menu['角色']`) }}</b>
                     </div>
                     <div class="info-btn-group">
                         <el-button type="info" plain class="info-btn" >添加权限</el-button>

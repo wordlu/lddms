@@ -231,6 +231,7 @@ getStorages()
           cursor: pointer;
           position: relative;
           .dropdown{
+            z-index: 1;
             position: absolute;
             right: 0px;
             top: 28px;
