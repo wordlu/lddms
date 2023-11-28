@@ -12,7 +12,7 @@
                 <div class="title">策略详细信息</div>
             </div> 
             <div class="detail-pane">
-              <el-form :model="policyDetails" label-width="80px">
+              <el-form  :model="policyDetails" label-width="80px">
                 <el-form-item label="策略名称" :rules="[
         {
           required: true,
@@ -24,7 +24,7 @@
           trigger: ['blur', 'change'],
         },
       ]" prop="name" >
-                  <el-input v-model="policyDetails.name" />
+                  <el-input v-model="policyDetails.name" ref="policyNameInput" />
                 </el-form-item>
                 <el-form-item label="策略描述">
                   <el-input v-model="policyDetails.description" />
@@ -42,14 +42,17 @@
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
 import JsonDetail from "./JsonDetail.vue"
-import { ref, reactive } from "vue"
+import { ref, reactive ,onMounted} from "vue"
 import type {  } from "element-plus"
 import { ElMessage ,FormRules } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
 import axios from "axios"
 
-const policyDetails = ref<any>({})
+// const policyDetails = ref<any>({})
+    const policyDetails = ref({ name: '' });
+    const policyNameInput = ref(null);
+
 const route = useRoute();
 const text = ref<string>(JSON.stringify({
         "Version":"xxx",
@@ -98,6 +101,13 @@ const rules = reactive<FormRules<Row>>({
   ],
 })
 
+// 
+
+
+// 
+
+
+
 const onsave = (edt: string) => {
     if (!policyDetails.value.name) {
         return
@@ -136,6 +146,10 @@ const onsave = (edt: string) => {
         console.log(error)
     }
 }
+// 在组件挂载时设置输入框焦点
+onMounted(() => {
+      policyNameInput.value.focus();
+    });
 
 </script>
 
