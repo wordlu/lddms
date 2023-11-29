@@ -64,7 +64,9 @@ import { ElTable } from 'element-plus'
 import jsCookie from 'js-cookie'
 // import http from '@/api/http';
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 interface Row {
   id: string,
   username: string,
@@ -157,11 +159,11 @@ const change = () => {
 
 const remove = () => {
   ElMessageBox.confirm(
-    '确认删除?',
+    t(`common['确认删除']`),
     'Warning',
     {
-      confirmButtonText: '删除',
-      cancelButtonText: '取消',
+      confirmButtonText: t(`common['确认']`),
+      cancelButtonText: t(`common['取消']`),
       type: 'warning',
     }
   )
@@ -184,7 +186,7 @@ const remove = () => {
           headers: headers
         }).then((res) => {
           ElMessage({
-            message: '操作成功',
+            message: t(`common['删除成功']`),
             type: 'success',
           })
           console.log(res)
@@ -192,14 +194,13 @@ const remove = () => {
         }).catch(err => {
           const { response: { data: { errorMessage } } } = err
           ElMessage({
-            message: errorMessage ? errorMessage : '操作失败',
+            message: errorMessage ? errorMessage : t(`common['操作失败']`),
             type: 'error',
           })
         })
       } catch (error) {
         console.log(error)
       }
-      //删除逻辑结束
     })
     .catch(() => {
     })

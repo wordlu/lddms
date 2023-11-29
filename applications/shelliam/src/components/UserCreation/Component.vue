@@ -17,12 +17,12 @@
       </el-form-item>
       <el-form-item :label="$t(`userlist['邮箱']`)" :rules="[
           {
-            message: '请输入邮箱地址',
+            message: $t(`userlist['请输入邮箱地址']`),
             trigger: 'blur',
           },
           {
             type: 'email',
-            message: '请输入正确的邮箱地址',
+            message: $t(`userlist['请输入正确的邮箱地址']`),
             trigger: ['blur', 'change'],
           },
         ]"
@@ -50,7 +50,9 @@ import { ref, reactive } from "vue"
 import type { FormRules } from "element-plus"
 import jsCookie from 'js-cookie'
 import { ElMessage } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 interface Row {
   username: '',
   name: '',
@@ -73,7 +75,7 @@ const form = reactive<Row>({
 
 const validatePass = (rule: any, value: any, callback: any) => {
   if (value === '') {
-    callback(new Error('请输入密码'))
+    callback(new Error(t(`userlist['请输入密码']`)))
   } else {
     if (form.sec !== '') {
       if (!formRef.value) return
@@ -85,9 +87,9 @@ const validatePass = (rule: any, value: any, callback: any) => {
 
 const validatePass2 = (rule: any, value: any, callback: any) => {
   if (value === '') {
-    callback(new Error('请确认密码'))
+    callback(new Error(t(`userlist['请确认密码']`)))
   } else if (value !== form.password) {
-    callback(new Error("两次密码不一致!"))
+    callback(new Error(t(`userlist['"两次密码不一致']`)))
   } else {
     callback()
   }
@@ -142,14 +144,14 @@ const creation = () => {
       console.log(res)
       // window.location = "/userlist"
       ElMessage({
-        message: '添加成功',
+        message: t(`common['操作成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', `/dmsshell/userlist`)
     }).catch(err => {
       const { response: { data: { errorMessage } } } = err
       ElMessage({
-        message: errorMessage ? errorMessage : '添加失败',
+        message: errorMessage ? errorMessage : t(`common['操作失败']`),
         type: 'error',
       })
     })

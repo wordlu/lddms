@@ -101,7 +101,9 @@ import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus
 import { useRoute } from 'vue-router'
 import axios from "axios"
 import jsCookie from 'js-cookie'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 interface Role {
   id: string
   name: string
@@ -211,12 +213,12 @@ const delRoleSubmit = () => {
     dialogTableClose()
     multipleTableRef.value.clearSelection()
     ElMessage({
-      message: '删除角色成功',
+      message: t(`common['操作成功']`),
       type: 'success',
     })
   }).catch((err) => {
     ElMessage({
-      message: '删除角色失败',
+      message: t(`common['操作失败']`),
       type: 'error',
     })
   })
@@ -243,12 +245,12 @@ const addRoleSubmit = () => {
     dialogTableClose()
     multipleAddRoleTableRef.value.clearSelection()
     ElMessage({
-      message: '添加角色成功',
+      message: t(`common['操作成功']`),
       type: 'success',
     })
   }).catch((err) => {
     ElMessage({
-      message: '添加角色失败',
+      message: t(`common['操作失败']`),
       type: 'error',
     })
   })

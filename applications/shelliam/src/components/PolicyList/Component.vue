@@ -1,27 +1,28 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
-      <el-breadcrumb-item>{{$t(`userlist['权限']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{ $t(`Menu['系统管理']`) }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ $t(`userlist['权限']`) }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">{{$t(`userlist['策略']`)}}<span class="count">({{ count }})</span></b>
-            <p class="desc">{{$t(`userlist['策略是可对权限进行定义的对象。']`)}}</p>
+            <b class="title">{{ $t(`userlist['策略']`) }}<span class="count">({{ count }})</span></b>
+            <p class="desc">{{ $t(`userlist['策略是可对权限进行定义的对象。']`) }}</p>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{$t(`userlist['创建策略']`)}}</el-button>
+            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{ $t(`userlist['创建策略']`) }}</el-button>
             <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove"
-              :icon="Delete">{{$t(`common['删除']`)}}</el-button>
-            <el-button type="info" plain class="info-btn" @click="RefreshData" :icon="Refresh">{{$t(`common['刷新']`)}}</el-button>
+              :icon="Delete">{{ $t(`common['删除']`) }}</el-button>
+            <el-button type="info" plain class="info-btn" @click="RefreshData"
+              :icon="Refresh">{{ $t(`common['刷新']`) }}</el-button>
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" :placeholder="$t(`userlist['搜索权限名称']`)" @change="change" @input="change"
-          :prefix-icon="Search" />
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`userlist['搜索权限名称']`)" @change="change"
+          @input="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
             <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
@@ -60,6 +61,7 @@ import axios from "axios"
 import jsCookie from 'js-cookie'
 import { ElTable } from 'element-plus'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 
 interface Row {
   id: string
@@ -75,6 +77,7 @@ const step = ref(10)
 const current = ref(1)
 const currentmax = ref(0)
 const data = ref<Row[]>([])
+const { t } = useI18n()
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Row[]>([])
@@ -162,11 +165,11 @@ const RefreshData = () => {
 
 const remove = () => {
   ElMessageBox.confirm(
-    '确认删除?',
+    t(`common['确认删除']`),
     'Warning',
     {
-      confirmButtonText: '删除',
-      cancelButtonText: '取消',
+      confirmButtonText: t(`common['确认']`),
+      cancelButtonText: t(`common['取消']`),
       type: 'warning',
     }
   )
@@ -189,7 +192,7 @@ const remove = () => {
           headers: headers
         }).then((res) => {
           ElMessage({
-            message: '删除成功',
+            message: t(`common['删除成功']`),
             type: 'success',
           })
           console.log(res)
@@ -197,7 +200,7 @@ const remove = () => {
         }).catch(err => {
           const { response: { data: { errorMessage } } } = err
           ElMessage({
-            message: errorMessage ? errorMessage : '操作失败',
+            message: errorMessage ? errorMessage : t(`common['操作失败']`),
             type: 'error',
           })
         })
