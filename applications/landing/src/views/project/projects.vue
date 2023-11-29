@@ -53,7 +53,7 @@
             <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
           </div> -->
         </div>
-        <el-empty v-if="projectList.length === 0" :image-size="200"></el-empty>
+        <el-empty :description="$t(`common['暂无数据']`)" v-if="projectList.length === 0" :image-size="200"></el-empty>
       </div>
     </div>
   </div>

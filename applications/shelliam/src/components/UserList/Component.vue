@@ -21,7 +21,7 @@
       </div>
       <!-- 修改 -->
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" :placeholder="$t(`common['搜索用户名称']`)" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`userlist['搜索用户名称']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">

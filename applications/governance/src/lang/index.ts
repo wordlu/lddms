@@ -1,7 +1,6 @@
 import { createI18n } from "vue-i18n";
 import axios from 'axios'
-// import EN from "./en";
-// import ZH from "./zh";
+import Cookies from 'js-cookie'
 
 const messages = {
   en: {},
@@ -9,8 +8,15 @@ const messages = {
   jp: {}
 };
 
+export function getLanguage() {
+  const chooseLanguage = Cookies.get('language')
+  if (chooseLanguage) return chooseLanguage
+  return 'zh'
+}
+
+
 const i18n:any = createI18n({
-  locale: "en", // 设置当前语言类型
+  locale: getLanguage(), // 设置当前语言类型
   legacy: false, // 如果要支持compositionAPI，此项必须设置为false;
   globalInjection: true, // 全局注册$t方法
   messages,

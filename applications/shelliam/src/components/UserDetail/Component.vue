@@ -37,6 +37,7 @@ import UserRoles from "./UserRoles.vue"
 import UserPolicies from "./UserPolicies.vue"
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
+import { useI18n } from 'vue-i18n'
 
 interface User {
   name: string
@@ -45,6 +46,7 @@ interface User {
   date: string
 }
 const route = useRoute();
+const { t } = useI18n()
 
 const activeName = ref<string>("roles")
 const userDetails = ref<any>(null)
@@ -70,22 +72,22 @@ const resetPasswordSubmit = (value:string) => {
       headers: headers
   }).then((res) => {
     ElMessage({
-      message: '重置密码成功',
+      message: t(`userlist['重置密码成功']`),
       type: 'success',
     })
   }).catch((err) => {
     ElMessage({
-      message: '重置密码失败',
+      message: t(`userlist['重置密码失败']`),
       type: 'error',
     })
   })
 }
 
 const resetPassword = () => {
-  ElMessageBox.prompt('请输入新密码', '重置密码', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    inputErrorMessage: '请输入新密码',
+  ElMessageBox.prompt(t(`userlist['请输入新密码']`), t(`userlist['重置密码']`), {
+    confirmButtonText: t(`common['确定']`),
+    cancelButtonText: t(`common['取消']`),
+    inputErrorMessage: t(`userlist['请输入新密码']`),
     inputValidator: (value) => {
       if (!value) return false
       return true
@@ -102,11 +104,11 @@ const remove = () => {
 
 
   ElMessageBox.confirm(
-        '确认删除?',
+    t(`common['确认删除']`),
         'Warning',
         {
-            confirmButtonText: '删除',
-            cancelButtonText: '取消',
+            confirmButtonText: t(`common['确认']`),
+            cancelButtonText: t(`common['取消']`),
             type: 'warning',
         }
     )
@@ -124,14 +126,14 @@ const remove = () => {
                 headers: headers
               }).then((res) => {
                 ElMessage({
-                          message:  '删除成功',
+                          message: t(`common['删除成功']`),
                           type: 'success',
                           })
                 window.history.pushState(null,'',`/dmsshell/userlist`)
               }).catch(err => {
                           const {response: {data: {errorMessage}}} = err
                           ElMessage({
-                              message: errorMessage ? errorMessage : '操作失败',
+                              message: errorMessage ? errorMessage : t(`common['操作失败']`),
                               type: 'error',
                           })
                       })
@@ -142,9 +144,6 @@ const remove = () => {
         })
         .catch(() => {
         })
-
-
-
 
 }
 

@@ -11,7 +11,7 @@
       <div class="btn-add">
         <el-button type="primary" @click="openAddtagsTrip()">
           <el-icon style="margin-right: 4px;"><Plus /></el-icon>
-          {{$t(`overview['新增标签']`)}}
+          {{$t(`common['新增标签']`)}}
         </el-button>
       </div>
     </div>
@@ -20,7 +20,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          :placeholder="$t(`overview['搜索标签名称']`)"
+          :placeholder="$t(`common['搜索标签名称']`)"
           style="height:40px;width:320px"
           clearable
           v-model="search.input">
