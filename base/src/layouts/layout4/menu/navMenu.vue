@@ -8,11 +8,11 @@
         <el-submenu :key="sub_index"  :index="subMenuItem.index" v-if="subMenuItem.type === 'elSubmenu'">
           <template slot="title">
             <i class="el-icon-document"></i>
-            <span slot="title">{{ subMenuItem.title }}</span>
+            <span slot="title" class="submenuTitle" :title="subMenuItem.title">{{ subMenuItem.title }}</span>
           </template>
           <el-menu-item 
             v-for="(subMenuItemData, subMenuIndex) in subMenuItem.menuItem" 
-            :key="subMenuIndex"  :index="subMenuItemData.index"  
+            :key="subMenuIndex"  :index="subMenuItemData.index"
             @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
         </el-submenu>
         <el-menu-item 
@@ -21,7 +21,7 @@
           @click="setPath(subMenuItem)">
           <template slot="title">
             <i class="el-icon-document" style="color: #909399;"></i>
-            <span slot="title">{{ subMenuItem.title }}</span>
+            <span slot="title" class="submenuTitle" :title="subMenuItem.title">{{ subMenuItem.title }}</span>
           </template>
         </el-menu-item>
       </template>
@@ -157,6 +157,13 @@ export default {
 
     .el-menu-item.is-active {
       color: #FF7900;
+    }
+
+    .submenuTitle {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      word-break: break-all;
+      white-space: nowrap;
     }
   }
   .navMenu-icon {
