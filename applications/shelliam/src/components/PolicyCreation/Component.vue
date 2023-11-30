@@ -39,9 +39,10 @@ import jsCookie from 'js-cookie'
 import { useI18n } from 'vue-i18n'
 import axios from "axios"
 
+const { t } = useI18n()
+
 const policyDetails = ref<any>({})
 const route = useRoute();
-const { t } = useI18n()
 
 const text = ref<string>(JSON.stringify({
   "Version": "xxx",

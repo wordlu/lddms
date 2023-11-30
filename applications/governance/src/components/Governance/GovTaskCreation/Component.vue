@@ -51,6 +51,9 @@ import type { FormRules, TabsPaneContext } from "element-plus"
 import DsInput from "./Input.vue"
 import DsOutput from "./Output.vue"
 import ProposalDetail from "./ProposalDetail.vue"
+import axios from "axios"
+
+const { t } = useI18n()
 
 interface Row {
   proposal: '',
@@ -76,10 +79,10 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 
 const rules = reactive<FormRules<Row>>({
   proposal: [
-    { required: true, message: '请选择方案', trigger: 'blur' },
+    { required: true, message: t(`overview['请选择方案']`), trigger: 'blur' },
   ],
   name: [
-    { required: true, message: '请选择任务名称', trigger: 'blur' },
+    { required: true, message: t(`overview['请选择任务名称']`), trigger: 'blur' },
   ]
 })
 
@@ -112,14 +115,14 @@ const creation = () => {
     }
     funcGovernanceTask(params).then((res) => {
       ElMessage({
-        message: '手动触发任务成功',
+        message: t(`overview['手动触发任务成功']`),
         type: 'success',
       })
       window.history.pushState(null,'',`/governance/tasks`)
     }).catch(err => {
       const {response: {data: {errorMessage}}} = err
       ElMessage({
-        message: errorMessage ? errorMessage : '添加失败',
+        message: errorMessage ? errorMessage : t(`common['操作失败']`),
         type: 'error',
       })
     })
