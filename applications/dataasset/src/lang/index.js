@@ -29,6 +29,8 @@ mergeLocale('Menu')
 mergeLocale('common')
 mergeLocale('dataasset')
 
+i18n.locale = getLanguage()
+
 function mergeLocale(project){
   for(let key in messages){
     axios.get(`/langs/${project}/${key}.json`).then(res=>{
