@@ -4,18 +4,18 @@
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b>策略</b>
+            <b>{{ $t(`userlist['策略']`) }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="addRolePolicy">添加权限</el-button>
+            <el-button type="info" plain class="info-btn" @click="addRolePolicy">{{ $t(`userlist['添加权限']`) }}</el-button>
             <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled"
-              @click="delPolicySubmit">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="refreshData">刷新</el-button>
+              @click="delPolicySubmit">{{ $t(`common['删除']`) }}</el-button>
+            <el-button type="info" plain class="info-btn" @click="refreshData">{{ $t(`common['刷新']`) }}</el-button>
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索策略名称" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`userlist['搜索策略名称']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
@@ -36,21 +36,21 @@
           <el-table-column type="selection" width="55" />
           <el-table-column property="id" label="ID">
           </el-table-column>
-          <el-table-column property="name" label="策略名称">
+          <el-table-column property="name" :label="$t(`userlist['策略名称']`)">
             <template #default="scope">
               <el-button link>{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column label="描述">
+          <el-table-column :label="$t(`common['描述']`)">
             <template #default="scope">{{ scope.row.description }}</template>
           </el-table-column>
         </el-table>
       </div>
     </div>
 
-    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" title="添加权限" :before-close="dialogTableClose">
+    <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :width="1200" :title="$t(`userlist['添加权限']`)" :before-close="dialogTableClose">
       <div class="search-policy">
-        <el-input v-model="searchPolicy" class="search-bar" placeholder="搜索策略名称" @change="policychange"
+        <el-input v-model="searchPolicy" class="search-bar" :placeholder="$t(`userlist['搜索策略名称']`)" @change="policychange"
           @input="policychange" :prefix-icon="Search" />
       </div>
       <el-table ref="multipleAddPolicyTableRef" :data="gridData" 
@@ -62,20 +62,20 @@
         <el-table-column type="selection" width="55" />
         <el-table-column property="id" label="ID">
         </el-table-column>
-        <el-table-column property="name" label="策略名称">
+        <el-table-column property="name" :label="$t(`userlist['策略名称']`)">
           <template #default="scope">
             <el-button link>{{ scope.row.name }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column label="描述">
+        <el-table-column :label="$t(`common['描述']`)">
           <template #default="scope">{{ scope.row.description }}</template>
         </el-table-column>
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">取消</el-button>
+          <el-button @click="dialogTableClose">{{ $t(`common['取消']`) }}</el-button>
           <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
-            确认
+            {{ $t(`common['确认']`) }}
           </el-button>
         </span>
       </template>
@@ -92,7 +92,9 @@ import { useRouter } from 'vue-router'
 import axios from "axios"
 import jsCookie from 'js-cookie'
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 interface Role {
   id: string
   name: string
@@ -194,12 +196,12 @@ const delPolicySubmit = () => {
     dialogTableClose()
     multipleTableRef.value.clearSelection()
     ElMessage({
-      message: '删除权限成功',
+      message: t(`common['操作成功']`),
       type: 'success',
     })
   }).catch((err) => {
     ElMessage({
-      message: '删除权限失败',
+      message: t(`common['操作失败']`),
       type: 'error',
     })
   })
@@ -226,12 +228,12 @@ const addRoleSubmit = () => {
     dialogTableClose()
     multipleAddPolicyTableRef.value.clearSelection()
     ElMessage({
-      message: '添加权限成功',
+      message: t(`common['操作成功']`),
       type: 'success',
     })
   }).catch((err) => {
     ElMessage({
-      message: '添加权限失败',
+      message: t(`common['操作失败']`),
       type: 'error',
     })
   })
