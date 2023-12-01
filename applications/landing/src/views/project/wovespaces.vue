@@ -73,7 +73,7 @@
             <el-option label="space-template-scene" value="space-template-scene" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t(`dataprojects['项描述目名称']`)" prop="description">
+        <el-form-item :label="$t(`dataprojects['项目名称']`)" prop="description">
           <el-input v-model="form.description" autocomplete="off" />
         </el-form-item>
         <el-form-item :label="$t(`dataprojects['失效时间']`)" prop="expiration_time">
@@ -101,7 +101,7 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance, reactive, } from 'vue'
+import { getCurrentInstance, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -128,37 +128,69 @@ const form = reactive({
 })
 const formRef = ref()
 
-const rules = reactive({
-  deployment_name: [
-    { required: true, message:  t(`dataprojects['请输入空间名称']`), trigger: 'blur' },
-    {
-      required: true,
-      pattern: /^[a-z]([-a-z0-9]{0,30})$/,
-      message: t(`dataprojects['名称需以小写字母开头']`),
-      trigger: 'blur'
-    }
-  ],
-  template_name: [
-    { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
-  ],
-  description: [
-    { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
-  ],
-  expiration_time: [
-    { required: true, message: t(`dataprojects['请选择失效时间']`), trigger: 'blur' },
-  ],
-  env: [
-    { 
-      required: false,
-      validator: (rule, value, callback) => {
-        return isJsonString(value)
-      },
-      message: t(`dataprojects['请输入JSON字符串']`),
-      trigger: ['blur', 'change']
-    }
-  ],
-})
+// const rules = reactive({
+//   deployment_name: [
+//     { required: true, message:  t(`dataprojects['请输入空间名称']`), trigger: 'blur' },
+//     {
+//       required: true,
+//       pattern: /^[a-z]([-a-z0-9]{0,30})$/,
+//       message: t(`dataprojects['名称需以小写字母开头']`),
+//       trigger: 'blur'
+//     }
+//   ],
+//   template_name: [
+//     { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
+//   ],
+//   description: [
+//     { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
+//   ],
+//   expiration_time: [
+//     { required: true, message: t(`dataprojects['请选择失效时间']`), trigger: 'blur' },
+//   ],
+//   env: [
+//     { 
+//       required: false,
+//       validator: (rule, value, callback) => {
+//         return isJsonString(value)
+//       },
+//       message: t(`dataprojects['请输入JSON字符串']`),
+//       trigger: ['blur', 'change']
+//     }
+//   ],
+// })
 
+const rules = computed(() => {
+  return {
+    deployment_name: [
+      { required: true, message:  t(`dataprojects['请填写空间名称']`), trigger: 'blur' },
+      {
+        required: true,
+        pattern: /^[a-z]([-a-z0-9]{0,30})$/,
+        message: t(`dataprojects['名称需以小写字母开头']`),
+        trigger: 'blur'
+      }
+    ],
+    template_name: [
+      { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
+    ],
+    description: [
+      { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
+    ],
+    expiration_time: [
+      { required: true, message: t(`dataprojects['请选择失效时间']`), trigger: 'blur' },
+    ],
+    env: [
+      { 
+        required: false,
+        validator: (rule, value, callback) => {
+          return isJsonString(value)
+        },
+        message: t(`dataprojects['请输入JSON字符串']`),
+        trigger: ['blur', 'change']
+      }
+    ],
+  }
+})
 
 function isJsonString(str) {
   try {

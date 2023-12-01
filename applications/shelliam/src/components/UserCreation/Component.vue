@@ -46,7 +46,7 @@
 <script lang="ts" setup>
 import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
-import { ref, reactive } from "vue"
+import { ref, reactive, computed } from "vue"
 import type { FormRules } from "element-plus"
 import jsCookie from 'js-cookie'
 import { ElMessage } from 'element-plus'
@@ -95,19 +95,36 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
   }
 }
 
-const rules = reactive<FormRules<Row>>({
-  username: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-  ],
-  email: [
-  ],
-  password: [
-    { validator: validatePass, trigger: 'blur' }
-  ],
-  sec:[
-    { validator: validatePass2, trigger: 'blur' }
-  ]
+// const rules = reactive<FormRules<Row>>({
+//   username: [
+//     { required: true, message: 'Please input Activity name', trigger: 'blur' },
+//     { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+//   ],
+//   email: [
+//   ],
+//   password: [
+//     { validator: validatePass, trigger: 'blur' }
+//   ],
+//   sec:[
+//     { validator: validatePass2, trigger: 'blur' }
+//   ]
+// })
+
+const rules = computed(() => {
+  return {
+    username: [
+      { required: true, message: 'Please input Activity name', trigger: 'blur' },
+      { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+    ],
+    email: [
+    ],
+    password: [
+      { validator: validatePass, trigger: 'blur' }
+    ],
+    sec:[
+      { validator: validatePass2, trigger: 'blur' }
+    ]
+  }
 })
 
 const submitForm = async (formEl: any) => {

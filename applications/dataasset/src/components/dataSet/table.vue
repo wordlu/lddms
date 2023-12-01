@@ -323,6 +323,14 @@ export default {
   // .el-table__header-wrapper{
   //   display: none;
   // }
+
+  .el-table__header th div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
   .paging{
     display: flex;
     justify-content: center;

@@ -41,7 +41,7 @@
 <script lang="ts" setup>
 import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
-import { ref, reactive } from "vue"
+import { ref, reactive, computed } from "vue"
 import gostore from '@/services/governance-store'
 import { findAll } from '@/api/jsonApi'
 import { funcGovernanceTask } from '@/api/api'
@@ -51,7 +51,7 @@ import type { FormRules, TabsPaneContext } from "element-plus"
 import DsInput from "./Input.vue"
 import DsOutput from "./Output.vue"
 import ProposalDetail from "./ProposalDetail.vue"
-import axios from "axios"
+import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
@@ -77,13 +77,15 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
     activeName.value = tab.paneName 
 }
 
-const rules = reactive<FormRules<Row>>({
-  proposal: [
-    { required: true, message: t(`overview['请选择方案']`), trigger: 'blur' },
-  ],
-  name: [
-    { required: true, message: t(`overview['请选择任务名称']`), trigger: 'blur' },
-  ]
+const rules = computed(() => {
+  return {
+    proposal: [
+      { required: true, message: t(`overview['请选择方案']`), trigger: 'blur' },
+    ],
+    name: [
+      { required: true, message: t(`overview['请选择任务名称']`), trigger: 'blur' },
+    ]
+  }
 })
 
 const proposalArray = ref<any>([])

@@ -1,9 +1,10 @@
 import Vue from 'vue'
 import VueI18n from 'vue-i18n'
 import axios from 'axios'
-axios.defaults.withCredentials = true;
 import Cookies from 'js-cookie'
  
+axios.defaults.withCredentials = true;
+
 Vue.use(VueI18n);
  
 const messages = {
@@ -20,7 +21,6 @@ export function getLanguage() {
 
 const i18n = new VueI18n({
   locale: getLanguage(),
-  // locale: 'en', 
   messages,
   // silentTranslationWarn: true,
 })
@@ -28,8 +28,6 @@ const i18n = new VueI18n({
 mergeLocale('Menu')
 mergeLocale('common')
 mergeLocale('dataasset')
-
-i18n.locale = getLanguage()
 
 function mergeLocale(project){
   for(let key in messages){
