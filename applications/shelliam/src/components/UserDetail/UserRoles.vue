@@ -51,22 +51,22 @@
               <el-button link>{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column :label="$t(`common['创建时间']`)">
+          <!-- <el-table-column label="创建时间">
             <template #default="scope">{{ scope.row.date }}</template>
-          </el-table-column>
+          </el-table-column> -->
         </el-table>
       </div>
     </div>
 
     <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :title="$t(`userlist['添加角色']`)" :before-close="dialogTableClose">
       <div class="search-policy">
-        <el-input v-model="searchRole" class="search-bar" :placeholder="$t(`userlist['搜索角色名称']`)" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
+        <el-input v-model="searchRole" class="search-bar" :placeholder="$t(`userlist['搜索角色或者客户端名称']`)" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
       </div>
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
         @select="handlerAddRoleSelect"
         @selection-change="handleAddRoleSelectionChange">
         <el-table-column type="selection" width="55" />
-        <el-table-column property="name" :label="$t(`userlist['客户端名称']`)">
+        <el-table-column property="clientId" :label="$t(`userlist['客户端名称']`)">
           <template #default="scope">
             <el-button link>{{ scope.row.clientId }}</el-button>
           </template>
@@ -76,9 +76,16 @@
             <el-button link>{{ scope.row.name }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column :label="$t(`common['创建时间']`)">
+        <!-- <el-table-column label="创建时间">
           <template #default="scope">{{ scope.row.date }}</template>
-        </el-table-column>
+        </el-table-column> -->
+        <!-- <el-table-column label="操作">
+          <template #default="scope">
+            <el-button type="primary" @click="addRoleSubmit(scope.row)">
+            添加
+          </el-button>
+          </template>
+        </el-table-column> -->
       </el-table>
       <template #footer>
         <span class="dialog-footer">
@@ -138,17 +145,17 @@ const addUserRole = () => {
 }
 
 const handleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleSelection.value = val
   console.log(multipleSelection.value)
-  if (multipleSelection.value.length === 1) isDeleteBtnDisabled.value = false
+  if (multipleSelection.value.length >= 1) isDeleteBtnDisabled.value = false
   else isDeleteBtnDisabled.value = true
 }
 
 const handleAddRoleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleAddRoleSelection.value = val
-  if (multipleAddRoleSelection.value.length === 1) isSubmitBtnDisabled.value = false
+  if (multipleAddRoleSelection.value.length >= 1) isSubmitBtnDisabled.value = false
   else isSubmitBtnDisabled.value = true
 }
 
@@ -172,16 +179,16 @@ function rowClickHandle(row:any) {
 // 当用户手动勾选数据行的 Checkbox 时触发的事件
 const handlerSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleTableRef.value.toggleRowSelection(row,true)
+  // multipleTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleTableRef.value.toggleRowSelection(row,true)
 }
 
 const handlerAddRoleSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleAddRoleTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleAddRoleTableRef.value.toggleRowSelection(row,true)
+  // multipleAddRoleTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleAddRoleTableRef.value.toggleRowSelection(row,true)
 }
 
 //刷新数据
@@ -194,9 +201,17 @@ const refreshData = () => {
 
 //删除角色
 const delRoleSubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
+  console.log('删除角色');
+  
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleSelection.value[0].clientDataId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/roles`
+  // "role_id": `${multipleSelection.value[0].id}`,
+  
+
+  let roles = multipleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+
   const params = {
-    "role_id": `${multipleSelection.value[0].id}`,
+    "roles":roles,
     "action": "unbond"
   }
   const headers = {
@@ -225,12 +240,25 @@ const delRoleSubmit = () => {
 }
 
 //添加角色
-const addRoleSubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${multipleAddRoleSelection.value[0].clientDataId}`
+const addRoleSubmit = (row) => {
+  
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/roles`
+  // "role_id": `${multipleSelection.value[0].id}`,
+  
+
+  let roles = multipleAddRoleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+
   const params = {
-    "role_id": `${multipleAddRoleSelection.value[0].id}`,
+    "roles":roles,
     "action": "bond"
   }
+
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${row.clientDataId}`
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}/role-mappings/clients/${row.clientDataId}`
+  // const params = {
+  //   "role_id": `${row.id}`,
+  //   "action": "bond"
+  // }
   const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",
@@ -243,7 +271,7 @@ const addRoleSubmit = () => {
     getUserRoles()
     // dialogTableVisible.value = false
     dialogTableClose()
-    multipleAddRoleTableRef.value.clearSelection()
+    // multipleAddRoleTableRef.value.clearSelection()
     ElMessage({
       message: t(`common['操作成功']`),
       type: 'success',

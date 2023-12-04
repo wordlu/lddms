@@ -70,6 +70,13 @@
         <el-table-column :label="$t(`common['描述']`)">
           <template #default="scope">{{ scope.row.description }}</template>
         </el-table-column>
+        <!-- <el-table-column label="操作">
+          <template #default="scope">
+            <el-button type="primary" @click="addRoleSubmit(scope.row)">
+            添加
+          </el-button>
+          </template>
+        </el-table-column> -->
       </el-table>
       <template #footer>
         <span class="dialog-footer">
@@ -118,10 +125,10 @@ const multipleAddPolicySelection = ref<Role[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
 const isSubmitBtnDisabled = ref<boolean>(true)
 const handleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleSelection.value = val
-  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-  else isDeleteBtnDisabled.value = false
+  if (multipleSelection.value.length >= 1) isDeleteBtnDisabled.value = false
+  else isDeleteBtnDisabled.value = true
 }
 
 const dialogTableClose = () => { 
@@ -133,27 +140,32 @@ const addRolePolicy = () => {
   getAllPolicy(0)
   dialogTableVisible.value = true 
 }
-
 const handleAddRoleSelectionChange = (val: Role[]) => {
-  if (val.length > 1) return;
+  // if (val.length > 1) return;
   multipleAddPolicySelection.value = val
-  if (multipleAddPolicySelection.value.length === 1) isSubmitBtnDisabled.value = false
+  if (multipleAddPolicySelection.value.length >= 1) isSubmitBtnDisabled.value = false
   else isSubmitBtnDisabled.value = true
+
+  // if (multipleAddPolicySelection.value.length === 1&&val.length == 1) {
+
+  //   console.log(multipleAddPolicySelection,'multipleAddPolicySelection',val,isSubmitBtnDisabled);
+  //   addRoleSubmit()
+  // }
 }
 
 // 当用户手动勾选数据行的 Checkbox 时触发的事件
 const handlerAddRoleSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleAddPolicyTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleAddPolicyTableRef.value.toggleRowSelection(row,true)
+  // multipleAddPolicyTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleAddPolicyTableRef.value.toggleRowSelection(row,true)
 }
 
 const handlerSelect = (selection:any, row:any) => {
   // 清除 所有勾选项
-  multipleTableRef.value.clearSelection()
-  if(selection.length == 0) return
-  multipleTableRef.value.toggleRowSelection(row,true)
+  // multipleTableRef.value.clearSelection()
+  // if(selection.length == 0) return
+  // multipleTableRef.value.toggleRowSelection(row,true)
 }
 const nextPage = () => {
   getRolesPolicy(current.value + 1)
@@ -177,10 +189,18 @@ const policychange = () => {
 
 //删除权限
 const delPolicySubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  
+  let policies = multipleSelection.value.map(obj => (obj.id));
+  // console.log(multipleSelection.value,policies);
+  // return
+  
+  // let roles = multipleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
   const params = {
-    "role_id": query.roleId,
-    "action": "unbond"
+    // "role_id": query.roleId,
+    "action": "unbond",
+    'policies':policies
   }
   const headers = {
     "Content-Type": "application/json",
@@ -208,12 +228,28 @@ const delPolicySubmit = () => {
 }
 
 //添加权限
-const addRoleSubmit = () => {
-  const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleAddPolicySelection.value[0].id}/role-mappings/clients/${query.clientId}`
+const addRoleSubmit = (row) => {
+
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${row.id}/role-mappings/clients/${query.clientId}`
+  // const params = {
+  //   "role_id": query.roleId,
+  //   "action": "bond"
+  // }
+
+  let policies = multipleAddPolicySelection.value.map(obj => (obj.id));
+  // console.log(multipleSelection.value,policies);
+  // return
+  
+  // let roles = multipleSelection.value.map(obj => ({ role_id: obj.id,client_id: obj.clientDataId}));
+  // const url = `http://${window.server.ssoPrefix}/api/access-policy/policies/${multipleSelection.value[0].id}/role-mappings/clients/${query.clientId}`
+  const url = `http://${window.server.ssoPrefix}/api/access-policy/clients/${query.clientId}/roles/${query.roleId}/policies`
   const params = {
-    "role_id": query.roleId,
-    "action": "bond"
+    // "role_id": query.roleId,
+    "action": "bond",
+    'policies':policies
   }
+
+  
   const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",

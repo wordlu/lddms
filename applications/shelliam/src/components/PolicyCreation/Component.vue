@@ -5,15 +5,24 @@
       <el-breadcrumb-item :to="{ path: '/dmsshell/policies' }">{{ $t(`userlist['策略']`) }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ $t(`userlist['创建策略']`) }}</el-breadcrumb-item>
     </el-breadcrumb>
-    <div class="panel">
-    </div>
+    <div class="panel"></div>
     <div class="summary">
       <div class="title-pane">
         <div class="title">{{ $t(`userlist['策略详细信息']`) }}</div>
       </div>
       <div class="detail-pane">
         <el-form :model="policyDetails" label-width="80px">
-          <el-form-item :label="$t(`userlist['策略名称']`)">
+          <el-form-item :label="$t(`userlist['策略名称']`)" :rules="[
+            {
+              required: true,
+              message: '请输入策略名称',
+              trigger: 'blur',
+            },
+            {
+              message: '请输入策略名称',
+              trigger: ['blur', 'change'],
+            },
+          ]" prop="name">
             <el-input v-model="policyDetails.name" />
           </el-form-item>
           <el-form-item :label="$t(`userlist['策略描述']`)">
@@ -32,16 +41,19 @@
 <script lang="ts" setup>
 import { ArrowRight } from "@element-plus/icons-vue"
 import JsonDetail from "./JsonDetail.vue"
-import { ref } from "vue"
-import { ElMessage } from 'element-plus'
+import { ref, reactive ,onMounted} from "vue"
+import type {  } from "element-plus"
+import { ElMessage ,FormRules } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
 import { useI18n } from 'vue-i18n'
 import axios from "axios"
 
 const { t } = useI18n()
+// const policyDetails = ref<any>({})
+const policyDetails = ref({ name: '' });
+const policyNameInput = ref(null);
 
-const policyDetails = ref<any>({})
 const route = useRoute();
 
 const text = ref<string>(JSON.stringify({
@@ -85,6 +97,10 @@ const isJSON = (str: string) => {
 }
 
 const onsave = (edt: string) => {
+    if (!policyDetails.value.name) {
+        return
+    } 
+
   try {
     const isjson = isJSON(edt)
     if (!isjson) return;
@@ -118,6 +134,10 @@ const onsave = (edt: string) => {
     console.log(error)
   }
 }
+// 在组件挂载时设置输入框焦点
+onMounted(() => {
+  policyNameInput.value.focus();
+});
 
 </script>
 
