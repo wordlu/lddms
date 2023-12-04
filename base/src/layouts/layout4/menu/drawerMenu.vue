@@ -37,61 +37,74 @@ export default {
     return{
       drawer: false,
       direction: 'ltr',
-      categoryArray: [
+    }
+  },
+  created(){
+  },
+  computed: {
+    categoryArray() {
+      return [
         {
-          title: '首页',
+          title: this.$t(`common['首页']`),
           productArray: [{
-            title: '概览',
+            title: this.$t(`Menu['概览']`),
             url: '/landing/landing'
           }]
         }, {
-          title: '系统管理',
+          title: this.$t(`Menu['系统管理']`),
           productArray: [
           // {
           //   title: '工作空间列表',
           //   url: '/landing/spaces'
           // }, 
           {
-            title: '项目列表',
+            title: this.$t(`Menu['项目列表']`),
             url: '/landing/projects'
           }, {
-            title: '权限管理',
+            title: this.$t(`Menu['权限管理']`),
             url: '/dmsshell/userlist'
           }]
         }, {
-          title: '数据治理',
+          title: this.$t(`Menu['数据治理']`),
           productArray: [{
-            title: '存储管理',
+            title: this.$t(`Menu['存储管理']`),
             url: '/datastore/storage'
           }, {
-            title: '标签管理',
+            title: this.$t(`Menu['标签管理']`),
             url: '/tagLibrary/tagLibList'
           }, {
-            title: '治理集成',
+            title: this.$t(`Menu['治理集成']`),
             url: '/governance/overview'
           }, {
-            title: '数据资产管理',
+            title: this.$t(`Menu['数据资产管理']`),
             url: '/dataasset/overview'
           }]
         }, {
-          title: '算法/模型研发',
+          title: this.$t(`Menu['算法/模型研发']`),
           productArray: [{
-            title: '算法库研发',
+            title: this.$t(`Menu['算法库研发']`),
             url: '/landing/landing'
           },{
-            title: '数据编织空间研发',
+            title: this.$t(`Menu['数据编织空间研发']`),
             url: '/landing/wovespaces'
           },{
-            title: '数据项目研发',
+            title: this.$t(`Menu['数据项目研发']`),
             url: '/landing/dataprojects'
           }]
         },
       ]
     }
   },
-  created(){
-  },
   methods:{
+    Language() {
+      if (this.$i18n.locale === 'zh') {
+        this.$i18n.locale = 'en'
+        localStorage.setItem('lang', 'en')
+      } else {
+        this.$i18n.locale = 'zh'
+        localStorage.setItem('lang', 'zh')
+      }
+    },
     clickdrawerMenu(url) {
       window.history.pushState(null,'',url)
       this.drawer = false

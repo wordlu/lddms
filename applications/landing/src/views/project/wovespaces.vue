@@ -8,7 +8,7 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg" />
-            <span class="list-header-title">数据编织空间列表</span>
+            <span class="list-header-title">{{$t(`wovespaces['数据编织空间列表']`)}}</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
@@ -17,7 +17,7 @@
               type="text"
               @click="getList('refresh')"
             >
-              刷新
+              {{$t(`common['刷新']`)}}
             </el-button>
           </div>
         </div>
@@ -57,43 +57,43 @@
       </div>
     </div>
 
-    <el-dialog v-model="dialogVisible" class="add-space-dialog" title="创建空间" :width="700">
+    <el-dialog v-model="dialogVisible" class="add-space-dialog" :title="$t(`wovespaces['创建空间']`)" :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
-        <el-form-item label="空间名称" prop="deployment_name">
-          <el-input v-model="form.deployment_name" autocomplete="off" placeholder="名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符" />
+        <el-form-item :label="$t(`wovespaces['空间名称']`)" prop="deployment_name">
+          <el-input v-model="form.deployment_name" autocomplete="off" :placeholder="$t(`dataprojects['名称需以小写字母开头']`)" />
         </el-form-item>
-        <el-form-item label="中文名称" prop="alias">
-          <el-input v-model="form.alias" :disabled="isEdit" autocomplete="off" placeholder="请填写中文名称" />
+        <el-form-item :label="$t(`dataprojects['中文名称']`)" prop="alias">
+          <el-input v-model="form.alias" :disabled="isEdit" autocomplete="off" :placeholder="$t(`dataprojects['请填写中文名称']`)" />
         </el-form-item>
-        <el-form-item label="模板名称" prop="template_name">
-          <el-select v-model="form.template_name" placeholder="请选择">
+        <el-form-item :label="$t(`dataprojects['模板名称']`)" prop="template_name">
+          <el-select v-model="form.template_name" :placeholder="$t(`common['请选择']`)">
             <el-option label="space-template-label" value="space-template-label" />
             <el-option label="space-template-base" value="space-template-base" />
             <el-option label="space-template-kpi" value="space-template-kpi" />
             <el-option label="space-template-scene" value="space-template-scene" />
           </el-select>
         </el-form-item>
-        <el-form-item label="描述" prop="description">
+        <el-form-item :label="$t(`dataprojects['项目名称']`)" prop="description">
           <el-input v-model="form.description" autocomplete="off" />
         </el-form-item>
-        <el-form-item label="失效时间" prop="expiration_time">
-          <el-date-picker v-model="form.expiration_time" type="datetime" placeholder="请选择" format="YYYY-MM-DD HH:mm:ss"
+        <el-form-item :label="$t(`dataprojects['失效时间']`)" prop="expiration_time">
+          <el-date-picker v-model="form.expiration_time" type="datetime" :placeholder="$t(`common['请选择']`)" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
         </el-form-item>
-        <el-form-item label="环境变量" prop="env">
+        <el-form-item :label="$t(`dataprojects['环境变量']`)" prop="env">
           <el-input
             type="textarea"
             :rows="3"
-            placeholder="请输入json字符串"
+            :placeholder="$t(`dataprojects['请输入json字符串']`)"
             v-model="form.env">
           </el-input>
         </el-form-item>
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="cancel(formRef)">取消</el-button>
+          <el-button @click="cancel(formRef)">{{$t(`common['取消']`)}}</el-button>
           <el-button type="primary" @click="submitForm(formRef)">
-            确认
+            {{$t(`common['确认']`)}}
           </el-button>
         </span>
       </template>
@@ -101,16 +101,18 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance, reactive, } from 'vue'
+import { getCurrentInstance, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { fetchComponentsAction, autoDeployment, autoDeploymentDelete } from '@/api/flow'
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
+import { useI18n } from 'vue-i18n'
 
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
+const { t } = useI18n()
 
 const dialogVisible = ref(false)
 const formLabelWidth = '120px'
@@ -126,37 +128,69 @@ const form = reactive({
 })
 const formRef = ref()
 
-const rules = reactive({
-  deployment_name: [
-    { required: true, message: '请输入空间名称', trigger: 'blur' },
-    {
-      required: true,
-      pattern: /^[a-z]([-a-z0-9]{0,30})$/,
-      message: "名称需以小写字母开头，可包含小写字母、数字及'-',小于30个字符",
-      trigger: 'blur'
-    }
-  ],
-  template_name: [
-    { required: true, message: '请选择模板', trigger: 'change' },
-  ],
-  description: [
-    { required: false, message: '请输入描述', trigger: 'blur' },
-  ],
-  expiration_time: [
-    { required: true, message: '请选择失效时间', trigger: 'blur' },
-  ],
-  env: [
-    { 
-      required: false,
-      validator: (rule, value, callback) => {
-        return isJsonString(value)
-      },
-      message: '请输入JSON字符串',
-      trigger: ['blur', 'change']
-    }
-  ],
-})
+// const rules = reactive({
+//   deployment_name: [
+//     { required: true, message:  t(`dataprojects['请输入空间名称']`), trigger: 'blur' },
+//     {
+//       required: true,
+//       pattern: /^[a-z]([-a-z0-9]{0,30})$/,
+//       message: t(`dataprojects['名称需以小写字母开头']`),
+//       trigger: 'blur'
+//     }
+//   ],
+//   template_name: [
+//     { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
+//   ],
+//   description: [
+//     { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
+//   ],
+//   expiration_time: [
+//     { required: true, message: t(`dataprojects['请选择失效时间']`), trigger: 'blur' },
+//   ],
+//   env: [
+//     { 
+//       required: false,
+//       validator: (rule, value, callback) => {
+//         return isJsonString(value)
+//       },
+//       message: t(`dataprojects['请输入JSON字符串']`),
+//       trigger: ['blur', 'change']
+//     }
+//   ],
+// })
 
+const rules = computed(() => {
+  return {
+    deployment_name: [
+      { required: true, message:  t(`dataprojects['请填写空间名称']`), trigger: 'blur' },
+      {
+        required: true,
+        pattern: /^[a-z]([-a-z0-9]{0,30})$/,
+        message: t(`dataprojects['名称需以小写字母开头']`),
+        trigger: 'blur'
+      }
+    ],
+    template_name: [
+      { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
+    ],
+    description: [
+      { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
+    ],
+    expiration_time: [
+      { required: true, message: t(`dataprojects['请选择失效时间']`), trigger: 'blur' },
+    ],
+    env: [
+      { 
+        required: false,
+        validator: (rule, value, callback) => {
+          return isJsonString(value)
+        },
+        message: t(`dataprojects['请输入JSON字符串']`),
+        trigger: ['blur', 'change']
+      }
+    ],
+  }
+})
 
 function isJsonString(str) {
   try {
@@ -186,10 +220,10 @@ const addProject = () => {
 }
 
 const deleteProject = (data) => {
-  ElMessageBox.alert('是否要删除空间？', '提示', { 
+  ElMessageBox.alert(t(`dataprojects['是否要删除空间']`),  t(`common['系统提示']`), { 
     showCancelButton: true,
-    confirmButtonText: '是',
-    cancelButtonText: '否',
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
   }).then(() => {
     deleteProjectSubmit(data)
   })
@@ -205,16 +239,12 @@ const deleteProjectSubmit = (data) => {
   }
   autoDeploymentDelete(params).then(res=>{
     ElMessage({
-      message: '删除空间成功',
+      message: t(`dataprojects['删除成功']`),
       type: 'success',
     })
     getList()
   }).catch((err) => {
     console.log(err)
-    // ElMessage({
-    //   message: '删除空间失败',
-    //   type: 'error',
-    // })
   })
 }
 
@@ -243,7 +273,7 @@ const creation = () => {
     }
     autoDeployment(params).then((res) => {
       ElMessage({
-        message: '创建成功',
+        message:  t(`dataprojects['创建成功']`),
         type: 'success',
       })
       getList()
@@ -267,7 +297,7 @@ const getList = (type) => {
     projectList.value = res.data
     if (type === 'refresh') {
       ElMessage({
-        message: '刷新成功',
+        message: t(`common['刷新成功']`),
         type: 'success',
       })
     }
@@ -279,7 +309,7 @@ const getList = (type) => {
 async function toProjectInfo(row) {
   if (row.attributes.status !== 'deployed') {
     ElMessage({
-      message: '空间正在创建中，请稍后查看',
+      message: t(`dataprojects['正在创建中，请稍后查看']`),
       type: 'info',
     })
     return;
@@ -452,7 +482,7 @@ $sizeToPc: 12px;
         }
 
         .list-header-title {
-          width: 160px;
+          // width: 160px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

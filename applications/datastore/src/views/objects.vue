@@ -164,15 +164,15 @@ function formatter(thistime:any, fmt:any) {
       <el-input
         v-model="input"
         class="w-50 m-2 objects-search-input"
-        placeholder="搜索文件名称"
+        :placeholder="$t(`overview['搜索文件名称']`)"
         :prefix-icon="Search"
       />
       <div>
         <el-button @click="getObjects" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox('系统提示','暂不支持该功能')"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox('系统提示','暂不支持该功能')">创建文件夹</el-button>
+        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['创建文件夹']`)}}</el-button>
         <el-button type="primary">
-          上传
+          {{$t(`overview['上传']`)}}
           <el-icon class="el-icon--right"><Upload /></el-icon>
         </el-button>
       </div>
@@ -206,20 +206,20 @@ function formatter(thistime:any, fmt:any) {
               <el-icon v-else><Tickets /></el-icon>
             </template>
           </el-table-column>
-          <el-table-column property="attributes.name" label="名称" width="400">
+          <el-table-column property="attributes.name" :label="$t(`overview['名称']`)" width="400">
             <template #default="scope">
               {{ scope.row.attributes.name?scope.row.attributes.name.substring(activePath?activePath.length:''):scope.row.attributes.prefix.substring(activePath?activePath.length:'') }}
             </template>
           </el-table-column>
-          <el-table-column label="大小" width="200">
+          <el-table-column :label="$t(`overview['大小']`)" width="200">
             <template #default="scope">
               {{ byteChange(scope.row.attributes.size) }}
             </template>
           </el-table-column>
-          <el-table-column label="修改时间">
+          <el-table-column :label="$t(`common['修改时间']`)">
             <template #default="scope">{{ formatter(scope.row.attributes['last-modified'],"yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
-          <el-table-column property="address" label="用途描述" show-overflow-tooltip />
+          <el-table-column property="address" :label="$t(`overview['用途描述']`)" show-overflow-tooltip />
         </el-table>
       </div>
     </div>

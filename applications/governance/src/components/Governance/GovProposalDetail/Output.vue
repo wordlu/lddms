@@ -14,11 +14,11 @@
             <div class="mid-panel">
               <div class="mid-panel">
                 <!-- 连接器的页面抄过来 -->
-                <el-descriptions title="输出连接器详情">
-                  <el-descriptions-item label="连接器名称:">{{ getDetailValue('name') }}</el-descriptions-item>
-                  <el-descriptions-item label="连接器类型:">{{ getDetailValue('category') }}</el-descriptions-item>
+                <el-descriptions :title="$t(`overview['输出连接器详情']`)">
+                  <el-descriptions-item :label="$t(`overview['连接器名称']`)">{{ getDetailValue('name') }}</el-descriptions-item>
+                  <el-descriptions-item :label="$t(`overview['连接器类型']`)">{{ getDetailValue('category') }}</el-descriptions-item>
                   <el-descriptions-item v-for="(val, key) in getParams()" :key="key" :label="key+':'">{{ val }}</el-descriptions-item>
-                  <el-descriptions-item label="创建时间：">{{ formatter(getDetailValue('created'), "yyyy-MM-dd hh: mm: ss")}}</el-descriptions-item>
+                  <el-descriptions-item :label="$t(`common['创建时间']`)">{{ formatter(getDetailValue('created'), "yyyy-MM-dd hh: mm: ss")}}</el-descriptions-item>
                 </el-descriptions>
               </div>
             </div>

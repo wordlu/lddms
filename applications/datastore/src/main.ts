@@ -3,13 +3,14 @@ import App from './App.vue'
 import routers from './router'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
+import i18n from './lang'
 
 let instance:any = null
 let router = null
 function render(props:any) {
   const { dmsApi, labelCaApi, filter , menuList } = props
   router = routers
-  instance = createApp(App).use(router).use(ElementPlus)
+  instance = createApp(App).use(router).use(ElementPlus).use(i18n)
   instance.config.globalProperties.$api = dmsApi
   instance.config.globalProperties.$labelCaApi = labelCaApi
   instance.config.globalProperties.$menuList = menuList
@@ -32,7 +33,9 @@ export async function bootstrap(props:any) {
 
 // to do
 export async function mount(props:any) {
-  console.log('加载了')
+  props.onGlobalStateChange((state:any, prev:any) => {
+    i18n.global.locale.value = state.lang
+  });
   render(props)
 }
 

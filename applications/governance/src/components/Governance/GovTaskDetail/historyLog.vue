@@ -2,7 +2,7 @@
   <div class="log">
     <!-- <p class="title">Log</p> -->
     <div class="content">
-      {{ data || '暂无数据' }}
+      {{ data || $t(`common['暂无数据']`) }}
     </div>
   </div>
 </template>
