@@ -86,9 +86,9 @@
           <el-date-picker :disabled="isEdit" v-model="form.expiration_time" type="datetime" :placeholder="$t(`common['请选择']`)" format="YYYY-MM-DD HH:mm:ss"
             date-format="MMM DD, YYYY" time-format="HH:mm" />
         </el-form-item>
-        <el-form-item :label="$t(`dataprojects['绑定工作空间']`)" prop="spaces" :rules="form.template_name!=='project-template-label' ? [{required: false}]:rules.spaces">
+        <el-form-item :label="$t(`dataprojects['绑定工作空间']`)" prop="spaces" ref="spacesRef" :rules="form.template_name!=='project-template-label' ? [{required: false}]:rules.spaces">
           <el-select  multiple v-model="form.spaces" :placeholder="$t(`common['请选择']`)" :disabled="getSpaceDisabled()">
-            <el-option v-for="item in spaceList" :key="item.id" :label="item.id" :value="item.id" />
+            <el-option v-for="item in spaceListFilter" :key="item.id" :label="item.id" :value="item.id" />
           </el-select>
         </el-form-item>
         <el-form-item :label="$t(`dataprojects['环境变量']`)" prop="env">
@@ -131,6 +131,7 @@ const dialogVisible = ref(false)
 const formLabelWidth = '120px'
 const projectList = ref([])
 const spaceList = ref([])
+const spaceListFilter = ref([])
 
 const isEdit = ref(false)
 const editData = ref(null)
@@ -145,9 +146,14 @@ const form = reactive({
   spaces: []
 })
 const formRef = ref()
+const spacesRef = ref(null)
 
 //发布项目
-const deployProject = (data) => {
+const deployProject = async (rowdata) => {
+  await getList()
+  const data = projectList.value.filter(it => it.id === rowdata.id)[0]
+  if (!data) return;
+
   if (data.attributes.status !== "deployed") {
     ElMessage({
       message: t(`dataprojects['项目暂未创建完成，不能部署']`),
@@ -184,6 +190,7 @@ const deployProjectSubmit = (data) => {
 }
 
 const deleteProject = (data) => {
+
   ElMessageBox.alert(t(`dataprojects['是否要删除项目']`), t(`common['系统提示']`), { 
     showCancelButton: true,
     confirmButtonText: t(`common['确认']`),
@@ -213,7 +220,11 @@ const deleteProjectSubmit = (data) => {
 }
 
 // 打开编辑弹窗
-const editProject = (data) => {
+const editProject = async (rowdata) => {
+  await getList()
+  const data = projectList.value.filter(it => it.id === rowdata.id)[0]
+  if (!data) return;
+
   if (data.attributes.status !== "deployed") {
     ElMessage({
       message: t(`dataprojects['项目暂未创建完成，不能编辑']`),
@@ -436,10 +447,18 @@ const getSpaceDisabled = () => {
 const selectTemplate = (data) => {
   if (data === "project-template") {
     formRef.value.clearValidate(['spaces'])
+    spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'project-template-label')
+  } else {
+    spaceListFilter.value = spaceList.value.filter(it => it.attributes.template === 'project-template-label')
   }
+  //重置绑定的空间
+  formRef.value.resetFields('spaces', [])
 }
 
-async function toProjectInfo(row) {
+async function toProjectInfo(rowdata) {
+  await getList()
+  const row = projectList.value.filter(it => it.id === rowdata.id)[0]
+  if (!row) return;
   if (row.attributes.status !== 'deployed') {
     ElMessage({
       message:  t(`dataprojects['正在创建中，请稍后查看']`),

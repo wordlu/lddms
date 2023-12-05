@@ -306,7 +306,11 @@ const getList = (type) => {
   })
 }
 
-async function toProjectInfo(row) {
+async function toProjectInfo(rowdata) {
+  await getList()
+  const row = projectList.value.filter(it => it.id === rowdata.id)[0]
+  if (!row) return;
+
   if (row.attributes.status !== 'deployed') {
     ElMessage({
       message: t(`dataprojects['正在创建中，请稍后查看']`),
