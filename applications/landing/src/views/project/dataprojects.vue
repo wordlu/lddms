@@ -447,9 +447,9 @@ const getSpaceDisabled = () => {
 const selectTemplate = (data) => {
   if (data === "project-template") {
     formRef.value.clearValidate(['spaces'])
-    spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'project-template-label')
+    spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'space-template-label')
   } else {
-    spaceListFilter.value = spaceList.value.filter(it => it.attributes.template === 'project-template-label')
+    spaceListFilter.value = spaceList.value.filter(it => it.attributes.template === 'space-template-label')
   }
   //重置绑定的空间
   formRef.value.resetFields('spaces', [])

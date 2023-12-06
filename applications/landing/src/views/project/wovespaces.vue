@@ -73,7 +73,7 @@
             <el-option label="space-template-scene" value="space-template-scene" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t(`dataprojects['项目名称']`)" prop="description">
+        <el-form-item :label="$t(`common['描述']`)" prop="description">
           <el-input v-model="form.description" autocomplete="off" />
         </el-form-item>
         <el-form-item :label="$t(`dataprojects['失效时间']`)" prop="expiration_time">
