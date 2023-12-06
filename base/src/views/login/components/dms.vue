@@ -6,7 +6,7 @@
 
     <div class="login-content">
       <div class="title">
-        Welcome LiangDao
+        Welcome to LiangDao
       </div>
       <div class="sys_name">
         在线数据闭环解决方案
