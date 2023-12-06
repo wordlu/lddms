@@ -45,7 +45,7 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="id" label="ID" width="300" />
+          
           <el-table-column property="name" :label="$t(`userlist['角色名']`)" width="300">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{
@@ -59,6 +59,7 @@
             </template>
           </el-table-column>
           <el-table-column property="description" :label="$t(`common['描述']`)" />
+          <el-table-column property="id" label="ID" width="300" />
         </el-table>
       </div>
     </div>

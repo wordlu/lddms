@@ -89,10 +89,10 @@
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">{{ $t(`common['取消']`) }}</el-button>
           <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
             {{ $t(`common['确认']`) }}
           </el-button>
+          <el-button @click="dialogTableClose">{{ $t(`common['取消']`) }}</el-button>
         </span>
       </template>
     </el-dialog>

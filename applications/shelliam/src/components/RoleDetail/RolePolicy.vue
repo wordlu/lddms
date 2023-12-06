@@ -34,8 +34,7 @@
           @select="handlerSelect"
           @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="id" label="ID">
-          </el-table-column>
+          
           <el-table-column property="name" :label="$t(`userlist['策略名称']`)">
             <template #default="scope">
               <el-button link>{{ scope.row.name }}</el-button>
@@ -44,6 +43,7 @@
           <el-table-column :label="$t(`common['描述']`)">
             <template #default="scope">{{ scope.row.description }}</template>
           </el-table-column>
+          <el-table-column property="id" label="ID"></el-table-column>
         </el-table>
       </div>
     </div>
@@ -60,8 +60,6 @@
       >
 
         <el-table-column type="selection" width="55" />
-        <el-table-column property="id" label="ID">
-        </el-table-column>
         <el-table-column property="name" :label="$t(`userlist['策略名称']`)">
           <template #default="scope">
             <el-button link>{{ scope.row.name }}</el-button>
@@ -70,6 +68,7 @@
         <el-table-column :label="$t(`common['描述']`)">
           <template #default="scope">{{ scope.row.description }}</template>
         </el-table-column>
+        <el-table-column property="id" label="ID"></el-table-column>
         <!-- <el-table-column label="操作">
           <template #default="scope">
             <el-button type="primary" @click="addRoleSubmit(scope.row)">
@@ -80,10 +79,10 @@
       </el-table>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogTableClose">{{ $t(`common['取消']`) }}</el-button>
           <el-button type="primary" @click="addRoleSubmit" :disabled="isSubmitBtnDisabled">
             {{ $t(`common['确认']`) }}
           </el-button>
+          <el-button @click="dialogTableClose">{{ $t(`common['取消']`) }}</el-button>
         </span>
       </template>
     </el-dialog>

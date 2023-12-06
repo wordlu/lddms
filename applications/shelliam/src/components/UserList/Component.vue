@@ -38,7 +38,7 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="id" label="ID" width="300" />
+          
           <el-table-column property="username" :label="$t(`userlist['用户名']`)" width="300">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link type="primary"
@@ -50,6 +50,7 @@
           <el-table-column :label="$t(`userlist['注册时间']`)">
             <template #default="scope">{{ formatter(scope.row.createdTimestamp, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
+          <el-table-column property="id" label="ID" width="300" />
         </el-table>
       </div>
     </div>

@@ -33,7 +33,7 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
-          <el-table-column property="id" label="ID" />
+          
           <el-table-column property="name" :label="$t(`overview['方案名']`)">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{
@@ -52,6 +52,7 @@
           <el-table-column :label="$t(`common['修改时间']`)">
             <template #default="scope">{{ formatter(scope.row.modified, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
+          <el-table-column property="id" label="ID" />
         </el-table>
       </div>
     </div>
