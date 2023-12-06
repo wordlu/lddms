@@ -8,11 +8,11 @@
         <el-submenu :key="sub_index"  :index="subMenuItem.index" v-if="subMenuItem.type === 'elSubmenu'">
           <template slot="title">
             <i class="el-icon-document"></i>
-            <span slot="title">{{ subMenuItem.title }}</span>
+            <span slot="title" class="submenuTitle" :title="subMenuItem.title">{{ subMenuItem.title }}</span>
           </template>
           <el-menu-item 
             v-for="(subMenuItemData, subMenuIndex) in subMenuItem.menuItem" 
-            :key="subMenuIndex"  :index="subMenuItemData.index"  
+            :key="subMenuIndex"  :index="subMenuItemData.index"
             @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
         </el-submenu>
         <el-menu-item 
@@ -21,7 +21,7 @@
           @click="setPath(subMenuItem)">
           <template slot="title">
             <i class="el-icon-document" style="color: #909399;"></i>
-            <span slot="title">{{ subMenuItem.title }}</span>
+            <span slot="title" class="submenuTitle" :title="subMenuItem.title">{{ subMenuItem.title }}</span>
           </template>
         </el-menu-item>
       </template>
@@ -56,6 +56,9 @@ export default {
   watch:{
     activeRouter(n,o){
       this.getAllMenu()
+    },
+    '$i18n.locale'(newValue) {
+      this.getAllMenu()
     }
   },
   created(){
@@ -78,51 +81,51 @@ export default {
       if (window.location.pathname.indexOf('dmsshell') > -1) {
         this.subMenu = [{
           index: '1',
-          title: '访问管理',
+          title: this.$t(`Menu['访问管理']`),
           type: 'elSubmenu',
           menuItem: [
             {
               index: '/dmsshell/userlist',
-              title: '用户',
+              title: this.$t(`Menu['用户']`),
             },
             {
               index: '/dmsshell/rolelist',
-              title: '角色',
+              title: this.$t(`Menu['角色']`),
             },
             {
               index: '/dmsshell/policies',
-              title: '策略',
+              title: this.$t(`Menu['策略']`),
             }
           ]
         }]
       } else if (window.location.pathname.indexOf('governance') > -1) {
         this.subMenu = [{
           index: '/governance/overview',
-          title: '简介',
+          title: this.$t(`common['简介']`),
           type: 'elMenuItem',
         },{
           index: '/governance/tasks',
-          title: '治理任务',
+          title: this.$t(`Menu['治理任务']`),
           type: 'elMenuItem',
         },{
           index: '/governance/proposals',
-          title: '治理方案',
+          title: this.$t(`Menu['治理方案']`),
           type: 'elMenuItem',
         },{
           index: '/governance/triggers',
-          title: '触发器',
+          title: this.$t(`Menu['触发器']`),
           type: 'elMenuItem',
         }]
       } else if (window.location.pathname.indexOf('dataasset') > -1) {
         this.subMenu = [
           {
           index: '/dataasset/overview',
-          title: '数组总览',
+          title: this.$t(`Menu['数组总览']`),
           type: 'elMenuItem',
           },
           {
           index: '/dataasset/search',
-          title: '数据搜索',
+          title: this.$t(`Menu['数据搜索']`),
           type: 'elMenuItem',
         }]
       } else {
@@ -154,6 +157,13 @@ export default {
 
     .el-menu-item.is-active {
       color: #FF7900;
+    }
+
+    .submenuTitle {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      word-break: break-all;
+      white-space: nowrap;
     }
   }
   .navMenu-icon {

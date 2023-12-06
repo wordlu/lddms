@@ -6,12 +6,12 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/标签库图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>主数据</span>
+        <span>{{$t(`overview['主数据']`)}}</span>
       </div>
       <div class="btn-add">
         <el-button type="primary" @click="openAddtagsTrip()">
           <el-icon style="margin-right: 4px;"><Plus /></el-icon>
-          新增标签
+          {{$t(`common['新增标签']`)}}
         </el-button>
       </div>
     </div>
@@ -20,7 +20,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索标签名称"
+          :placeholder="$t(`common['搜索标签名称']`)"
           style="height:40px;width:320px"
           clearable
           v-model="search.input">
@@ -74,12 +74,13 @@
 
 <script  setup>
 import { ref } from 'vue'
-import { ElMessageBox } from 'element-plus'
+import { ElMessageBox, ElMessage } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 
 const dialogVisible = ref(false)
-
+const { t } = useI18n()
 const handleClose = (done) => {
-  ElMessageBox.confirm('确认关闭弹窗?')
+  ElMessageBox.confirm($t(`common['确认关闭']`))
     .then(() => {
       done()
     })
@@ -87,6 +88,12 @@ const handleClose = (done) => {
       // catch error
     })
 }
+
+const openAddtagsTrip = () => {
+  ElMessage(t(`overview['没有权限修改主数据']`))
+}
+
+
 </script>
 <script>
 
@@ -146,15 +153,15 @@ export default {
     }
   },
   methods:{
-    openAddtagsTrip(){
-      this.$message({
-        message: `没有权限修改主数据`,
-        type: 'info'
-      });
+    // openAddtagsTrip(){
+    //   this.$message({
+    //     message: `没有权限修改主数据`,
+    //     type: 'info'
+    //   });
       // console.log(this.addTagsInnerVisibleTrip,'this.addTagsInnerVisibleTrip');
       // const h = this.$createElement;
       // this.addTagsInnerVisibleTrip = true
-    },
+    // },
     setAddTagsInnerVisibleTrip(){
       this.addTagsInnerVisibleTrip = false
       this.reAllTagsTrip++

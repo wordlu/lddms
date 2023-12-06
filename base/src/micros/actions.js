@@ -12,11 +12,6 @@ let initialState = {
    * api { 接口调用 }
    */
   type:null,
-  //系统设置
-  settingActions:{
-    lang:'',
-    url:'',
-  },
   //数据交换
   dataActions:{
     

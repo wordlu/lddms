@@ -1,38 +1,38 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/governance/tasks' }">治理任务</el-breadcrumb-item>
-      <el-breadcrumb-item>手动触发</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{$t(`Menu['治理集成']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/tasks' }">{{$t(`Menu['治理任务']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`overview['手动触发']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="任务名称" prop="name">
+      <el-form-item :label="$t(`overview['任务名']`)" prop="name">
         <el-input v-model="form.name"  />
       </el-form-item>
-      <el-form-item label="任务描述">
+      <el-form-item :label="$t(`overview['任务描述']`)">
         <el-input v-model="form.desc" prop="desc"/>
       </el-form-item>
-      <el-form-item label="方案" prop="proposal">
-        <el-select @change="selectProposal" v-model="form.proposal" placeholder="请选择方案" style="width: 100%">
+      <el-form-item :label="$t(`overview['方案']`)" prop="proposal">
+        <el-select @change="selectProposal" v-model="form.proposal" :placeholder="$t(`overview['请选择方案']`)" style="width: 100%">
           <el-option v-for="item in proposalArray" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <div class="summary" v-show="proposalDetails">
         <el-tabs v-model="activeName" class="user-tabs" @tab-click="handleClick">
-            <el-tab-pane label="输入" name="input">
+            <el-tab-pane :label="$t(`overview['输入']`)" name="input">
               <DsInput :details="proposalDetails"></DsInput>
             </el-tab-pane>
-            <el-tab-pane label="治理详情" name="governance">
+            <el-tab-pane :label="$t(`overview['治理详情']`)"  name="governance">
               <ProposalDetail :details="proposalDetails"></ProposalDetail>
             </el-tab-pane>
-            <el-tab-pane label="输出" name="output">
+            <el-tab-pane :label="$t(`overview['输出']`)" name="output">
               <DsOutput :details="proposalDetails"></DsOutput>
             </el-tab-pane>
         </el-tabs>
     </div>
       <el-form-item class="btns">
-        <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
-        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submitForm(formRef)">{{ $t(`common['确认']`) }}</el-button>
+        <el-button @click="cancel">{{ $t(`common['取消']`) }}</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -41,7 +41,7 @@
 <script lang="ts" setup>
 import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
-import { ref, reactive } from "vue"
+import { ref, reactive, computed } from "vue"
 import gostore from '@/services/governance-store'
 import { findAll } from '@/api/jsonApi'
 import { funcGovernanceTask } from '@/api/api'
@@ -51,6 +51,9 @@ import type { FormRules, TabsPaneContext } from "element-plus"
 import DsInput from "./Input.vue"
 import DsOutput from "./Output.vue"
 import ProposalDetail from "./ProposalDetail.vue"
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 interface Row {
   proposal: '',
@@ -74,13 +77,15 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
     activeName.value = tab.paneName 
 }
 
-const rules = reactive<FormRules<Row>>({
-  proposal: [
-    { required: true, message: '请选择方案', trigger: 'blur' },
-  ],
-  name: [
-    { required: true, message: '请选择任务名称', trigger: 'blur' },
-  ]
+const rules = computed(() => {
+  return {
+    proposal: [
+      { required: true, message: t(`overview['请选择方案']`), trigger: 'blur' },
+    ],
+    name: [
+      { required: true, message: t(`overview['请选择任务名称']`), trigger: 'blur' },
+    ]
+  }
 })
 
 const proposalArray = ref<any>([])
@@ -112,14 +117,14 @@ const creation = () => {
     }
     funcGovernanceTask(params).then((res) => {
       ElMessage({
-        message: '手动触发任务成功',
+        message: t(`overview['手动触发任务成功']`),
         type: 'success',
       })
       window.history.pushState(null,'',`/governance/tasks`)
     }).catch(err => {
       const {response: {data: {errorMessage}}} = err
       ElMessage({
-        message: errorMessage ? errorMessage : '添加失败',
+        message: errorMessage ? errorMessage : t(`common['操作失败']`),
         type: 'error',
       })
     })

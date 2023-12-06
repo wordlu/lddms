@@ -1,71 +1,69 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">系统管理</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">用户</el-breadcrumb-item>
-      <el-breadcrumb-item>创建用户</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['用户']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`userlist['创建用户']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="账号" :rules="[
-        {
-          required: true,
-          message: '请输入账号',
-          trigger: 'blur',
-        },
-        
-      ]" prop="username">
+      <el-form-item :label="$t(`userlist['账号']`)" :rules="[
+          {
+            required: true,
+            message: '请输入账号',
+            trigger: 'blur',
+          },
+          
+        ]" prop="username">
         <el-input v-model="form.username" />
       </el-form-item>
-
-      <el-form-item label="用户姓名" :rules="[
-        {
-          required: true,
-          message: '请输入用户姓名',
-          trigger: 'blur',
-        },
-        {
-          message: '请输入用户姓名',
-          trigger: ['blur', 'change'],
-        },
-      ]" prop="name" >
+      <el-form-item :label="$t(`userlist['用户姓名']`)" :rules="[
+          {
+            required: true,
+            message: '请输入用户姓名',
+            trigger: 'blur',
+          },
+          {
+            message: '请输入用户姓名',
+            trigger: ['blur', 'change'],
+          },
+        ]" prop="name">
         <el-input v-model="form.name" />
       </el-form-item>
-      <el-form-item label="公司">
+      <el-form-item :label="$t(`userlist['公司']`)">
         <el-input v-model="form.company" />
       </el-form-item>
-      <el-form-item label="邮箱" :rules="[
-        {
-          required: true,
-          message: '请输入邮箱地址',
-          trigger: 'blur',
-        },
-        {
-          type: 'email',
-          message: '请输入正确的邮箱地址',
-          trigger: ['blur', 'change'],
-        },
-      ]" prop="email">
+      <el-form-item :label="$t(`userlist['邮箱']`)" :rules="[
+          {
+            message: $t(`userlist['请输入邮箱地址']`),
+            trigger: 'blur',
+          },
+          {
+            type: 'email',
+            message: $t(`userlist['请输入正确的邮箱地址']`),
+            trigger: ['blur', 'change'],
+          },
+        ]" prop="email">
         <el-input v-model="form.email" />
       </el-form-item>
-      <el-form-item label="密码" prop="password" :rules="[
-        { required: true,
-          validator: validatePass,
-          trigger: 'blur',
-        },
-      ]">
-        <el-input type="password" v-model="form.password" />
+      <el-form-item :label="$t(`userlist['密码']`)" prop="password" :rules="[
+          { required: true,
+            validator: validatePass,
+            trigger: 'blur',
+          },
+        ]">
+        <el-input type="password" v-model="form.password"  />
       </el-form-item>
-      <el-form-item label="再次输入密码" prop="sec" :rules="[
-        { required: true,
-          validator: validatePass,
-          trigger: 'blur',
-        },
-      ]">
+      <el-form-item :label="$t(`userlist['再次输入密码']`)" prop="sec" :rules="[
+          { required: true,
+            validator: validatePass,
+            trigger: 'blur',
+          },
+        ]">
         <el-input type="password" v-model="form.sec" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
-        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submitForm(formRef)">{{$t(`common['确认']`)}}</el-button>
+        <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -74,10 +72,13 @@
 <script lang="ts" setup>
 import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
-import { ref, reactive } from "vue"
+import { ref, reactive, computed } from "vue"
+// import type { FormRules } from "element-plus"
 import jsCookie from 'js-cookie'
-import { ElMessage ,FormRules } from 'element-plus'
+import { useI18n } from 'vue-i18n'
+import { ElMessage, FormRules } from 'element-plus'
 
+const { t } = useI18n()
 interface Row {
   username: '',
   name: '',
@@ -100,7 +101,7 @@ const form = reactive<Row>({
 
 const validatePass = (rule: any, value: any, callback: any) => {
   if (value === '') {
-    callback(new Error('请输入密码'))
+    callback(new Error(t(`userlist['请输入密码']`)))
   } else {
     if (form.sec !== '') {
       if (!formRef.value) return
@@ -112,28 +113,44 @@ const validatePass = (rule: any, value: any, callback: any) => {
 
 const validatePass2 = (rule: any, value: any, callback: any) => {
   if (value === '') {
-    callback(new Error('请确认密码'))
+    callback(new Error(t(`userlist['请确认密码']`)))
   } else if (value !== form.password) {
-    callback(new Error("两次密码不一致!"))
+    callback(new Error(t(`userlist['"两次密码不一致']`)))
   } else {
     callback()
   }
 }
 
-const rules = reactive<FormRules<Row>>({
-  username: [
-  ],
-  name: [
-  ],
-  
-  email: [
-  ],
-  password: [
-    { validator: validatePass, trigger: 'blur' }
-  ],
-  sec:[
-    { validator: validatePass2, trigger: 'blur' }
-  ]
+// const rules = reactive<FormRules<Row>>({
+//   username: [
+//     { required: true, message: 'Please input Activity name', trigger: 'blur' },
+//     { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+//   ],
+//   email: [
+//   ],
+//   password: [
+//     { validator: validatePass, trigger: 'blur' }
+//   ],
+//   sec:[
+//     { validator: validatePass2, trigger: 'blur' }
+//   ]
+// })
+
+const rules = computed(() => {
+  return {
+    username: [
+      { required: true, message: 'Please input Activity name', trigger: 'blur' },
+      { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+    ],
+    email: [
+    ],
+    password: [
+      { validator: validatePass, trigger: 'blur' }
+    ],
+    sec:[
+      { validator: validatePass2, trigger: 'blur' }
+    ]
+  }
 })
 
 const submitForm = async (formEl: any) => {
@@ -170,14 +187,14 @@ const creation = () => {
       console.log(res)
       // window.location = "/userlist"
       ElMessage({
-        message: '添加成功',
+        message: t(`common['操作成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', `/dmsshell/userlist`)
     }).catch(err => {
       const { response: { data: { errorMessage } } } = err
       ElMessage({
-        message: errorMessage ? errorMessage : '添加失败',
+        message: errorMessage ? errorMessage : t(`common['操作失败']`),
         type: 'error',
       })
     })

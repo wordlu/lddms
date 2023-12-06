@@ -49,22 +49,22 @@ getStorages()
   <div id="storage">
     <div class="storage-header">
       <span class="storage-header-title">
-        存储管理
+        {{$t(`Menu['存储管理']`)}}
       </span>
     </div>
     <div class="storage-search">
       <el-input
         v-model="input"
         class="w-50 m-2 storage-search-input"
-        placeholder="搜索存储器名称"
+        :placeholder="$t(`overview['搜索存储器名称']`)"
         :prefix-icon="Search"
         @change="getStorages"
       />
 
       <div>
         <el-button @click="getStorages" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox('系统提示','暂不支持该功能')"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox('系统提示','暂不支持该功能')">创建存储</el-button>
+        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['新建存储']`)}}</el-button>
       </div>
     </div>
     <div class="storage-container">
@@ -86,10 +86,10 @@ getStorages()
 
             <div class="dropdown" v-if="item.showDropdown">
               <div class="dropdown-item">
-                存储分析
+                {{$t(`overview['存储分析']`)}}
               </div>
               <div class="dropdown-item" style="color: #EB4747;">
-                删除
+                {{$t(`common['删除']`)}}
               </div>
             </div>
           </div>
@@ -99,7 +99,7 @@ getStorages()
           <div class="info-item-row">
             <div class="info-item">
               <div class="info-item-label">
-                连接器地址
+                {{$t(`overview['连接器地址']`)}}
               </div>
               <div class="info-item-text">
                 {{ item.attributes.params.endPoint }}
@@ -107,7 +107,8 @@ getStorages()
             </div>
             <div class="info-item">
               <div class="info-item-label">
-                连接器key
+                {{$t(`overview['连接器key']`)}}
+                
               </div>
               <div class="info-item-text">
                 {{ item.attributes.params.accessKey }}
@@ -117,7 +118,7 @@ getStorages()
           <div class="info-item-row">
             <div class="info-item">
               <div class="info-item-label">
-                连接器secret
+                {{$t(`overview['连接器secret']`)}}
               </div>
               <div class="info-item-text">
                 {{ item.attributes.params.secretKey }}
@@ -128,7 +129,8 @@ getStorages()
 
         <div class="storage-storages-item-btns">
           <div class="to-Storage-btn" @click="toBucketsPath(item.attributes.name)">
-            进入存储
+            {{$t(`overview['进入存储']`)}}
+            
           </div>
         </div>
       </div>
@@ -229,6 +231,7 @@ getStorages()
           cursor: pointer;
           position: relative;
           .dropdown{
+            z-index: 1;
             position: absolute;
             right: 0px;
             top: 28px;

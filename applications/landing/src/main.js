@@ -4,7 +4,7 @@ import routers from './router'
 import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
-
+import i18n from '@/lang';
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
@@ -14,7 +14,7 @@ let router = null
 function render(props) {
   const { dmsApi, labelCaApi, filter , menuList } = props
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(i18n).use(ElementPlus, { locale: zhCn })
   instance.config.globalProperties.$api = dmsApi
   instance.config.globalProperties.$labelCaApi = labelCaApi
   instance.config.globalProperties.$menuList = menuList
@@ -31,9 +31,10 @@ export async function bootstrap(props) {
   console.log('[vue] vue app bootstraped');
 };
 
-// to do
 export async function mount(props) {
-  console.log('加载了')
+  props.onGlobalStateChange((state, prev) => {
+    i18n.global.locale.value = state.lang
+  });
   render(props)
 }
 

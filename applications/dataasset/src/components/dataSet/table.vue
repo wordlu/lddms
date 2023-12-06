@@ -7,66 +7,67 @@
       <el-table-column
         prop="id"
         show-overflow-tooltip
-        label="数据集名称">
+        :label="$t(`common['数据集名称']`)"
+      >
       </el-table-column>
       <el-table-column
-        label="采集城市">
+        :label="$t(`search['采集城市']`)">
         <template slot-scope="scope">
           {{ scope.row.city?scope.row.city.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
-        label="采集方式">
+        :label="$t(`search['采集方式']`)">
         <template slot-scope="scope">
           {{ scope.row.roadclass?scope.row.roadclass.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
-        label="采集项目">
+        :label="$t(`search['采集项目']`)">
         <template slot-scope="scope">
           {{ scope.row.projectflag }}
         </template>
       </el-table-column>
       <el-table-column
-        label="采集车">
+        :label="$t(`search['采集车']`)">
         <template slot-scope="scope">
           {{ scope.row.vehicle?scope.row.vehicle.toString():''}}
         </template>
       </el-table-column>
       <el-table-column
-        label="采集人员">
+        :label="$t(`search['采集人员']`)">
         <template slot-scope="scope">
           {{ scope.row.drivers?scope.row.drivers.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
-        label="采集时间">
+        :label="$t(`search['采集时间']`)">
         <template slot-scope="scope">
           {{ formatter(scope.row.collecttime,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="存放地址">
+        :label="$t(`search['存放地址']`)">
         <template slot-scope="scope">
           {{ scope.row.prefix }}
         </template>
       </el-table-column>
       <el-table-column
-        label="标签">
+        :label="$t(`search['标签']`)">
         <template slot-scope="scope">
           <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
         </template>
       </el-table-column>
       <el-table-column
-        label="原始数据大小">
+        :label="$t(`search['原始数据大小']`)">
         <template slot-scope="scope">
           {{ byteToTB(scope.row.size) }}
         </template>
       </el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="采集硬件">
+        :label="$t(`search['采集硬件']`)">
         <template slot-scope="scope">
           {{ scope.row.sensor?scope.row.sensor.toString():'' }}
         </template>
@@ -79,7 +80,7 @@
       </el-table-column> -->
       <el-table-column
         show-overflow-tooltip
-        label="质量分数">
+        :label="$t(`search['质量分数']`)">
         <template slot-scope="scope">
           {{ scope.row.score }}
         </template>
@@ -87,7 +88,7 @@
       <el-table-column
         prop="category"
         align="center"
-        label="类型">
+        :label="$t(`common['类型']`)">
         <template slot-scope="scope">
           {{ scope.row.datatype?scope.row.datatype.toString():'' }}
         </template>
@@ -101,7 +102,7 @@
       </el-table-column> -->
       <el-table-column
         prop="name"
-        label="操作"
+        :label="$t(`common['操作']`)"
         width="50">
         <template slot-scope="scope">
           <el-dropdown @command="(val) => handleCommand(val, scope.row)">
@@ -109,9 +110,9 @@
               <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item command="数据详情" icon="el-icon-more">{{ $t(`common['数据详情']`) }}</el-dropdown-item>
+              <!-- <el-dropdown-item command="编辑" icon="el-icon-more">{{ $t(`common['编辑']`) }}</el-dropdown-item> -->
+              <el-dropdown-item command="删除" icon="el-icon-more">{{ $t(`common['删除']`) }}</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -322,6 +323,14 @@ export default {
   // .el-table__header-wrapper{
   //   display: none;
   // }
+
+  .el-table__header th div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
   .paging{
     display: flex;
     justify-content: center;

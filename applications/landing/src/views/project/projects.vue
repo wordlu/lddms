@@ -8,7 +8,7 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg"/>
-            <span class="list-header-title">项目列表</span>
+            <span class="list-header-title">{{$t(`Menu['项目列表']`)}}</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
@@ -17,7 +17,7 @@
               @click="getList('refresh')"
               type="text"
             >
-              刷新
+            {{$t(`common['刷新']`)}}
             </el-button>
           </div>
         </div>
@@ -53,7 +53,7 @@
             <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px"/>
           </div> -->
         </div>
-        <el-empty v-if="projectList.length === 0" :image-size="200"></el-empty>
+        <el-empty :description="$t(`common['暂无数据']`)" v-if="projectList.length === 0" :image-size="200"></el-empty>
       </div>
     </div>
   </div>
@@ -64,11 +64,13 @@ import { useRouter , useRoute } from 'vue-router'
 import { Download } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { fetchComponentsAction, autoDeploymentPut } from '@/api/flow';
+import { useI18n } from 'vue-i18n'
 
 const { proxy } = getCurrentInstance()
 
 const projectList = ref([])
 const router = useRouter()
+const { t } = useI18n()
 
 async function getComponentsAction(name) {
   const data = {
@@ -80,10 +82,10 @@ async function getComponentsAction(name) {
 
 //发布项目
 const deployCancelProject = (data) => {
-  ElMessageBox.alert('是否要撤销已发布的项目？', '提示', { 
+  ElMessageBox.alert( t(`dataprojects['是否要撤销已发布的项目']`), t(`common['系统提示']`), { 
     showCancelButton: true,
-    confirmButtonText: '是',
-    cancelButtonText: '否',
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
   }).then(() => {
     deployCancelProjectSubmit(data)
   })
@@ -99,14 +101,14 @@ const deployCancelProjectSubmit = (data) => {
   }
   autoDeploymentPut(paramsValue).then(res=>{
     ElMessage({
-      message: '撤销发布项目成功',
+      message:  t(`dataprojects['撤销发布项目成功']`),
       type: 'success',
     })
     getList()
   }).catch((err) => {
     console.log(err)
     ElMessage({
-      message: '撤销发布项目失败',
+      message: t(`dataprojects['撤销发布项目失败']`),
       type: 'error',
     })
   })
@@ -118,7 +120,7 @@ const getList = (type) => {
   }).then((res)=>{
     if (type === 'refresh') {
       ElMessage({
-        message: '刷新成功',
+        message: t(`common['刷新成功']`),
         type: 'success',
       })
     }
@@ -276,7 +278,7 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 80px;
+          // width: 80px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

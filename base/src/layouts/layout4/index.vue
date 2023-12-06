@@ -6,15 +6,34 @@
         <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       </div>
       <!-- <Dropdown /> -->
-      <div class="userSet" @click="clickAccount">
-        <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
-        <span class="account">
-          {{ account }}
-        </span>
-        <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
-        <div class="dropdown" v-if="showDropdown">
-          <div class="dropdown-item" @click="logout">
-            退出登录
+      <div class="login-nav-right">
+        <div class="userSet" @click="clickAccount">
+          <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
+          <span class="account">
+            {{ account }}
+          </span>
+          <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
+          <div class="dropdown" v-if="showDropdown">
+            <div class="dropdown-item" @click="logout">
+              {{ $t('common["退出登录"]') }}
+            </div>
+          </div>
+        </div>
+        <div class="userSet langs" @click="clickLangs">
+          <span class="account">
+            {{ $i18n.locale }}
+          </span>
+          <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
+          <div class="dropdown" v-if="showLangsDropdown">
+            <div class="dropdown-item" @click="Language('zh')" v-show="$i18n.locale !== 'zh'">
+             zh
+            </div>
+            <div class="dropdown-item"  @click="Language('en')" v-show="$i18n.locale !== 'en'">
+             en
+            </div>
+            <div class="dropdown-item"  @click="Language('jp')" v-show="$i18n.locale !== 'jp'">
+             jp
+            </div>
           </div>
         </div>
       </div>
@@ -41,6 +60,7 @@ import Dropdown from '@/components/Dropdown/Dropdown.vue'
 import navMenu from './menu/navMenu.vue'
 import drawerMenu from './menu/drawerMenu.vue'
 import { debounce } from '@/utils'
+import actions from '@/micros/actions'
 export default {
   components:{
     Breadcrumb , Dropdown , navMenu, drawerMenu
@@ -55,6 +75,7 @@ export default {
       account:'',
       activeRouter:null,
       showDropdown:false,
+      showLangsDropdown: false,
       navMenutype:'Dropdown',
       drawer: false,
       direction: 'ltr',
@@ -90,11 +111,16 @@ export default {
     //   return false;
     // },
     clickAccount(){
-      if(this.showDropdown){
-        this.showDropdown = false
-      }else{
-        this.showDropdown = true
-      }
+      this.showDropdown = !this.showDropdown
+    },
+    clickLangs() {
+      this.showLangsDropdown = !this.showLangsDropdown
+    },
+    Language(val) {
+      this.$i18n.locale = val
+      // localStorage.setItem('language', val)
+      Cookies.set('language', val)
+      actions.setGlobalState({lang:val});
     },
     logout(){
       location.href = this.$keycloak.logout;
@@ -121,6 +147,11 @@ export default {
     display: flex;
     justify-content: space-between;
     position: relative;
+
+    .login-nav-right {
+      display: flex;
+    }
+
     .login-nav-left {
       display: flex;
       align-items: center;
@@ -130,6 +161,7 @@ export default {
       height: 32px;
     }
     .Dropdown{
+      z-index: 1;
       position: absolute;
       left: 163px;
       top: 28px;
@@ -168,6 +200,7 @@ export default {
       }
 
       .dropdown{
+        z-index: 1;
         position: absolute;
         right: 0;
         top: 38px;

@@ -1,23 +1,23 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/governance/overview' }">治理集成</el-breadcrumb-item>
-      <el-breadcrumb-item>治理方案</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{$t(`Menu['治理集成']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`Menu['治理方案']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">方案<span class="count">({{ count }})</span></b>
+            <b class="title">{{$t(`Menu['治理方案']`)}}<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">刷新</el-button>
+            <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">{{$t(`common['刷新']`)}}</el-button>
             <!-- <el-button type="info" plain class="info-btn" >触发器</el-button> -->
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索方案名称" @change="change" @input="change" :prefix-icon="Search" />
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`overview['搜索方案名称']`)" @change="change" @input="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
             <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
@@ -34,22 +34,22 @@
         <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
           <el-table-column property="id" label="ID" />
-          <el-table-column property="name" label="方案名">
+          <el-table-column property="name" :label="$t(`overview['方案名']`)">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{
                 scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="desc" label="方案描述" />
+          <el-table-column property="desc" :label="$t(`overview['方案描述']`)" />
           <!-- <el-table-column label="方案标签" width="300" >
                         <template #default="scope">
                             <el-button v-for="tag in scope.row.tags" link :key="tag">{{ tag }}</el-button>
                         </template>
                     </el-table-column> -->
-          <el-table-column label="创建时间">
+          <el-table-column :label="$t(`common['创建时间']`)">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
-          <el-table-column label="修改时间">
+          <el-table-column :label="$t(`common['修改时间']`)">
             <template #default="scope">{{ formatter(scope.row.modified, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
