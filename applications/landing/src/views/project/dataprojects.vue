@@ -249,6 +249,14 @@ const editProject = async (rowdata) => {
     nextTick(() => {
       Object.assign(form, params)
     })
+
+    // 刷新 绑定工作空间
+    if (data.attributes.template === "project-template") { 
+      spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'space-template-label')
+    } else {
+      spaceListFilter.value = spaceList.value.filter(it => it.attributes.template === 'space-template-label')
+    }
+
   })
 }
 
@@ -266,7 +274,6 @@ const rules = computed(() => {
     template_name: [
       { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
     ],
-    // 绑定工作空间 恢复原来逻辑
     spaces: [
       { required: true, message: t(`dataprojects['请选择空间']`), trigger: 'change' },
     ],
@@ -299,6 +306,7 @@ function isJsonString(str) {
 }
 
 const cancel = () => {
+  spaceListFilter.value = []
   dialogVisible.value = false
   formRef.value.resetFields()
   editData.value = null
@@ -440,13 +448,13 @@ const getList = (type) => {
 
 //标注需要:标注项目编辑时不可选择空间
 const getSpaceDisabled = () => {
-  // 恢复原配置 绑定工作空间 恢复原来逻辑
   if (isEdit.value === true && editData.value && editData.value.attributes && editData.value.attributes.template === 'project-template-label') return true;
   return false;
 }
 
 //标注需要: 选择非标注项目时清除选择空间的校验
 const selectTemplate = (data) => {
+  spaceListFilter.value = []
   if (data === "project-template") {
     formRef.value.clearValidate(['spaces'])
     spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'space-template-label')
