@@ -103,10 +103,10 @@
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
           <el-button type="primary" @click="submitForm">
             {{$t(`common['确认']`)}}
           </el-button>
+          <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
         </span>
       </template>
     </el-dialog>
@@ -266,6 +266,7 @@ const rules = computed(() => {
     template_name: [
       { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
     ],
+    // 绑定工作空间 恢复原来逻辑
     spaces: [
       { required: true, message: t(`dataprojects['请选择空间']`), trigger: 'change' },
     ],
@@ -439,6 +440,7 @@ const getList = (type) => {
 
 //标注需要:标注项目编辑时不可选择空间
 const getSpaceDisabled = () => {
+  // 恢复原配置 绑定工作空间 恢复原来逻辑
   if (isEdit.value === true && editData.value && editData.value.attributes && editData.value.attributes.template === 'project-template-label') return true;
   return false;
 }
