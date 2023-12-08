@@ -185,7 +185,7 @@ const rules = computed(() => {
         validator: (rule, value, callback) => {
           return isJsonString(value)
         },
-        message: t(`dataprojects['请输入JSON字符串']`),
+        message: t(`dataprojects['请输入json字符串']`),
         trigger: ['blur', 'change']
       }
     ],
