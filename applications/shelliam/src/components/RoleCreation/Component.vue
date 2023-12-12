@@ -24,12 +24,12 @@
         <el-input v-model="form.description" />
       </el-form-item>
       <el-form-item :label="$t(`userlist['关联项目']`)">
-        <el-select v-model="select" class="m-2" placeholder="Select" size="large" @change="selectChange">
+        <el-select v-model="select" class="m-2" size="large" @change="selectChange">
           <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="submitForm(formRef)">{{ $t(`common['确定']`) }}</el-button>
+        <el-button type="primary" @click="submitForm(formRef)">{{ $t(`common['确认']`) }}</el-button>
         <el-button @click="cancel">{{ $t(`common['取消']`) }}</el-button>
       </el-form-item>
     </el-form>

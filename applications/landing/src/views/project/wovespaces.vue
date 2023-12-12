@@ -29,9 +29,17 @@
             <!-- 项目详情 -->
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
-              <div class="project-item-info-name">
-                {{ item.attributes.alias}}
-              </div>
+              <el-tooltip
+                :disabled="disabled"
+                :content="item.attributes.alias"
+                placement="top"
+                effect="light"
+              >
+                <div class="project-item-info-name">
+                  {{ item.attributes.alias}}
+                </div>
+              </el-tooltip>
+              
               <!-- 时间 -->
               <div class="project-item-info-date">
                 {{ formatter(item.attributes.created, "yyyy-MM-dd hh:mm:ss") }}
