@@ -43,6 +43,14 @@ const state = {
       props:{}
     },
     {
+      //算法库
+      name: "algorithem",
+      entry: "http://localhost:9082/apps/algorithem",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
       //治理集成
       name: "governance",
       entry: "http://localhost:8083/apps/governance",

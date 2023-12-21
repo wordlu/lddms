@@ -1,0 +1,91 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import AlgorithemsPanel from '../components/Algorithm/AlgorithemsPanel/Component.vue'
+import AlgorithemsList from '../components/Algorithm/AlgorithemsList/Component.vue'
+import AlgorithemCreation from '../components/Algorithm/AlgorithemCreation/Component.vue'
+import AlgorithemDetail from '../components/Algorithm/AlgorithemDetail/Component.vue'
+import AlgorithemVersionDetail from '../components/Algorithm/AlgorithemVersionDetail/Component.vue'
+import AlgorithemVersionCreation from '../components/Algorithm/AlgorithemVersionCreation/Component.vue'
+import AlgorithemAliasDetail from '../components/Algorithm/AlgorithemAliasDetail/Component.vue'
+import AlgorithemAliasCreation from '../components/Algorithm/AlgorithemAliasCreation/Component.vue'
+import AlgorithemsLayers from '../components/Algorithm/LayersList/Component.vue'
+import LayerDetail from '../components/Algorithm/LayerDetail/Component.vue'
+import LayerCreation from '../components/Algorithm/LayerCreation/Component.vue'
+import LayerVersionDetail from '../components/Algorithm/LayerVersionDetail/Component.vue'
+import LayerVersionCreation from '../components/Algorithm/LayerVersionCreation/Component.vue'
+import LayerAliasCreation from '../components/Algorithm/LayerAliasCreation/Component.vue'
+import LayerAliasDetail from '../components/Algorithm/LayerAliasDetail/Component.vue'
+import layout from '../layout/Component.vue'
+
+const router = createRouter({
+    history:createWebHistory(),
+    routes:[
+      {
+        path: '/algorithem',
+        component: layout,
+        children:[
+          {
+              path: 'algorithempanel',
+              component:AlgorithemsPanel
+          },
+          {
+              path: 'lists',
+              component:AlgorithemsList
+          },
+          {
+              path: 'detail/:id',
+              component:AlgorithemDetail
+          },
+          {
+              path: 'creation',
+              component:AlgorithemCreation
+          },
+          {
+              path: 'detail/:algorithemId/version/:versionId',
+              component:AlgorithemVersionDetail
+          },
+          {
+              path: 'detail/:algorithemId/version/creation',
+              component:AlgorithemVersionCreation
+          },
+          {
+              path: 'detail/:algorithemId/alias/:aliasId',
+              component:AlgorithemAliasDetail
+          },
+          {
+              path: 'detail/:algorithemId/alias/creation',
+              component:AlgorithemAliasCreation
+          },
+          {
+              path: 'layers',
+              component:AlgorithemsLayers
+          },
+          {
+              path: 'layer/creation',
+              component:LayerCreation
+          },
+          {
+              path: 'layer/:id',
+              component:LayerDetail
+          },
+          {
+              path: 'layer/:layerId/version/:versionId',
+              component:LayerVersionDetail
+          },
+          {
+              path: 'layer/:layerId/alias/:aliasId',
+              component:LayerAliasDetail
+          },
+          {
+              path: 'layer/:layerId/version/creation',
+              component:LayerVersionCreation
+          },
+          {
+              path: 'layer/:layerId/alias/creation',
+              component:LayerAliasCreation
+          }
+        ]
+      }
+        
+    ]
+})
+export default router

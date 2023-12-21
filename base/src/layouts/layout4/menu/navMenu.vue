@@ -128,6 +128,24 @@ export default {
           title: this.$t(`Menu['数据搜索']`),
           type: 'elMenuItem',
         }]
+      } else if (window.location.pathname.indexOf('algorithem') > -1) {
+        this.subMenu = [
+          {
+            index: '/algorithem/algorithempanel',
+            title: '资源面板',
+            type: 'elMenuItem',
+          },
+          {
+            index: '/algorithem/lists',
+            title: '算法列表',
+            type: 'elMenuItem',
+          },
+          {
+            index: '/algorithem/layers',
+            title: '依赖层',
+            type: 'elMenuItem',
+          }
+        ]
       } else {
         this.subMenu = []
       }

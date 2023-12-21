@@ -83,7 +83,7 @@ export default {
           title: this.$t(`Menu['算法/模型研发']`),
           productArray: [{
             title: this.$t(`Menu['算法库研发']`),
-            url: '/landing/landing'
+            url: '/algorithem/algorithempanel'
           },{
             title: this.$t(`Menu['数据编织空间研发']`),
             url: '/landing/wovespaces'
