@@ -15,11 +15,11 @@
           <el-form-item :label="$t(`userlist['策略名称']`)" :rules="[
             {
               required: true,
-              message: '请输入策略名称',
+              message: $t(`userlist['请输入策略名称']`),
               trigger: 'blur',
             },
             {
-              message: '请输入策略名称',
+              message: $t(`userlist['请输入策略名称']`),
               trigger: ['blur', 'change'],
             },
           ]" prop="name">

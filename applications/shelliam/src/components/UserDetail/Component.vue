@@ -89,7 +89,7 @@ const resetPasswordSubmit = (value: string) => {
 
 const resetPassword = () => {
   ElMessageBox.prompt(t(`userlist['请输入新密码']`), t(`userlist['重置密码']`), {
-    confirmButtonText: t(`common['确定']`),
+    confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     inputErrorMessage: t(`userlist['请输入新密码']`),
     inputValidator: (value) => {

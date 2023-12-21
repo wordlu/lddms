@@ -36,7 +36,7 @@
                 effect="light"
               >
                 <div class="project-item-info-name">
-                  {{ item.attributes.alias}}
+                  {{ item.attributes.alias }}
                 </div>
               </el-tooltip>
               
@@ -99,7 +99,6 @@
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          
           <el-button type="primary" @click="submitForm(formRef)">
             {{$t(`common['确认']`)}}
           </el-button>
@@ -112,7 +111,7 @@
 <script setup>
 import { getCurrentInstance, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { Promotion , Delete , Edit ,} from '@element-plus/icons-vue'
+import { Promotion , Delete , Edit } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { fetchComponentsAction, autoDeployment, autoDeploymentDelete } from '@/api/flow'
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
@@ -321,10 +320,18 @@ async function toProjectInfo(rowdata) {
   if (!row) return;
 
   if (row.attributes.status !== 'deployed') {
-    ElMessage({
-      message: t(`dataprojects['正在创建中，请稍后查看']`),
-      type: 'info',
-    })
+    if(row.attributes.status !== 'deploying'){
+      ElMessage({
+        message: t(`common['创建失败，请联系开发人员']`),
+        type: 'error',
+      })
+    }else{
+      ElMessage({
+        message: t(`dataprojects['正在创建中，请稍后查看']`),
+        type: 'info',
+      })
+    }
+    
     return;
   }
   const frontendArray = await getComponentsAction(row.name)

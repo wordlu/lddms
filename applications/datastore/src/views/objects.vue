@@ -195,7 +195,7 @@ function formatter(thistime:any, fmt:any) {
         <el-table
           ref="multipleTableRef"
           :data="objects"
-          style="width: 100%;height: 70vh;"
+          style="width: 100%;height: 69vh;"
           @row-click="rowClick"
           @selection-change="handleSelectionChange"
           v-loading="loading">

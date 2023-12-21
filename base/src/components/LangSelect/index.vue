@@ -21,7 +21,7 @@
       <!-- <el-dropdown-item :disabled="language==='es'" command="es">
         Español
       </el-dropdown-item> -->
-      <el-dropdown-item :disabled="language==='ja'" command="ja">
+      <el-dropdown-item :disabled="language==='jp'" command="jp">
         日本語
       </el-dropdown-item>
     </el-dropdown-menu>
@@ -31,6 +31,7 @@
 <script>
 import $ from 'jquery'
 import actions from '@/micros/actions'
+import Cookies from 'js-cookie'
 export default {
   computed: {
     language() {
@@ -40,17 +41,11 @@ export default {
   methods: {
     handleSetLanguage(lang) {
       let message = ''
-      if(lang == 'ja'){
-        $('.html').css('font-family','msgothic')
-        $('body').css('font-family','msgothic')
-        message = 'Switch Language Success'
+      if(lang == 'jp'){
+        message = '言語の切り替えは成功しました'
       }else if(lang == 'en'){
-        $('.html').css('font-family','calibrii')
-        $('body').css('font-family','calibrii')
         message = 'Switch Language Success'
       }else if(lang == 'zh'){
-        $('.html').css('font-family','Deng')
-        $('body').css('font-family','Deng')
         message = '语言切换成功'
       }
       this.saveLanguageInfo(lang,message)
@@ -58,7 +53,7 @@ export default {
     saveLanguageInfo(lang,message){
       this.$i18n.locale = lang
       this.$store.dispatch('app/setLanguage', lang)
-      actions.setGlobalState({msg:lang});
+      actions.setGlobalState({lang:lang});
       this.$message({
         message: message,
         type: 'success'

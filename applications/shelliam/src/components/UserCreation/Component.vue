@@ -9,7 +9,7 @@
       <el-form-item :label="$t(`userlist['账号']`)" :rules="[
           {
             required: true,
-            message: '请输入账号',
+            message:$t(`userlist['请输入账号']`),
             trigger: 'blur',
           },
           
@@ -19,11 +19,11 @@
       <el-form-item :label="$t(`userlist['用户姓名']`)" :rules="[
           {
             required: true,
-            message: '请输入用户姓名',
+            message: $t(`userlist['请输入用户姓名']`),
             trigger: 'blur',
           },
           {
-            message: '请输入用户姓名',
+            message: $t(`userlist['请输入用户姓名']`),
             trigger: ['blur', 'change'],
           },
         ]" prop="name">
@@ -115,7 +115,7 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
   if (value === '') {
     callback(new Error(t(`userlist['请确认密码']`)))
   } else if (value !== form.password) {
-    callback(new Error(t(`userlist['"两次密码不一致']`)))
+    callback(new Error(t(`userlist['两次密码不一致']`)))
   } else {
     callback()
   }
@@ -139,7 +139,7 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
 const rules = computed(() => {
   return {
     username: [
-      { required: true, message: 'Please input Activity name', trigger: 'blur' },
+      // { required: true, message: 'Please input Activity name', trigger: 'blur' },
       // { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
     ],
     email: [

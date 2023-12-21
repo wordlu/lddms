@@ -7,7 +7,7 @@
                         <div class="title">{{$t(`userlist['此策略中定义的权限']`)}}</div>
                     </div>
                     <div class="info-btn-group">
-                        <el-button type="primary" class="info-btn" @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
+                        <el-button type="primary" class="info-btn" @click="$emit('onsave', editorInstance.outContent())">{{$t(`common['保存']`)}}</el-button>
                     </div>
                 </div>
             </div>
