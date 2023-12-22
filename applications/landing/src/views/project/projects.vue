@@ -131,6 +131,21 @@ const getList = (type) => {
 }
 
 async function toProjectInfo(row){ 
+  if (row.attributes.status !== 'deployed') {
+    if(row.attributes.status !== 'deploying'){
+      ElMessage({
+        message: t(`common['创建失败，请联系开发人员']`),
+        type: 'error',
+      })
+    }else{
+      ElMessage({
+        message: t(`dataprojects['正在创建中，请稍后查看']`),
+        type: 'info',
+      })
+    }
+    return;
+  }
+
   const frontendArray = await getComponentsAction(row.name)
   const options = {
     domain: window.server.domain,

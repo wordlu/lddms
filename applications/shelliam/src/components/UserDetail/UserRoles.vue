@@ -60,7 +60,7 @@
 
     <el-dialog v-model="dialogTableVisible" class="add-role-dialog" :title="$t(`userlist['添加角色']`)" :before-close="dialogTableClose">
       <div class="search-policy">
-        <el-input v-model="searchRole" class="search-bar" :placeholder="$t(`userlist['搜索角色或者客户端名称']`)" @change="rolechange" @input="rolechange" :prefix-icon="Search" />
+        <el-input v-model="searchRole" class="search-bar" :placeholder="$t(`userlist['搜索角色或者客户端名称']`)" @input="rolechange" :prefix-icon="Search" />
       </div>
       <el-table ref="multipleAddRoleTableRef" :data="gridData" :height="400" style="width: 100%"
         @select="handlerAddRoleSelect"
@@ -153,6 +153,7 @@ const handleSelectionChange = (val: Role[]) => {
 }
 
 const handleAddRoleSelectionChange = (val: Role[]) => {
+  console.log(val,'执行了一次')
   // if (val.length > 1) return;
   multipleAddRoleSelection.value = val
   if (multipleAddRoleSelection.value.length >= 1) isSubmitBtnDisabled.value = false

@@ -7,46 +7,54 @@
       <el-table-column
         prop="id"
         show-overflow-tooltip
+        :render-header="renderHeader"
         :label="$t(`common['数据集名称']`)"
       >
       </el-table-column>
       <el-table-column
+        :render-header="renderHeader"
         :label="$t(`search['采集城市']`)">
         <template slot-scope="scope">
           {{ scope.row.city?scope.row.city.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['采集方式']`)">
         <template slot-scope="scope">
           {{ scope.row.roadclass?scope.row.roadclass.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['采集项目']`)">
         <template slot-scope="scope">
           {{ scope.row.projectflag }}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['采集车']`)">
         <template slot-scope="scope">
           {{ scope.row.vehicle?scope.row.vehicle.toString():''}}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['采集人员']`)">
         <template slot-scope="scope">
           {{ scope.row.drivers?scope.row.drivers.toString():'' }}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['采集时间']`)">
         <template slot-scope="scope">
           {{ formatter(scope.row.collecttime,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         show-overflow-tooltip
         :label="$t(`search['存放地址']`)">
         <template slot-scope="scope">
@@ -54,18 +62,21 @@
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['标签']`)">
         <template slot-scope="scope">
           <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         :label="$t(`search['原始数据大小']`)">
         <template slot-scope="scope">
           {{ byteToTB(scope.row.size) }}
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         show-overflow-tooltip
         :label="$t(`search['采集硬件']`)">
         <template slot-scope="scope">
@@ -79,6 +90,7 @@
         </template>
       </el-table-column> -->
       <el-table-column
+      :render-header="renderHeader"
         show-overflow-tooltip
         :label="$t(`search['质量分数']`)">
         <template slot-scope="scope">
@@ -86,6 +98,7 @@
         </template>
       </el-table-column>
       <el-table-column
+      :render-header="renderHeader"
         prop="category"
         align="center"
         :label="$t(`common['类型']`)">
@@ -102,6 +115,7 @@
       </el-table-column> -->
       <el-table-column
         prop="name"
+        :render-header="renderHeader"
         :label="$t(`common['操作']`)"
         width="50">
         <template slot-scope="scope">
@@ -177,8 +191,7 @@ export default {
       params:{
         offset:0,
         limit:10,
-        project:this.$route.params.id,
-        sort:'-created'
+        project:this.$route.params.id
       }
     }
   },
@@ -209,6 +222,22 @@ export default {
     this.getList()
   },
   methods: {
+    renderHeader(h,data){
+      return h("span", [
+        h(
+            "el-tooltip",
+            {
+              attrs: {
+                class: "item",
+                effect: "dark",
+                content: data.column.label,
+                placement: "top",
+              },
+            },
+            [h("span", data.column.label)]
+        ),
+      ]);
+    },
     filterTags(tags){
       let tagsArr = []
       let iconsall = this.iconsall;
@@ -240,7 +269,11 @@ export default {
         // this.$emit('showDetailClick', row);
         this.$router.push({name:'visualization',params:{dataset:row.id,prefix:row.prefix,app_name:'dataset'}})
       }else if(command == '删除'){
-        this.$confirm('确认删除？')
+        this.$confirm(this.$t(`common['确认删除']`)+'？',this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确认']`),
+            cancelButtonText: this.$t(`common['取消']`),
+            type: 'warning'
+          })
         .then(_ => {
           // this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
           //   this.getList()

@@ -120,7 +120,7 @@ export default {
         this.subMenu = [
           {
           index: '/dataasset/overview',
-          title: this.$t(`Menu['数组总览']`),
+          title: this.$t(`Menu['数据总览']`),
           type: 'elMenuItem',
           },
           {

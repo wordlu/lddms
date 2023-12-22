@@ -19,7 +19,6 @@ const messages = {
   en: {},
   zh: {},
   jp: {}
-
 }
 export function getLanguage() {
   const chooseLanguage = Cookies.get('language')
@@ -33,17 +32,17 @@ const i18n = new VueI18n({
   // silentTranslationWarn: true,
 })
 
-mergeLocale('Menu')
-mergeLocale('common')
+// mergeLocale('Menu')
+// mergeLocale('common')
 
-function mergeLocale(project){
-  for(let key in messages){
-    axios.get(`/langs/${project}/${key}.json`).then(res=>{
-      i18n.mergeLocaleMessage(key, res.data)
-    }).catch((err)=>{
-      console.log(err,'err')
-    })
-  }
-}
+// function mergeLocale(project){
+//   for(let key in messages){
+//     axios.get(`/langs/${project}/${key}.json`).then(res=>{
+//       i18n.mergeLocaleMessage(key, res.data)
+//     }).catch((err)=>{
+//       console.log(err,'err')
+//     })
+//   }
+// }
 
 export default i18n

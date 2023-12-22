@@ -19,7 +19,8 @@
             </div>
           </div>
         </div>
-        <div class="userSet langs" @click="clickLangs">
+        <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 9px;"/>
+        <!-- <div class="userSet langs" @click="clickLangs">
           <span class="account">
             {{ $i18n.locale }}
           </span>
@@ -35,7 +36,7 @@
              jp
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
     <!-- <div class="breadcrumb"> -->
@@ -53,6 +54,7 @@
 </template>
 
 <script>
+import LangSelect from '@/components/LangSelect'
 import { mapGetters } from 'vuex'
 import Cookies from 'js-cookie'
 import Breadcrumb from '@/components/Breadcrumb'
@@ -63,7 +65,7 @@ import { debounce } from '@/utils'
 import actions from '@/micros/actions'
 export default {
   components:{
-    Breadcrumb , Dropdown , navMenu, drawerMenu
+    Breadcrumb , Dropdown , navMenu, drawerMenu,LangSelect
   },
   computed: {
     ...mapGetters([

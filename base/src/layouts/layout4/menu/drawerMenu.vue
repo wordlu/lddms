@@ -20,7 +20,9 @@
               <div class="item "  v-for="item in category.productArray" :key="item.title" @click="clickdrawerMenu(item.url)">
                 <div class="info">
                   <i class="el-icon-first-aid-kit"></i>
-                  <span class="product-name">{{ item.title }}</span>
+                  <el-tooltip :content="item.title" placement="bottom" effect="light">
+                    <span class="product-name">{{ item.title }}</span>
+                  </el-tooltip>
                 </div>
                 <i class="el-icon-right"></i>
               </div>
@@ -235,13 +237,14 @@ export default {
                     }
 
                     .product-name {
-                        vertical-align: middle;
-                        display: inline-block;
-                        float: none;
-                        // margin-left: 8px;
-                        text-overflow: ellipsis;
-                        white-space: nowrap;
-                        overflow: hidden;
+                      width: 120px;
+                      vertical-align: middle;
+                      display: inline-block;
+                      float: none;
+                      // margin-left: 8px;
+                      text-overflow: ellipsis;
+                      white-space: nowrap;
+                      overflow: hidden;
                     }
                 }
 

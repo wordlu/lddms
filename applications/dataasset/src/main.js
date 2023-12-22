@@ -8,6 +8,8 @@ import './icons'; // icon
 import './utils/elDialog';
 import fuzzysearch from './fuzzysearch/fuzzysearch.js';
 import i18n from './lang';
+import './permission' // permission control
+import jscookie from 'js-cookie'
 
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
@@ -50,7 +52,8 @@ export async function mount(props) {
   Vue.prototype.$api = dmsApi; //api方法共享
   Vue.prototype.$dataassetApi = dataassetApi;
   props.onGlobalStateChange((state, prev) => {
-    i18n.locale = state.lang
+    console.log(state,'statestatestatestate')
+    i18n.locale = state.lang==''?(jscookie.get('language')?jscookie.get('language'):'zh'):state.lang
   });
   render(props);
 }
