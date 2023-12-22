@@ -64,6 +64,8 @@
 import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue"
 import axios from "axios"
 import  { ref, onMounted } from "vue"
+import gostore from '@/services/governance-store'
+import { findAll } from '@/api/jsonApi'
 import { ElTable } from 'element-plus'
 
 interface Row {
@@ -78,6 +80,7 @@ const count = ref(0)
 const step = ref(15)
 const search = ref('')
 const current = ref(1)
+const currentmax = ref(0)
 const data = ref<Row[]>([])
 
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
@@ -108,15 +111,29 @@ onMounted(() => {
 })
 
 const queryAlgorithemData = (page: number) => {
-    try {
-
-    } catch (error) {
-        console.log(error)
+  try {
+    const params = {
+      offset: step.value * page,
+      limit: step.value,
+      'filter[name][fuzzy-match]': search.value
     }
+    findAll('algorithms', params).then((res: any) => {
+      gostore.reset()
+      gostore.sync(res.data)
+      data.value = gostore.findAll('algorithms')
+      count.value = res.data.meta.count
+      current.value = page
+      currentmax.value = Math.ceil(count.value / step.value)
+    }).catch((err: any) => {
+      console.log(err, 'err')
+    })
+  } catch (error) {
+    console.log(error)
+  }
 }
 
 const create = () => {
-    window.location = "/algorithem/creation"
+    window.history.pushState(null, '', `/algorithem/creation`)
 }
 
 const change = () => {
@@ -154,7 +171,7 @@ const remove = () => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        border: 1px solid transparent;
     }
 
     .mid-panel {
@@ -221,7 +238,7 @@ const remove = () => {
     .list {
         // height: 100px;
         flex-grow: 1;
-        border: 1px solid gray;
+        border: 1px solid transparent;
 
         .list-panel {
             margin: 10px;

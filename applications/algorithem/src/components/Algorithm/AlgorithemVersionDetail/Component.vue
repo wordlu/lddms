@@ -142,7 +142,7 @@ const create = (aid: string) => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        // border: 1px solid grey;
+        // border: 1px solid transparent;
     }
 
     .title-panel {
@@ -186,7 +186,7 @@ const create = (aid: string) => {
     .summary {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        border: 1px solid transparent;
         display: flex;
         flex-direction: column;
     }
@@ -194,7 +194,7 @@ const create = (aid: string) => {
     .detail {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        border: 1px solid transparent;
         display: flex;
         flex-direction: column;
 

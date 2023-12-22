@@ -140,7 +140,7 @@ const tableData = [
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        // border: 1px solid grey;
+        // border: 1px solid transparent;
     }
 
     .mid-panel {
@@ -166,7 +166,7 @@ const tableData = [
     }
 
     .list {
-        border-top: 1px solid gray;
+        border-top: 1px solid transparent;
         margin-top: 10px;
     }
 }

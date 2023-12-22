@@ -81,7 +81,7 @@ const editorRef = ref()
     .panel {
         margin-top: 15px;
         flex-grow: 0;
-        // border: 1px solid grey;
+        // border: 1px solid transparent;
     }
 
     .title-panel {

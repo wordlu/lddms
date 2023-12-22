@@ -155,7 +155,7 @@ const remove = () => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        border: 1px solid grey;
+        border: 1px solid transparent;
     }
 
     .mid-panel {
@@ -222,7 +222,7 @@ const remove = () => {
     .list {
         // height: 100px;
         flex-grow: 1;
-        border: 1px solid gray;
+        border: 1px solid transparent;
 
         .list-panel {
             margin: 10px;

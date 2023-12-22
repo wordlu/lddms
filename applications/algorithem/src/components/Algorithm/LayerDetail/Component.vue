@@ -152,7 +152,7 @@ const onsave = (content: string) => {
     .panel {
         margin-top: 15px;
         flex-grow: 1;
-        // border: 1px solid grey;
+        // border: 1px solid transparent;
     }
 
     .title-panel {
@@ -196,7 +196,7 @@ const onsave = (content: string) => {
     .summary {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        border: 1px solid transparent;
         display: flex;
         flex-direction: column;
     }
@@ -204,7 +204,7 @@ const onsave = (content: string) => {
     .detail {
         margin-top: 15px;
         padding: 15px;
-        border: 1px solid gray;
+        border: 1px solid transparent;
         display: flex;
         flex-direction: column;
 
