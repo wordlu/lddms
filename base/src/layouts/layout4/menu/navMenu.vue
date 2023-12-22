@@ -144,6 +144,11 @@ export default {
             index: '/algorithem/layers',
             title: '依赖层',
             type: 'elMenuItem',
+          },
+          {
+            index: '/algorithem/envs',
+            title: '环境',
+            type: 'elMenuItem',
           }
         ]
       } else {

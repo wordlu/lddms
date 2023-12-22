@@ -27,6 +27,7 @@
 import axios from "axios"
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref, reactive } from "vue"
+import { addItem } from '@/api/jsonApi'
 import type { FormRules } from "element-plus"
 
 interface Row {
@@ -73,7 +74,21 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
     try {
-
+      // const params = {
+      //   offset: step.value * page,
+      //   limit: step.value,
+      //   'filter[name][fuzzy-match]': search.value
+      // }
+      // findAll('algorithms', params).then((res: any) => {
+      //   gostore.reset()
+      //   gostore.sync(res.data)
+      //   data.value = gostore.findAll('algorithms')
+      //   count.value = res.data.meta.count
+      //   current.value = page
+      //   currentmax.value = Math.ceil(count.value / step.value)
+      // }).catch((err: any) => {
+      //   console.log(err, 'err')
+      // })
     } catch (error) {
         console.log(error)
     }
