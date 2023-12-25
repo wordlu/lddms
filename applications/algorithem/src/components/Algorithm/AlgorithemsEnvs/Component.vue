@@ -2,13 +2,13 @@
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
             <el-breadcrumb-item :to="{ path: '/algorithempanel' }">算法库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/algorithems' }">算法列表</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithems' }">环境</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
             <div class="title-panel">
                 <div class="info">
                     <div class="info-detail">
-                        <b>算法库</b>
+                        <b>环境</b>
                     </div>
                     <div class="info-btn-group">
                         <el-button type="danger" class="info-btn" @click="create">创建算法</el-button>
@@ -133,7 +133,7 @@ const queryAlgorithemData = (page: number) => {
 }
 
 const create = () => {
-    window.history.pushState(null, '', `/algorithem/creation`)
+    window.history.pushState(null, '', `/algorithem/env/creation`)
 }
 
 const change = () => {

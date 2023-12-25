@@ -15,6 +15,7 @@ import LayerVersionCreation from '../components/Algorithm/LayerVersionCreation/C
 import LayerAliasCreation from '../components/Algorithm/LayerAliasCreation/Component.vue'
 import LayerAliasDetail from '../components/Algorithm/LayerAliasDetail/Component.vue'
 import EnvList from '../components/Algorithm/AlgorithemsEnvs/Component.vue'
+import EnvCreation from '../components/Algorithm/AlgorithemEnvsCreation/Component.vue'
 import layout from '../layout/Component.vue'
 
 const router = createRouter({
@@ -87,6 +88,10 @@ const router = createRouter({
           {
               path: 'envs',
               component:EnvList
+          },
+          {
+            path: 'env/creation',
+            component: EnvCreation
           }
         ]
       }
