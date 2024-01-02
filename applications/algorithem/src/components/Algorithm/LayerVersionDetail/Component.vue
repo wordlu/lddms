@@ -2,8 +2,8 @@
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
             <el-breadcrumb-item :to="{ path: '/algorithems' }">算法库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layers' }">依赖层</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layer/' + $route.params.layerId }">{{ $route.params.layerId }}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖层</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId }">{{ $route.params.layerId }}</el-breadcrumb-item>
             <el-breadcrumb-item>{{ $route.params.versionId }}</el-breadcrumb-item>
        </el-breadcrumb>
         <div class="panel">
@@ -45,27 +45,28 @@
             </div>
         </div>
         <div class="editor">
-            <Editor language="python" theme="dracula" height="500" title="依赖层代码" disable @onsave="onsave"></Editor>
+            <Editor language="python" theme="dracula" :height="500" title="依赖层代码" disable @onsave="onsave"></Editor>
         </div>
+        
+        <el-dialog v-model="dialogVisible" title="Tips" width="30%" draggable>
+            <el-form :model="form" label-width="120px">
+                <el-form-item label="版本名">
+                    <el-input v-model="form.name" />
+                </el-form-item>
+                <el-form-item label="版本描述">
+                    <el-input v-model="form.desc" type="textarea" />
+                </el-form-item>
+            </el-form>
+            <template #footer>
+            <span class="dialog-footer">
+                <el-button @click="dialogVisible = false">取消</el-button>
+                <el-button type="primary" @click="handleUpdateDetail">
+                    确定
+                </el-button>
+            </span>
+            </template>
+        </el-dialog>
     </div>
-    <el-dialog v-model="dialogVisible" title="Tips" width="30%" draggable>
-        <el-form :model="form" label-width="120px">
-            <el-form-item label="版本名">
-                <el-input v-model="form.name" />
-            </el-form-item>
-            <el-form-item label="版本描述">
-                <el-input v-model="form.desc" type="textarea" />
-            </el-form-item>
-        </el-form>
-        <template #footer>
-        <span class="dialog-footer">
-            <el-button @click="dialogVisible = false">取消</el-button>
-            <el-button type="primary" @click="handleUpdateDetail">
-                确定
-            </el-button>
-        </span>
-        </template>
-    </el-dialog>
 </template>
 
 <script lang="ts" setup>
@@ -111,7 +112,7 @@ const onsave = (content: string) => {
 }
 
 const create = (layerId: string) => {
-    window.location = "/dmsshell/algorithem/layer/" + layerId + "/version/creation"
+  window.history.pushState(null, '',"/algorithem/layer/" + layerId + "/version/creation")
 }
 
 </script>

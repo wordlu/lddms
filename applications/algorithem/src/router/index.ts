@@ -14,8 +14,10 @@ import LayerVersionDetail from '../components/Algorithm/LayerVersionDetail/Compo
 import LayerVersionCreation from '../components/Algorithm/LayerVersionCreation/Component.vue'
 import LayerAliasCreation from '../components/Algorithm/LayerAliasCreation/Component.vue'
 import LayerAliasDetail from '../components/Algorithm/LayerAliasDetail/Component.vue'
-import EnvList from '../components/Algorithm/AlgorithemsEnvs/Component.vue'
-import EnvCreation from '../components/Algorithm/AlgorithemEnvsCreation/Component.vue'
+import EnvList from '../components/Algorithm/Envs/Component.vue'
+import EnvCreation from '../components/Algorithm/EnvsCreation/Component.vue'
+import EnvDetail from '../components/Algorithm/EnvsDetail/Component.vue'
+import EnvVersionCreation from '../components/Algorithm/EnvVersionCreation/Component.vue'
 import layout from '../layout/Component.vue'
 
 const router = createRouter({
@@ -92,6 +94,14 @@ const router = createRouter({
           {
             path: 'env/creation',
             component: EnvCreation
+          }, 
+          {
+            path: 'env/:id',
+            component: EnvDetail
+          },
+          {
+            path: 'env/:id/version/creation',
+            component: EnvVersionCreation
           }
         ]
       }

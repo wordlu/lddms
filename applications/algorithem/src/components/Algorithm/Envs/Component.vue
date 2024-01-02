@@ -45,7 +45,7 @@
           </el-table-column>
           <el-table-column property="cat" label="环境类型" width="120" />
           <el-table-column property="description" label="描述" />
-          <el-table-column property="cat" label="环境版本" width="120" />
+          <el-table-column property="versions" label="环境版本" width="120" />
           <el-table-column property="env" label="执行环境" width="120" />
           <el-table-column label="创建时间">
             <template #default="scope">{{ formatter(scope.row.createdTimestamp, "yyyy-MM-dd hh:mm:ss") }}</template>
@@ -61,7 +61,7 @@ import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Refresh, Delet
 import jsCookie from 'js-cookie'
 import axios from "axios"
 import { ref, onMounted } from "vue"
-import gostore from '@/services/governance-store'
+import gostore from '@/services/algorithm-store'
 import { findAll } from '@/api/jsonApi'
 import { ElTable } from 'element-plus'
 import { ElMessage, ElMessageBox } from 'element-plus'

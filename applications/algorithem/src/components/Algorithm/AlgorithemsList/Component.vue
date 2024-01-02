@@ -64,7 +64,7 @@
 import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue"
 import axios from "axios"
 import  { ref, onMounted } from "vue"
-import gostore from '@/services/governance-store'
+import gostore from '@/services/algorithm-store'
 import { findAll } from '@/api/jsonApi'
 import { ElTable } from 'element-plus'
 
