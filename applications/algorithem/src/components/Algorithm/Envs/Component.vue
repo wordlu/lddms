@@ -207,13 +207,7 @@ const remove = () => {
     flex-grow: 1;
     border: 1px solid transparent;
   }
-
-  .panel {
-    margin-top: 15px;
-    flex-grow: 1;
-    border: 1px solid transparent;
-  }
-
+  
   .mid-panel {
     display: flex;
     flex-direction: row;

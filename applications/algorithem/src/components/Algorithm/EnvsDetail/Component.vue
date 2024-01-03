@@ -92,7 +92,7 @@ onMounted(() => {
 })
 
 const createVersion = () => {
-  
+  window.history.pushState(null, '', "/algorithem/env/" + route.params.id + "/version/creation")
 }
 
 const remove = () => {
@@ -233,11 +233,24 @@ onMounted(() => {
   .detail {
     margin-top: 15px;
     background: #F9F9FB;
-    padding: 14px;
+    // padding: 14px;
     border-radius: 12px;
+
+    :deep(.el-descriptions) {
+      border: 1px solid #E1E3EB;
+    }
 
     :deep(.el-descriptions__body) {
       background: #F9F9FB;
+    }
+
+    :deep(.el-descriptions__header) {
+      padding: 14px 14px 0;
+    }
+
+    :deep(.el-descriptions__body) {
+      background: #fff;
+      padding: 14px;
     }
 
     .detail-title {

@@ -36,8 +36,8 @@
                 </el-upload>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" @click="submitForm(formRef)">Create</el-button>
-                <el-button @click="cancel">Cancel</el-button>
+                <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
+                <el-button @click="cancel">取消</el-button>
             </el-form-item>
         </el-form>
     </div>
@@ -126,6 +126,17 @@ const cancel = () => {
     display: flex;
     flex-direction: column;
     justify-content: space-around;    
+}
+
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
+}
+
+
+.el-tabs__item.is-active {
+  color: #FF7900;
 }
 
 .container {

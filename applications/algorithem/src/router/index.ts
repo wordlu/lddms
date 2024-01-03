@@ -100,7 +100,7 @@ const router = createRouter({
             component: EnvDetail
           },
           {
-            path: 'env/:id/version/creation',
+            path: 'env/:envId/version/creation',
             component: EnvVersionCreation
           }
         ]

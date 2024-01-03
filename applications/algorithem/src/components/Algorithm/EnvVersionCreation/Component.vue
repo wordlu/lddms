@@ -2,8 +2,8 @@
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
             <el-breadcrumb-item :to="{ path: '/userlist' }">算法库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layers' }">依赖库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layer/' + $route.params.layerId } ">{{ $route.params.layerId }}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">依赖库</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/env/' + $route.params.envId } ">{{ $route.params.envId }}</el-breadcrumb-item>
             <el-breadcrumb-item >创建版本</el-breadcrumb-item>
         </el-breadcrumb>
         <el-form  ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
@@ -23,7 +23,7 @@
                     :auto-upload="false"
                 >
                     <template #trigger>
-                        <el-button type="primary">select file</el-button>
+                        <el-button type="primary" :icon="Upload">上传</el-button>
                     </template>
                     <!-- <el-button class="ml-3" type="success" @click="submitUpload"> -->
                         <!-- upload to server -->
@@ -36,8 +36,8 @@
                 </el-upload>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" @click="submitForm(formRef)">Create</el-button>
-                <el-button @click="cancel">Cancel</el-button>
+                <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
+                <el-button @click="cancel">取消</el-button>
             </el-form-item>
         </el-form>
     </div>
@@ -45,13 +45,14 @@
 
 <script lang="ts" setup>
 import axios from "axios"
-import  { ArrowRight } from "@element-plus/icons-vue"
+import  { ArrowRight, Upload } from "@element-plus/icons-vue"
 import  { ref, reactive } from "vue"
 import { genFileId } from 'element-plus'
+import { useRoute } from 'vue-router'
 import type { FormRules, UploadInstance, UploadProps, UploadRawFile } from "element-plus"
 
 const upload = ref<UploadInstance>()
-
+const route = useRoute()
 const handleExceed: UploadProps['onExceed'] = (files) => {
     upload.value!.clearFiles()
     const file = files[0] as UploadRawFile
@@ -116,7 +117,7 @@ const creation = () => {
 }
 
 const cancel = () => {
-  // window.history.pushState(null, '', `/algorithem/envs`)
+  window.history.pushState(null, '', `/algorithem/env/${route.params.envId}`)
 }
 
 </script>
@@ -126,6 +127,17 @@ const cancel = () => {
     display: flex;
     flex-direction: column;
     justify-content: space-around;    
+}
+
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
+}
+
+
+.el-tabs__item.is-active {
+  color: #FF7900;
 }
 
 .container {
