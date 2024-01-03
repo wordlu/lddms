@@ -116,7 +116,7 @@ const creation = () => {
 }
 
 const cancel = () => {
-    window.location = "/userlist"
+  window.history.pushState(null, '',"/algorithem/layers")
 }
 
 </script>

@@ -45,10 +45,10 @@
           </el-table-column>
           <el-table-column property="cat" label="环境类型" width="120" />
           <el-table-column property="description" label="描述" />
-          <el-table-column property="versions" label="环境版本" width="120" />
-          <el-table-column property="env" label="执行环境" width="120" />
+          <el-table-column property="latestversion" label="环境版本" width="120" />
+          <el-table-column property="runtime" label="执行环境" width="120" />
           <el-table-column label="创建时间">
-            <template #default="scope">{{ formatter(scope.row.createdTimestamp, "yyyy-MM-dd hh:mm:ss") }}</template>
+            <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
       </div>
@@ -117,7 +117,7 @@ const queryAlgorithemData = (page: number) => {
       offset: step.value * page,
       limit: step.value,
       'filter[name][fuzzy-match]': search.value,
-      include: 'environmentversions'
+      include: 'versions'
     }
     findAll('environments', params).then((res: any) => {
       gostore.reset()

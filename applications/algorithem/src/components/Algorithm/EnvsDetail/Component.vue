@@ -19,23 +19,23 @@
       </div>
     </div>
     <div class="detail">
-      <el-descriptions title="版本详细信息">
+      <el-descriptions title="详细信息">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
         <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
-        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="版本:">{{ details.versions }}</el-descriptions-item>
         <el-descriptions-item label="执行环境:"
         >{{ details.runtime }}</el-descriptions-item>
+        <el-descriptions-item label="版本:">{{ details.latestversion }}</el-descriptions-item>
+        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
         <el-tab-pane label="版本" name="versions">
-          <Versions :algorithem="$route.params.id"></Versions>
+          <Versions :algorithem="$route.params.id" :tableData="versionArray" ></Versions>
         </el-tab-pane>
-        <el-tab-pane label="使用此版本的算法" name="algorithems">
+        <!-- <el-tab-pane label="使用此版本的算法" name="algorithems">
           <Alias :algorithem="$route.params.id"></Alias>
-        </el-tab-pane>
+        </el-tab-pane> -->
       </el-tabs>
     </div>
   </div>
@@ -59,22 +59,22 @@ import { findItem } from '@/api/jsonApi'
 interface Row {
   name: '',
   desc: '',
-  versions: 0,
+  latestversion: '',
   created: ''
 }
 const route = useRoute();
 const { t } = useI18n()
-const data = ref<Row>({ name: '', desc: '', versions: 0, created: '' })
+const data = ref<Row>({ name: '', desc: '', versions: '', created: '' })
 const form = reactive<Row>({
   name: '',
   desc: '',
-  versions: 0,
+  latestversion: '',
   created: ''
 })
 const details = ref<any>({})
 const dialogVisible = ref<boolean>(false)
 const activeName = ref<string>("versions")
-
+const versionArray = ref<any>([])
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   console.log(tab, event)
   activeName.value = tab.paneName
@@ -139,11 +139,14 @@ const remove = () => {
 }
 
 const getDetail = async () => {
-  const detailsData = await findItem('tasks', route.params.id, {})
+  const detailsData = await findItem('environments', route.params.id, {include: 'versions'})
   const data = gostore.sync(detailsData.data)
   details.value = data
+  versionArray.value = data.versions ? data.versions : []
 }
-getDetail()
+onMounted(() => {
+  getDetail()
+})
 
 </script>
 
