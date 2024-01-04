@@ -1,0 +1,213 @@
+<template>
+  <div class="editor-container" :style="style">
+    <div class="panel">
+      <div class="title-panel">
+        <div class="info">
+          <div class="info-detail">
+            <b>{{ title }}</b>
+          </div>
+          <div class="info-btn-group">
+            <el-button type="primary" class="info-btn"
+              @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
+            <el-button type="primary" class="info-btn" :icon="Upload" @click="dialogVisible = true">上传zip文件</el-button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class=ace>
+      <div ref="editorRef" class="editor"></div>
+    </div>
+    <el-dialog v-model="dialogVisible" title="上传zip文件" width="30%" :before-close="handleClose">
+      <div>
+        <el-upload ref="upload" class="upload-demo" :limit="1" accept=".zip" :on-error="upError"
+          :http-request="handleUploadFile" :on-success="handleAvatarSuccess" :auto-upload="false">
+          <template #trigger>
+            <el-button type="primary" plain :icon="Upload">上传</el-button>
+          </template>
+          <template #tip>
+            <div class="el-upload__tip text-red">
+              当您上传新的 .zip 文件包时，它会覆盖现有代码
+            </div>
+          </template>
+        </el-upload>
+      </div>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="dialogVisible = false">取消</el-button>
+          <el-button type="primary" @click="submitUpload">
+            确认
+          </el-button>
+        </span>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { Upload } from "@element-plus/icons-vue"
+import { funcUploadCode } from '@/api/api'
+import { onMounted, onBeforeUnmount, ref, computed, onUpdated } from "vue"
+import type { UploadProps, UploadInstance, UploadRawFile } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import { genFileId } from 'element-plus'
+import PhCodeEditorHandler from '../../lib/codeeditorhandler'
+// @ts-ignore 
+import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+
+// @ts-ignore 
+const props = defineProps({     // eslint-disable-line
+  title: String,
+  content: String,
+  height: Number,
+  theme: String,
+  language: String,
+  disable: Boolean,
+  zipUrl: String
+})
+// @ts-ignore 
+const emit = defineEmits(['onsave', 'onchange']) // eslint-disable-line
+const upload = ref<UploadInstance>()
+const dialogVisible = ref(false)
+let style = computed(() => {
+  return "height: " + props.height + "px;"
+})
+
+const submitUpload = () => {
+  upload.value!.submit()
+}
+
+const upError = (res) => {
+  ElMessage({
+    message: '上传文件失败',
+    type: 'error',
+  })
+}
+
+const handleAvatarSuccess: UploadProps['onSuccess'] = (
+  response,
+  uploadFile
+) => {
+  dialogVisible.value = false
+}
+
+// 处理上传文件
+const handleUploadFile = async (param: any) => {
+
+  let formData = new FormData()
+  formData.append('file', param.file)
+  funcUploadCode(formData, props.zipUrl).then(res => {
+    ElMessage({
+      message: res.data.data.message,
+      type: 'success',
+    })
+  })
+}
+const handleClose = (done: () => void) => {
+  done()
+}
+
+let editorInstance: any = null
+onMounted(() => {
+  // editorInstance = new PhCodeEditorHandler(editorRef.value, "dracula", "json", 1000)
+  editorInstance = new PhCodeEditorHandler(editorRef.value, props.theme, props.language, 1000)
+  editorInstance.setEditorOptions({
+    value: props.content,
+    fontSize: 14,
+    tabSize: 4,
+    readOnly: false,
+    wrap: true, // 用户输入的sql语句，自动换行
+    enableSnippets: true, // 启用代码段
+    showLineNumbers: true, // 显示行号
+    enableLiveAutocompletion: true, // 启用实时自动完成功能 （比如：智能代码提示）
+    enableBasicAutocompletion: true, // 启用基本自动完成功能
+    scrollPastEnd: true, // 滚动位置
+    highlightActiveLine: true, // 高亮当前行
+    selectionStyle: "text",
+    autoScrollEditorIntoView: true,
+    setShowPrintMargin: false
+  })
+  if (props.disable) {
+    editorInstance.setReadOnly()
+  }
+})
+
+onBeforeUnmount(() => {
+  editorInstance.destroy()
+})
+
+const editorRef = ref()
+</script>
+
+<style lang="scss" scoped>
+.editor-container {
+  display: flex;
+  flex-direction: column;
+
+  // margin: 0 30px;
+  :deep(.el-dialog) {
+    text-align: left;
+  }
+
+  .panel {
+    margin-top: 15px;
+    flex-grow: 0;
+    // border: 1px solid transparent;
+  }
+
+  .title-panel {
+    // background-color: white;
+    display: flex;
+    flex-direction: row;
+
+    .info {
+      padding: 10px;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+
+      .el-button--primary {
+        background: #FF7900;
+        border: none;
+      }
+
+      .info-detail {
+        display: flex;
+        flex-direction: column;
+
+        b {
+          display: flex;
+        }
+
+        p {
+          font-weight: 400;
+          margin-top: 2px;
+        }
+      }
+
+      .info-btn-group {
+        flex-grow: 1;
+        width: 100px;
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+
+        .info-btn {
+          margin: 5px;
+        }
+      }
+    }
+  }
+
+  .ace {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    .editor {
+      flex-grow: 1;
+      margin: 10px 0;
+      border: 1px solid #c6e2ff;
+    }
+  }
+}
+</style>

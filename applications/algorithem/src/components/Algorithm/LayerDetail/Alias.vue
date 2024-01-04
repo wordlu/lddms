@@ -2,26 +2,37 @@
     <div class="container">
         <div class="panel">
             <div class="mid-panel">
-                <el-input v-model="search" class="search-bar">
-                    <template #prepend>
-                        <el-button :icon="Search" />
-                    </template>
-                </el-input>
-                <div class="mid-group">
-                   <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
-                    </div>
-                    <el-text size="large">{{ current }}</el-text>
-                    <div class="ver-mid">
-                        <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
-                    </div>
-                    <div class="ver-mid">
-                        <el-button type="info" plain :disabled="isDeleteBtnDisabled" @click="remove">删除</el-button>
-                    </div>
-                    <div class="ver-mid">
-                        <el-button type="primary" @click="create">创建别名</el-button>
-                    </div>
+              <el-input v-model="search" class="search-bar" placeholder="搜索别名" @change="change" @input="change" :prefix-icon="Search" />
+              <!-- <div class="mid-group">
+                  <div class="ver-mid">
+                      <el-button type="primary" :icon="ArrowRightBold"  @click="nextPage"/>
+                  </div>
+                  <el-text size="large">{{ current }}</el-text>
+                  <div class="ver-mid">
+                      <el-button type="primary" :icon="ArrowLeftBold"  @click="prevPage"/>
+                  </div>
+                  <div class="ver-mid">
+                      <el-button type="info" plain :disabled="isDeleteBtnDisabled" @click="remove">删除</el-button>
+                  </div>
+                  <div class="ver-mid">
+                      <el-button type="primary" @click="create">创建别名</el-button>
+                  </div>
+              </div> -->
+              <div class="mid-group">
+                <div class="ver-mid">
+                  <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
                 </div>
+                <el-text size="large">{{ current + 1 }}</el-text>
+                <div class="ver-mid">
+                  <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
+                </div>
+                <div class="ver-mid">
+                  <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
+                </div>
+                <div class="ver-mid">
+                  <el-button type="primary" class="info-btn" plain  @click="create" :icon="Plus">创建别名</el-button>
+                </div>
+              </div>
             </div>
         </div>
         <div class="list">
@@ -58,7 +69,7 @@
 import  { ref } from "vue"
 import { ElTable } from 'element-plus'
 // @ts-ignore 
-import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+import  { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Delete } from "@element-plus/icons-vue" // eslint-disable-line
 
 const props = defineProps({
     layer: String
@@ -71,8 +82,9 @@ interface Row {
     date: string
 }
 
-const current = ref(1)
+const current = ref(0)
 const search = ref('')
+const currentmax = ref(0)
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Row[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
@@ -96,11 +108,12 @@ const remove = () => {
 }
 
 const rowClicked = (row: Row) => {
-    window.location = "/dmsshell/algorithem/layer/" + props.layer + "/alias/" + row.alias
+  window.history.pushState(null, '', "/algorithem/layer/" + props.layer + "/alias/" + row.alias)
+
 }
 
 const create = () => {
-    window.location = "/dmsshell/algorithem/layer/" + props.layer + "/alias/creation"
+  window.history.pushState(null, '', "/algorithem/layer/" + props.layer + "/alias/creation")
 }
 
 const tableData = [

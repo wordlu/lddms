@@ -42,7 +42,7 @@
             </template>
           </el-table-column>
           <el-table-column property="cat" label="依赖库类型" width="120" />
-          <el-table-column property="env" label="执行环境" width="120" />
+          <el-table-column property="description" label="描述" />
           <el-table-column label="注册时间">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>

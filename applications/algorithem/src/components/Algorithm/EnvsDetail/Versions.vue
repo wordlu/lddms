@@ -7,20 +7,19 @@
                         <el-button :icon="Search" />
                     </template>
                 </el-input> -->
-        <el-input v-model="search" class="search-bar" placeholder="搜索环境名称" @change="change" @input="change"
-          :prefix-icon="Search" />
-          <div class="mid-group">
-            <div class="ver-mid">
-              <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
-            </div>
-            <el-text size="large">{{ current + 1 }}</el-text>
-            <div class="ver-mid">
-              <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
-            </div>
-            <div class="ver-mid">
+        <el-input v-model="search" class="search-bar" placeholder="搜索版本号" @change="change" @input="change" :prefix-icon="Search" />
+        <div class="mid-group">
+          <div class="ver-mid">
+            <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
+          </div>
+          <el-text size="large">{{ current + 1 }}</el-text>
+          <div class="ver-mid">
+            <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
+          </div>
+          <div class="ver-mid">
             <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
           </div>
-          </div>
+        </div>
         <!-- <div class="mid-group">
           <div class="ver-mid">
             <el-button type="primary" :icon="ArrowRightBold" @click="nextPage" />
@@ -42,16 +41,18 @@
       <div class="list-panel">
         <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" />
+          <el-table-column label="ID" property="id"></el-table-column>
           <el-table-column property="version" label="版本号" width="300">
             <template #default="scope">
-              <el-button link @click="rowClicked(scope.row)">{{ scope.row.version }}</el-button>
+              <el-button link style="text-decoration: underline; color: #606266;"  @click="rowClicked(scope.row)">{{ scope.row.version }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column label="版本名称" width="300">
-            <template #default="scope">{{ scope.row.name }}</template>
+          <el-table-column label="别名" width="300">
+            <template #default="scope">
+              <div style="white-space: pre;">{{ formatterAlias(scope.row.alias) }}</div>
+            </template>
           </el-table-column>
-          <el-table-column label="版本描述" property="description">
-          </el-table-column>
+          <el-table-column label="版本描述" property="description"></el-table-column>
           <el-table-column label="创建时间">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
@@ -67,10 +68,11 @@ import { ref } from "vue"
 import { ElTable } from 'element-plus'
 // @ts-ignore 
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Delete } from "@element-plus/icons-vue" // eslint-disable-line
+import gostore from '@/services/algorithm-store'
+import { findItem, findAll } from '@/api/jsonApi'
 
 const props = defineProps({
-  algorithem: String,
-  tableData: Array,
+  envId: String
 })
 
 interface Row {
@@ -80,11 +82,14 @@ interface Row {
 }
 
 const current = ref(0)
+const count = ref(0)
+const step = ref(10)
 const currentmax = ref(0)
 const search = ref('')
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Row[]>([])
 const isDeleteBtnDisabled = ref<boolean>(true)
+const tableData = ref<Row[]>([])
 
 const handleSelectionChange = (val: Row[]) => {
   multipleSelection.value = val
@@ -92,12 +97,16 @@ const handleSelectionChange = (val: Row[]) => {
   else isDeleteBtnDisabled.value = false
 }
 
-const nextPage = () => {
+const formatterAlias = (data) => {
+  return data.join('\n')
+}
 
+const nextPage = () => {
+  getList(current.value + 1)
 }
 
 const prevPage = () => {
-
+  getList(current.value - 1)
 }
 
 const remove = () => {
@@ -105,14 +114,11 @@ const remove = () => {
 }
 
 const change = () => {
-}
-
-const create = () => {
-  window.location = "/dmsshell/algorithem/" + props.algorithem + "/version/creation"
+  getList(0)
 }
 
 const rowClicked = (row: Row) => {
-  window.location = "/dmsshell/algorithem/" + props.algorithem + "/version/" + row.name
+  window.history.pushState(null, '', `/algorithem/env/${props.envId}/version/${row.id}`)
 }
 
 const formatter = (thistime: any, fmt: string) => {
@@ -140,14 +146,24 @@ const formatter = (thistime: any, fmt: string) => {
   return fmt
 }
 
-// const tableData = [
-//     {
-//         version: 1,
-//         name: "abcde",
-//         date: "2023-1-19"
-//     }
-// ]
+const getList = async (page: number) => {
+  const params = {
+    offset: step.value * page,
+    limit: step.value,
+    version: search.value,
+    'filter[version][min]': 1,
+    environment: props.envId,
+  }
+  findAll('Environmentversion', params).then(res => {
+    const Environmentversion = gostore.sync(res.data)
+    current.value = page
+    count.value = res.data.meta.count
+    currentmax.value = Math.ceil(count.value / step.value)
+    tableData.value = Environmentversion
+  })
+}
 
+getList(0)
 </script>
 
 <style lang="scss" scoped>

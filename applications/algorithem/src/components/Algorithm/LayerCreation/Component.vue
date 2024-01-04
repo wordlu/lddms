@@ -1,8 +1,8 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithempanel' }">算法库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layers' }">依赖层</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖层</el-breadcrumb-item>
             <el-breadcrumb-item>创建依赖层</el-breadcrumb-item>
         </el-breadcrumb>
         <el-form  ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>

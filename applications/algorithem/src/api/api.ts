@@ -31,3 +31,24 @@ export function getMdData(query) {
     params: {}
   })
 }
+
+// 上传zip
+export function funcUploadCode(data:any, url) {
+  return request({
+    url: `http://dms${window.server.domain}/api/func-upload-code/${url}`,
+    method: 'post',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    },
+    data
+  })
+}
+
+// 获取代码
+export function funcPathContent(query) {
+  return request({
+    url: `http://dms${window.server.domain}/api/func-path-content/${query}`,
+    method: 'get',
+    params: {}
+  })
+}

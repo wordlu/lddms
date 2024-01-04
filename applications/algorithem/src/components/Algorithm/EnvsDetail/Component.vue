@@ -12,7 +12,7 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createVersion">创建版本</el-button>
+            <el-button type="primary" class="info-btn" @click="createVersion">发布版本</el-button>
             <el-button type="info" plain class="info-btn" @click="remove">删除</el-button>
           </div>
         </div>
@@ -22,20 +22,21 @@
       <el-descriptions title="详细信息">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
         <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
-        <el-descriptions-item label="执行环境:"
-        >{{ details.runtime }}</el-descriptions-item>
-        <el-descriptions-item label="版本:">{{ details.latestversion }}</el-descriptions-item>
+        <!-- <el-descriptions-item label="执行环境:">{{ details.runtime }}</el-descriptions-item> -->
+        <!-- <el-descriptions-item label="版本:">{{ details.latestversion }}</el-descriptions-item> -->
         <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
-        <el-tab-pane label="版本" name="versions">
-          <Versions :algorithem="$route.params.id" :tableData="versionArray" ></Versions>
+        <el-tab-pane label="代码" name="code">
+          <div class="editor">
+            <Editor language="dockerfile" :content="codeContent" :zipUrl="zipUrl" theme="dracula" :height="500" title="环境代码" @onsave="onsave"></Editor>
+          </div>
         </el-tab-pane>
-        <!-- <el-tab-pane label="使用此版本的算法" name="algorithems">
-          <Alias :algorithem="$route.params.id"></Alias>
-        </el-tab-pane> -->
+        <el-tab-pane label="版本" name="versions">
+          <Versions :envId="$route.params.id" ></Versions>
+        </el-tab-pane>
       </el-tabs>
     </div>
   </div>
@@ -54,30 +55,47 @@ import jsCookie from 'js-cookie'
 import { useI18n } from 'vue-i18n'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
-import { findItem } from '@/api/jsonApi'
+import { findItem, findAll } from '@/api/jsonApi'
+import { funcUploadCode, funcPathContent } from '@/api/api'
 
 interface Row {
   name: '',
-  desc: '',
+  description: '',
   latestversion: '',
   created: ''
 }
 const route = useRoute();
 const { t } = useI18n()
-const data = ref<Row>({ name: '', desc: '', versions: '', created: '' })
+const data = ref<Row>({ name: '', description: '', latestversion: '', created: '' })
 const form = reactive<Row>({
   name: '',
-  desc: '',
+  description: '',
   latestversion: '',
   created: ''
 })
 const details = ref<any>({})
 const dialogVisible = ref<boolean>(false)
-const activeName = ref<string>("versions")
+const activeName = ref<string>("code")
 const versionArray = ref<any>([])
+const zipUrl = ref<string>('')
+const codeContent = ref<string>('')
+
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   console.log(tab, event)
   activeName.value = tab.paneName
+}
+
+const onsave = (res) => {
+  const params = {
+    "type": "edit",
+    "content": res
+  }
+  funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
+    ElMessage({
+      message: "保存成功",
+      type: 'success',
+    })
+  })
 }
 
 const handleUpdateDetail = () => {
@@ -88,7 +106,7 @@ const handleUpdateDetail = () => {
 onMounted(() => {
   // TODO: query data
   form.name = data.value.name
-  form.desc = data.value.desc
+  form.description = data.value.desc
 })
 
 const createVersion = () => {
@@ -142,8 +160,22 @@ const getDetail = async () => {
   const detailsData = await findItem('environments', route.params.id, {include: 'versions'})
   const data = gostore.sync(detailsData.data)
   details.value = data
-  versionArray.value = data.versions ? data.versions : []
+  // versionArray.value = data.versions ? data.versions.filter(it => it.version > 0) : []
+  zipUrl.value = data.versions.find(it => it.version === 0).url
+  getEditorCode()
+  // findAll('Environmentversion', {environment: details.value.id}).then(res => {
+  //   const Environmentversion = gostore.sync(res.data)
+  //   versionArray.value = Environmentversion
+  // })
 }
+
+const getEditorCode = () => {
+  funcPathContent(`${zipUrl.value}Dockerfile`).then(res => {
+    codeContent.value = res.data.data.content
+    console.log(codeContent, "codeContent")
+  })
+}
+
 onMounted(() => {
   getDetail()
 })

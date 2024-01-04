@@ -18,6 +18,7 @@ import EnvList from '../components/Algorithm/Envs/Component.vue'
 import EnvCreation from '../components/Algorithm/EnvsCreation/Component.vue'
 import EnvDetail from '../components/Algorithm/EnvsDetail/Component.vue'
 import EnvVersionCreation from '../components/Algorithm/EnvVersionCreation/Component.vue'
+import EnvVersionDetail from '../components/Algorithm/EnvVersionDetail/Component.vue'
 import layout from '../layout/Component.vue'
 
 const router = createRouter({
@@ -102,6 +103,10 @@ const router = createRouter({
           {
             path: 'env/:envId/version/creation',
             component: EnvVersionCreation
+          },
+          {
+            path: 'env/:envId/version/:versionId',
+            component: EnvVersionDetail
           }
         ]
       }

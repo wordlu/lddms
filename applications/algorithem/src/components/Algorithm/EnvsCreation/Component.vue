@@ -12,14 +12,17 @@
       <el-form-item label="环境描述">
         <el-input v-model="form.description" />
       </el-form-item>
-      <el-form-item label="执行环境" prop="runtime">
-        <el-select v-model="form.runtime" placeholder="请选择执行环境" style="width: 100%">
-          <el-option v-for="item in runtimeArray" :key="item.value" :label="item.name" :value="item.value" />
-        </el-select>
-      </el-form-item>
       <el-form-item label="类型" prop="cat">
         <el-select v-model="form.cat" placeholder="请选择类型" style="width: 100%">
           <el-option v-for="item in catArray" :key="item" :label="item" :value="item" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="镜像仓库">
+        <el-input v-model="form.repo" disabled/>
+      </el-form-item>
+      <el-form-item label="镜像位置" prop="repocat">
+        <el-select v-model="form.repocat" placeholder="请选择镜像位置" style="width: 100%" disabled>
+          <el-option v-for="item in repocatArray" :key="item" :label="item" :value="item" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -35,6 +38,7 @@ import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
 import { addItem } from '@/api/jsonApi'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormRules } from "element-plus"
 
 interface Row {
@@ -42,6 +46,8 @@ interface Row {
   runtime: string,
   description: string,
   cat: string,
+  repo: string,
+  repocat: string
 }
 
 const formRef = ref()
@@ -50,23 +56,28 @@ const form = reactive<Row>({
   name: '',
   runtime: 'python',
   description: '',
-  cat: ''
+  cat: '',
+  repo: '295313735635.dkr.ecr.cn-north-1.amazonaws.com.cn',
+  repocat: 'AWS-ECR'
 })
 
 const rules = reactive<FormRules<Row>>({
   name: [
     { required: true, message: '请输入名称', trigger: 'blur' },
-  ],
-  runtime: [
-    { required: true, message: '请选择执行环境', trigger: 'blur' },
+    {
+      required: true,
+      pattern: /^[a-zA-z0-9][a-zA-Z0-9_\-]+[a-zA-z]{0,64}$/,
+      message: '名称只能包含字母、数字、连字符和下划线',
+      trigger: 'blur'
+    }
   ],
   cat: [
     { required: true, message: '请选择类型', trigger: 'blur' },
   ],
 })
 
-const runtimeArray = ref<any>([{ name: 'python', value: 'python' }])
-const catArray = ref<any>(['算法类型', '感知', '场景库', '评测', '其它'])
+const catArray = ref<any>(['感知', '场景库', '评测', '其它'])
+const repocatArray = ['AWS-ECR']
 
 const submitForm = async (formEl: any) => {
   if (!formEl) return
@@ -82,8 +93,26 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
   try {
-    // 1.创建环境
-    // 2.关联version
+    const params = {
+      data: {
+        type: 'environments',
+        attributes: {
+          "name": form.name,
+          "description": form.description,
+          "cat": form.cat,
+          "repo": form.repo,
+          "repocat": form.repocat
+        }
+      }
+        
+    }
+    addItem('environments', params).then(res=>{
+      ElMessage({
+        message:  '创建成功',
+        type: 'success',
+      })
+      window.history.pushState(null, '', "/algorithem/envs")
+    })
   } catch (error) {
     console.log(error)
   }

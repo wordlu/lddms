@@ -1,25 +1,25 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithems' }">算法库</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖层</el-breadcrumb-item>
-      <el-breadcrumb-item>{{ $route.params.id }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ details ? details.name : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b>{{ $route.params.id }}</b>
+            <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <!-- <el-button type="primary" class="info-btn" >创建版本</el-button> -->
-            <el-button type="info" plain class="info-btn">删除</el-button>
+            <el-button type="primary" class="info-btn" @click="createVersion">创建版本</el-button>
+            <el-button type="info" plain class="info-btn" @click="remove">删除</el-button>
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <div class="detail-title">
+      <!-- <div class="detail-title">
         <div class="detail-title-row">
           <div class="left">
             <b>详细信息</b>
@@ -28,7 +28,7 @@
             <el-button type="primary" class="info-btn" @click="dialogVisible = true">更新信息</el-button>
           </div>
         </div>
-      </div>
+      </div> 
       <div class="detail-panel">
         <div class="detail-message">
           <div>
@@ -44,13 +44,23 @@
             <el-text>创建时间：{{ data.created }}</el-text>
           </div>
         </div>
-      </div>
+      </div>-->
+      <el-descriptions title="详细信息">
+        <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
+        <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item label="版本:">{{ details.envversion }}</el-descriptions-item>
+        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item label="描述文件地址:">{{ details.file }}</el-descriptions-item>
+      </el-descriptions>
+      
     </div>
-    <!-- <div class="editor"> -->
-    <!-- <Editor language="python" theme="dracula" height="500" title="依赖层代码" @onsave="onsave"></Editor> -->
-    <!-- </div> -->
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
+        <el-tab-pane label="依赖层代码" name="code">
+          <div class="editor">
+            <Editor language="python" theme="dracula" :height="500" title="依赖层代码" @onsave="onsave"></Editor>
+          </div>
+        </el-tab-pane>
         <el-tab-pane label="版本" name="versions">
           <Versions :layer="$route.params.id"></Versions>
         </el-tab-pane>
@@ -87,26 +97,41 @@ import Versions from './Versions.vue'
 import Alias from './Alias.vue'
 import Editor from "../Common/Editor.vue"
 import type { TabsPaneContext } from 'element-plus'
+import { useRoute } from 'vue-router'
+import jsCookie from 'js-cookie'
+import { useI18n } from 'vue-i18n'
+import { ElMessageBox, ElMessage } from 'element-plus'
+import gostore from '@/services/algorithm-store'
+import { findItem } from '@/api/jsonApi'
 
 interface Row {
   name: '',
-  desc: '',
-  versions: 0,
+  description: '',
+  envversion: '',
+  file: '',
   created: ''
 }
 
-const data = ref<Row>({ name: '', desc: '', versions: 0, created: '' })
+const data = ref<Row>({ 
+  name: '',
+  description: '',
+  envversion: '',
+  file: '',
+  created: ''
+ })
 const form = reactive<Row>({
   name: '',
-  desc: '',
-  versions: 0,
+  description: '',
+  envversion: '',
+  file: '',
   created: ''
 })
 
-
-
+const route = useRoute();
+const { t } = useI18n()
 const dialogVisible = ref<boolean>(false)
-const activeName = ref<string>("versions")
+const activeName = ref<string>("code")
+const details = ref<any>({})
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   console.log(tab, event)
@@ -121,12 +146,68 @@ const handleUpdateDetail = () => {
 onMounted(() => {
   // TODO: query data
   form.name = data.value.name
-  form.desc = data.value.desc
+  form.description = data.value.desc
 })
 
-const onsave = (content: string) => {
-
+const onsave = () => {
+  
 }
+
+const createVersion = () => {
+  window.history.pushState(null, '', "/algorithem/layer/" + route.params.id + "/version/creation")
+}
+const remove = () => {
+  ElMessageBox.confirm(
+    t(`common['确认删除']`),
+    'Warning',
+    {
+      confirmButtonText: t(`common['确认']`),
+      cancelButtonText: t(`common['取消']`),
+      type: 'warning',
+    }
+  )
+  .then(() => {
+    //  删除逻辑
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Ld-Project": window.server.client_name,
+      "Authorization": jsCookie.get('Token')
+    }
+    try {
+      // axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
+      //   headers: headers
+      // }).then((res) => {
+      //   ElMessage({
+      //     message: t(`common['删除成功']`),
+      //     type: 'success',
+      //   })
+      //   window.history.pushState(null, '', `/dmsshell/userlist`)
+      // }).catch(err => {
+      //   const { response: { data: { errorMessage } } } = err
+      //   ElMessage({
+      //     message: errorMessage ? errorMessage : t(`common['操作失败']`),
+      //     type: 'error',
+      //   })
+      // })
+    } catch (error) {
+      console.log(error)
+    }
+    //删除逻辑结束
+  })
+  .catch(() => {
+  })
+}
+
+const getDetail = async () => {
+  const detailsData = await findItem('layers', route.params.id, {include: 'versions'})
+  const data = gostore.sync(detailsData.data)
+  details.value = data
+  // versionArray.value = data.versions ? data.versions : []
+}
+onMounted(() => {
+  getDetail()
+})
 
 </script>
 
@@ -136,6 +217,11 @@ const onsave = (content: string) => {
   color: #6b778c;
   font-size: 32px;
   font-weight: 600;
+}
+
+.el-button--primary {
+  background: #FF7900;
+  border: none;
 }
 
 .ver-mid {
@@ -207,42 +293,58 @@ const onsave = (content: string) => {
 
   .detail {
     margin-top: 15px;
-    padding: 15px;
-    border: 1px solid transparent;
-    display: flex;
-    flex-direction: column;
+    background: #F9F9FB;
+    // padding: 14px;
+    border-radius: 12px;
 
-    .detail-title {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      height: 50px;
-      background-color: gray;
-
-      .detail-title-row {
-        display: flex;
-        flex-direction: row;
-
-        .left {
-          display: flex;
-          flex-direction: row;
-          flex-grow: 0;
-
-          b {
-            padding: 15px;
-            font-size: 14px;
-          }
-        }
-
-        .right {
-          display: flex;
-          flex-direction: row-reverse;
-          flex-grow: 1;
-          margin: 15px 30px;
-        }
-      }
-
+    :deep(.el-descriptions) {
+      border: 1px solid #E1E3EB;
     }
+
+    :deep(.el-descriptions__body) {
+      background: #F9F9FB;
+    }
+
+    :deep(.el-descriptions__header) {
+      padding: 14px 14px 0;
+    }
+
+    :deep(.el-descriptions__body) {
+      background: #fff;
+      padding: 14px;
+    }
+
+    // .detail-title {
+    //   display: flex;
+    //   flex-direction: column;
+    //   justify-content: space-around;
+    //   height: 50px;
+    //   background-color: gray;
+
+    //   .detail-title-row {
+    //     display: flex;
+    //     flex-direction: row;
+
+    //     .left {
+    //       display: flex;
+    //       flex-direction: row;
+    //       flex-grow: 0;
+
+    //       b {
+    //         padding: 15px;
+    //         font-size: 14px;
+    //       }
+    //     }
+
+    //     .right {
+    //       display: flex;
+    //       flex-direction: row-reverse;
+    //       flex-grow: 1;
+    //       margin: 15px 30px;
+    //     }
+    //   }
+
+    // }
 
     .detail-panel {
       .detail-message {
