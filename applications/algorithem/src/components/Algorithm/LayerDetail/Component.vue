@@ -50,7 +50,7 @@ import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
 // import Alias from './Alias.vue'
-import Editor from "../Common/fileTreeEditor.vue"
+import Editor from "./fileTreeEditor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
@@ -89,12 +89,12 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
   activeName.value = tab.paneName
 }
 
-const onsave = (res) => {
+const onsave = (res, node) => {
   const params = {
     "type": "edit",
     "content": res
   }
-  funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
+  funcUploadCode(params, `${node.path}`).then(res => {
     ElMessage({
       message: "保存成功",
       type: 'success',
@@ -124,21 +124,7 @@ const remove = () => {
       "Authorization": jsCookie.get('Token')
     }
     try {
-      // axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
-      //   headers: headers
-      // }).then((res) => {
-      //   ElMessage({
-      //     message: t(`common['删除成功']`),
-      //     type: 'success',
-      //   })
-      //   window.history.pushState(null, '', `/dmsshell/userlist`)
-      // }).catch(err => {
-      //   const { response: { data: { errorMessage } } } = err
-      //   ElMessage({
-      //     message: errorMessage ? errorMessage : t(`common['操作失败']`),
-      //     type: 'error',
-      //   })
-      // })
+
     } catch (error) {
       console.log(error)
     }
@@ -153,17 +139,16 @@ const getDetail = async () => {
   const data = gostore.sync(detailsData.data)
   details.value = data
   zipUrl.value = data.versions.find(it => it.version === 0).url
-  getEditorCode()
+  // getEditorCode()
   // versionArray.value = data.versions ? data.versions : []
 }
 
-const getEditorCode = () => {
-  debugger
-  funcPathContent(`${zipUrl.value}`).then(res => {
-    codeContent.value = res.data.data.content
-    console.log(codeContent, "codeContent")
-  })
-}
+// const getEditorCode = () => {
+//   funcPathContent(`${zipUrl.value}`).then(res => {
+//     codeContent.value = res.data.data.content
+//     console.log(codeContent, "codeContent")
+//   })
+// }
 
 onMounted(() => {
   getDetail()

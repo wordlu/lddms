@@ -8,14 +8,29 @@
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn"
-              @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
+              @click="$emit('onsave', editorInstance.outContent(), currentNode)">保存</el-button>
             <el-button type="primary" class="info-btn" :icon="Upload" @click="dialogVisible = true">上传zip文件</el-button>
           </div>
         </div>
       </div>
     </div>
-    <div class=ace>
-      <div ref="editorRef" class="editor"></div>
+    <div class="content">
+      <div class="file-tree">
+        <el-tree 
+          :data="treeData"  accordion 
+          :load="loadNode" :lazy="true" 
+          @node-click="fileTreeNodeClick"
+          icon-class="none">
+            <template  #default="{ node, data }">
+              <Folder style="width: 1em; height: 1em; margin-right: 8px" v-if="data.type==='dir'" />
+              <Document style="width: 1em; height: 1em; margin-right: 8px" v-if="data.type==='file'" />
+              <span>{{ node.label }}</span>
+            </template>
+        </el-tree>
+      </div>
+      <div class=ace>
+        <div ref="editorRef" class="editor"></div>
+      </div>
     </div>
     <el-dialog v-model="dialogVisible" title="上传zip文件" width="30%" :before-close="handleClose">
       <div>
@@ -34,9 +49,7 @@
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitUpload">
-            确认
-          </el-button>
+          <el-button type="primary" @click="submitUpload">确认</el-button>
         </span>
       </template>
     </el-dialog>
@@ -45,14 +58,15 @@
 
 <script lang="ts" setup>
 import { Upload } from "@element-plus/icons-vue"
-import { funcUploadCode } from '@/api/api'
-import { onMounted, onBeforeUnmount, ref, computed, onUpdated } from "vue"
+import { onMounted, onBeforeUnmount, ref, computed, onUpdated, watch } from "vue"
 import type { UploadProps, UploadInstance, UploadRawFile } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { genFileId } from 'element-plus'
+import fileTree from './fileTree.vue'
 import PhCodeEditorHandler from '../../lib/codeeditorhandler'
 // @ts-ignore 
-import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Folder, Document } from "@element-plus/icons-vue" // eslint-disable-line
+import { ElTree } from 'element-plus'
+import { funcUploadCode, funcPathContent } from '@/api/api'
 
 // @ts-ignore 
 const props = defineProps({     // eslint-disable-line
@@ -68,6 +82,7 @@ const props = defineProps({     // eslint-disable-line
 const emit = defineEmits(['onsave', 'onchange']) // eslint-disable-line
 const upload = ref<UploadInstance>()
 const dialogVisible = ref(false)
+const currentNode = ref({})
 let style = computed(() => {
   return "height: " + props.height + "px;"
 })
@@ -136,6 +151,114 @@ onBeforeUnmount(() => {
 })
 
 const editorRef = ref()
+
+
+// 初始化树数据
+const treeData = ref([])
+
+const fileTreeNodeClick = async(node, resolve) => {
+  if(node.type === 'file') {
+    await getEditorCode(node)
+  }
+}
+
+// 模拟异步加载节点数据
+async function loadNode(node, resolve) {
+  currentNode.value = node.data
+  // console.log({ node })
+  // if (node.level === 0) {
+  //   // 顶层节点，直接加载
+  //   const data = await fetchRootData()
+  //   resolve(data)
+  // } else {
+  //   // 子节点，延迟加载
+  //   setTimeout(async () => {
+  //     const data = await fetchChildData(node.key)
+  //     resolve(data)
+  //   }, 1000)
+  // }
+  if (node.data.type === 'dir') {
+    const data = await getTreeNodeData(node.data)
+    resolve(data)
+  } else {
+    resolve([])
+  }
+}
+
+const getEditorCode = (node) => {
+  funcPathContent(`${node.path}`).then(res => {
+    const codeContent = res.data.data.content
+    editorInstance.resetValue(codeContent)
+  })
+}
+
+const getTreeNodeData = async (node) => {
+  if (!node.path) return;
+  const res = await funcPathContent(`${node.path}`)
+  const fileList = res.data.data.file_list.map((it,index) => {
+    const item = {
+      id: `${node.id}-${index+1}`,
+      name: it.name,
+      path: it.path,
+      type: it.type,
+      label: it.name,
+      isLeaf: true
+    }
+    if (it.type === 'dir') {
+      item.isLeaf = false
+      item.children = []
+    }
+    return item
+  })
+  return fileList
+}
+
+// 获取顶层节点数据
+async function fetchRootData() {
+  // 在这里编写获取顶层节点数据的逻辑，可以调用后端接口等方式获取数据
+  // 返回一个符合Element Plus el-tree要求的数组格式，例如：
+  return [
+    { id: 1, label: '节点1', children: [], isLeaf: false },
+    { id: 2, label: '节点2', children: [], isLeaf: false },
+    { id: 3, label: '节点3', children: [], isLeaf: false },
+  ]
+}
+
+// 获取子节点数据
+async function fetchChildData(parentKey) {
+  // 在这里编写获取子节点数据的逻辑，可以调用后端接口等方式获取数据
+  // 返回一个符合Element Plus el-tree要求的数组格式，例如：
+  return [
+    { id: parentKey + '-1', label: '子节点1', children: [], isLeaf: true },
+    { id: parentKey + '-2', label: '子节点2', children: [], isLeaf: true },
+    { id: parentKey + '-3', label: '子节点3', children: [], isLeaf: true },
+  ]
+}
+
+const getFileRootTree = () => {
+  funcPathContent(`${props.zipUrl}`).then(res => {
+    const rootFileList = res.data.data.file_list.map((it,index) => {
+      return {
+        id: index+1,
+        name: it.name,
+        path: it.path,
+        type: it.type,
+        label: it.name,
+        isLeaf: false,
+        children: []
+      }
+    })
+    treeData.value = rootFileList
+  })
+}
+
+watch(
+  () => props.zipUrl,
+  (newVal, oldVal) => {
+    getFileRootTree()
+  }
+)
+
 </script>
 
 <style lang="scss" scoped>
@@ -143,9 +266,24 @@ const editorRef = ref()
   display: flex;
   flex-direction: column;
 
+  :deep(.el-tree-node__expand-icon) {
+    display: none;
+  }
+
   // margin: 0 30px;
   :deep(.el-dialog) {
     text-align: left;
+  }
+
+  .content {
+    display: flex;
+    flex-grow: 1;
+
+    .file-tree {
+      margin-top: 10px;
+      width: 200px;
+      overflow: auto;
+    }
   }
 
   .panel {
