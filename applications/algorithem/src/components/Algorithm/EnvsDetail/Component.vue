@@ -46,8 +46,8 @@
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
-import Alias from './Alias.vue'
-import Layers from './Layers.vue'
+// import Alias from './Alias.vue'
+// import Layers from './Layers.vue'
 import Editor from "../Common/Editor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
@@ -55,7 +55,7 @@ import jsCookie from 'js-cookie'
 import { useI18n } from 'vue-i18n'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
-import { findItem, findAll } from '@/api/jsonApi'
+import { findItem } from '@/api/jsonApi'
 import { funcUploadCode, funcPathContent } from '@/api/api'
 
 interface Row {
@@ -76,12 +76,11 @@ const form = reactive<Row>({
 const details = ref<any>({})
 const dialogVisible = ref<boolean>(false)
 const activeName = ref<string>("code")
-const versionArray = ref<any>([])
+// const versionArray = ref<any>([])
 const zipUrl = ref<string>('')
 const codeContent = ref<string>('')
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
-  console.log(tab, event)
   activeName.value = tab.paneName
 }
 
@@ -97,17 +96,6 @@ const onsave = (res) => {
     })
   })
 }
-
-const handleUpdateDetail = () => {
-  dialogVisible.value = false
-  // TODO: update detail
-}
-
-onMounted(() => {
-  // TODO: query data
-  form.name = data.value.name
-  form.description = data.value.desc
-})
 
 const createVersion = () => {
   window.history.pushState(null, '', "/algorithem/env/" + route.params.id + "/version/creation")

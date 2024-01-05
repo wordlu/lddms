@@ -2,7 +2,7 @@
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item >环境</el-breadcrumb-item>
+      <el-breadcrumb-item >环境列表</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
@@ -12,7 +12,7 @@
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建环境</el-button>
-            <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove"
+            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove"
               :icon="Delete">删除</el-button>
             <el-button type="info" plain class="info-btn" @click="queryAlgorithemData(current)"
               :icon="Refresh">刷新</el-button>
@@ -35,8 +35,17 @@
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
-          <el-table-column type="selection" width="55" />
+        <el-table ref="multipleTableRef" 
+          :data="data" style="width: 100%">
+          <!-- <el-table-column type="selection" width="55" /> -->
+          <el-table-column label=""  width="65">
+            <template #default="scope">
+              <el-radio 
+                :label="scope.$index"
+                v-model="radio"
+                @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
+            </template>
+          </el-table-column>
           <el-table-column property="id" label="ID" width="300" />
           <el-table-column property="name" label="环境名称" width="300">
             <template #default="scope">
@@ -61,7 +70,7 @@ import jsCookie from 'js-cookie'
 import axios from "axios"
 import { ref, onMounted } from "vue"
 import gostore from '@/services/algorithm-store'
-import { findAll } from '@/api/jsonApi'
+import { findAll, deleteItem } from '@/api/jsonApi'
 import { ElTable } from 'element-plus'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useI18n } from 'vue-i18n'
@@ -83,11 +92,11 @@ const search = ref('')
 const current = ref(0)
 const currentmax = ref(0)
 const data = ref<Row[]>([])
-
+const radio = ref<string>('')
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
-const multipleSelection = ref<Row[]>([])
-const isDeleteBtnDisabled = ref<boolean>(true)
-
+// const multipleSelection = ref<Row[]>([])
+// const isDeleteBtnDisabled = ref<boolean>(true)
+const currentRow = ref<any>({})
 const nextPage = () => {
   queryAlgorithemData(current.value + 1)
 }
@@ -96,11 +105,15 @@ const prevPage = () => {
   queryAlgorithemData(current.value - 1)
 }
 
-const handleSelectionChange = (val: Row[]) => {
-  multipleSelection.value = val
-  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-  else isDeleteBtnDisabled.value = false
+const getCurrentRow = (row) => {
+  currentRow.value = row
 }
+
+// const handleSelectionChange = (val: Row[]) => {
+//   multipleSelection.value = val
+//   if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
+//   else isDeleteBtnDisabled.value = false
+// }
 
 const rowClicked = (row: Row) => {
   window.history.pushState(null, '', `/algorithem/env/${row.id}`)
@@ -115,8 +128,7 @@ const queryAlgorithemData = (page: number) => {
     const params = {
       offset: step.value * page,
       limit: step.value,
-      'filter[name][fuzzy-match]': search.value,
-      include: 'versions'
+      'filter[name][fuzzy-match]': search.value
     }
     findAll('environments', params).then((res: any) => {
       gostore.reset()
@@ -175,12 +187,39 @@ const remove = () => {
       cancelButtonText: t(`common['取消']`),
       type: 'warning',
     }
-  )
-    .then(() => {
-      console.log("删除逻辑")
+  ).then(() => {
+    const params = {
+      data: {
+        id: currentRow.value.id,
+        type: 'environments'
+      }
+    }
+    deleteItem('environments', params).then(res => {
+      ElMessage({
+        message: "删除成功",
+        type: 'success',
+      })
+      refresh()
+    }).catch((err) => {
+      const {response:{data:{errors}}} = err
+      let msg = '删除失败'
+      if(errors && errors[0]) {
+        msg = errors[0]['detail']
+      }
+      ElMessage({
+        message: msg,
+        type: 'error',
+      })
     })
-    .catch(() => {
-    })
+  })
+  .catch(() => {
+  })
+}
+
+const refresh = () => {
+  radio.value = ''
+  currentRow.value = {}
+  queryAlgorithemData(0)
 }
 
 </script>

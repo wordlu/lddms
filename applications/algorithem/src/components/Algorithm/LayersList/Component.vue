@@ -8,12 +8,12 @@
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">环境<span class="count">({{ count }})</span></b>
+            <b class="title">依赖层<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建依赖</el-button>
-            <el-button type="info" plain class="info-btn" :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="queryLayersData(current)" :icon="Refresh">刷新</el-button>
+            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove" :icon="Delete">删除</el-button>
+            <el-button type="info" plain class="info-btn" @click="refresh" :icon="Refresh">刷新</el-button>
           </div>
         </div>
       </div>
@@ -33,17 +33,24 @@
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
-          <el-table-column type="selection" width="55" />
+        <el-table ref="multipleTableRef" :data="data" style="width: 100%">
+          <el-table-column label=""  width="65">
+            <template #default="scope">
+              <el-radio 
+                :label="scope.$index"
+                v-model="radio"
+                @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
+            </template>
+          </el-table-column>
           <el-table-column property="id" label="ID" width="300" />
           <el-table-column property="name" label="依赖库名" width="300">
             <template #default="scope">
-              <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
+              <el-button  style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
           <el-table-column property="cat" label="依赖库类型" width="120" />
           <el-table-column property="description" label="描述" />
-          <el-table-column label="注册时间">
+          <el-table-column label="创建时间">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
@@ -58,7 +65,7 @@ import jsCookie from 'js-cookie'
 import axios from "axios"
 import { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
-import { findAll } from '@/api/jsonApi'
+import { findAll, deleteItem } from '@/api/jsonApi'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import gostore from '@/services/algorithm-store'
@@ -78,10 +85,9 @@ const search = ref('')
 const current = ref(0)
 const currentmax = ref(0)
 const data = ref<Row[]>([])
-
+const radio = ref<string>('')
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
-const multipleSelection = ref<Row[]>([])
-const isDeleteBtnDisabled = ref<boolean>(true)
+const currentRow = ref<any>({})
 
 const nextPage = () => {
   queryLayersData(current.value + 1)
@@ -91,14 +97,11 @@ const prevPage = () => {
   queryLayersData(current.value - 1)
 }
 
-const handleSelectionChange = (val: Row[]) => {
-  multipleSelection.value = val
-  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-  else isDeleteBtnDisabled.value = false
+const getCurrentRow = (row) => {
+  currentRow.value = row
 }
 
 const rowClicked = (row: Row) => {
-  console.log(row)
   window.history.pushState(null, '', `/algorithem/layer/${row.id}`)
 }
 
@@ -161,6 +164,12 @@ const change = () => {
   queryLayersData(0)
 }
 
+const refresh = () => {
+  radio.value = ''
+  currentRow.value = {}
+  queryLayersData(0)
+}
+
 const remove = () => {
   ElMessageBox.confirm(
     t(`common['确认删除']`),
@@ -170,12 +179,33 @@ const remove = () => {
       cancelButtonText: t(`common['取消']`),
       type: 'warning',
     }
-  )
-    .then(() => {
-      console.log("删除逻辑")
+  ).then(() => {
+    const params = {
+      data: {
+        id: currentRow.value.id,
+        type: 'layers'
+      }
+    }
+    deleteItem('layers', params).then(res => {
+      ElMessage({
+        message: "删除成功",
+        type: 'success',
+      })
+      refresh()
+    }).catch((err) => {
+      const {response:{data:{errors}}} = err
+      let msg = '删除失败'
+      if(errors && errors[0]) {
+        msg = errors[0]['detail']
+      }
+      ElMessage({
+        message: msg,
+        type: 'error',
+      })
     })
-    .catch(() => {
-    })
+  })
+  .catch(() => {
+  })
 }
 
 </script>

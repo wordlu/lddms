@@ -38,7 +38,7 @@ import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
 import { addItem } from '@/api/jsonApi'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import type { FormRules } from "element-plus"
 
 interface Row {
@@ -112,6 +112,11 @@ const creation = () => {
         type: 'success',
       })
       window.history.pushState(null, '', "/algorithem/envs")
+    }).catch(err => {
+      ElMessage({
+        message:  '创建失败',
+        type: 'success',
+      })
     })
   } catch (error) {
     console.log(error)

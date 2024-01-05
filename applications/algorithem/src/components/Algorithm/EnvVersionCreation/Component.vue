@@ -119,6 +119,16 @@ const creation = () => {
         type: 'success',
       })
       window.history.pushState(null, '', `/algorithem/env/${route.params.envId}`)
+    }).catch((err) => {
+      const {response:{data:{errors}}} = err
+      let msg = "发布版本失败"
+      if(errors && errors[0]) {
+        msg = errors[0]['detail']
+      }
+      ElMessage({
+        message: msg,
+        type: 'error',
+      })
     })
   } catch (error) {
     console.log(error)

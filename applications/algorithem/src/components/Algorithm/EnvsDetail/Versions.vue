@@ -17,18 +17,26 @@
             <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
           <div class="ver-mid">
-            <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
+            <el-button type="info" class="info-btn" plain :disabled="!currentRow.id" @click="remove" :icon="Delete">删除</el-button>
           </div>
         </div>
       </div>
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="tableData" 
-          style="width: 100%" 
-          @selection-change="handleSelectionChange"
-          >
-          <el-table-column type="selection" width="55" />
+        <el-table ref="multipleTableRef" 
+          :data="tableData" 
+          style="width: 100%"
+        >
+          <el-table-column label=""  width="65">
+            <template #default="scope">
+              <el-radio 
+                :label="scope.$index"
+                v-model="radio"
+                @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
+            </template>
+          </el-table-column>
+          <!-- <el-table-column type="selection" width="55" /> -->
           <el-table-column label="ID" property="id"></el-table-column>
           <el-table-column property="version" label="版本号" width="300">
             <template #default="scope">
@@ -53,12 +61,14 @@
 
 <script lang="ts" setup>
 import { ref } from "vue"
-import { ElTable } from 'element-plus'
+import { ElTable, ElMessage, ElMessageBox } from 'element-plus'
 // @ts-ignore 
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Delete } from "@element-plus/icons-vue" // eslint-disable-line
 import gostore from '@/services/algorithm-store'
-import { findItem, findAll } from '@/api/jsonApi'
+import { findItem, findAll, deleteItem } from '@/api/jsonApi'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const props = defineProps({
   envId: String
 })
@@ -76,13 +86,18 @@ const currentmax = ref(0)
 const search = ref('')
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Row[]>([])
-const isDeleteBtnDisabled = ref<boolean>(true)
+const currentRow = ref<any>({})
 const tableData = ref<Row[]>([])
+const radio = ref<string>('')
 
-const handleSelectionChange = (val: Row[]) => {
-  multipleSelection.value = val
-  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-  else isDeleteBtnDisabled.value = false
+// const handleSelectionChange = (val: Row[]) => {
+//   multipleSelection.value = val
+//   if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
+//   else isDeleteBtnDisabled.value = false
+// }
+
+const getCurrentRow = (row) => {
+  currentRow.value = row
 }
 
 const formatterAlias = (data) => {
@@ -98,7 +113,38 @@ const prevPage = () => {
 }
 
 const remove = () => {
+  ElMessageBox.confirm(
+    t(`common['确认删除']`),
+    'Warning',
+    {
+      confirmButtonText: t(`common['确认']`),
+      cancelButtonText: t(`common['取消']`),
+      type: 'warning',
+    }
+  ).then(() => {
+    const params = {
+      data: {
+        id: currentRow.value.id,
+        type: 'environmentversions'
+      }
+    }
+    deleteItem('environmentversions', params).then(res => {
+      ElMessage({
+        message: "删除成功",
+        type: 'success',
+      })
+      refresh()
+    })
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
 
+const refresh = () => {
+  radio.value = ''
+  currentRow.value = {}
+  getList(0)
 }
 
 const change = () => {

@@ -12,81 +12,36 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createVersion">创建版本</el-button>
+            <el-button type="primary" class="info-btn" @click="createVersion">发布版本</el-button>
             <el-button type="info" plain class="info-btn" @click="remove">删除</el-button>
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <!-- <div class="detail-title">
-        <div class="detail-title-row">
-          <div class="left">
-            <b>详细信息</b>
-          </div>
-          <div class="right">
-            <el-button type="primary" class="info-btn" @click="dialogVisible = true">更新信息</el-button>
-          </div>
-        </div>
-      </div> 
-      <div class="detail-panel">
-        <div class="detail-message">
-          <div>
-            <el-text>详细信息：{{ data.name }}</el-text>
-          </div>
-          <div>
-            <el-text>详细描述：{{ data.desc }}</el-text>
-          </div>
-          <div>
-            <el-text>共多少版本：{{ data.versions }}</el-text>
-          </div>
-          <div>
-            <el-text>创建时间：{{ data.created }}</el-text>
-          </div>
-        </div>
-      </div>-->
       <el-descriptions title="详细信息">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
         <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
-        <el-descriptions-item label="版本:">{{ details.envversion }}</el-descriptions-item>
         <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="描述文件地址:">{{ details.file }}</el-descriptions-item>
       </el-descriptions>
       
     </div>
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
-        <el-tab-pane label="依赖层代码" name="code">
+        <el-tab-pane label="代码" name="code">
           <div class="editor">
-            <Editor language="python" theme="dracula" :height="500" title="依赖层代码" @onsave="onsave"></Editor>
+            <Editor language="python" 
+              :content="codeContent"  
+              :zipUrl="zipUrl"
+              theme="dracula" :height="500" title="依赖层代码"
+              @onsave="onsave"></Editor>
           </div>
         </el-tab-pane>
         <el-tab-pane label="版本" name="versions">
           <Versions :layer="$route.params.id"></Versions>
         </el-tab-pane>
-        <el-tab-pane label="别名" name="alias">
-          <Alias :layer="$route.params.id"></Alias>
-        </el-tab-pane>
       </el-tabs>
     </div>
-    <el-dialog v-model="dialogVisible" title="Tips" width="30%" draggable>
-      <el-form :model="form" label-width="120px">
-        <el-form-item label="依赖名">
-          <el-input v-model="form.name" />
-        </el-form-item>
-        <el-form-item label="依赖描述">
-          <el-input v-model="form.desc" type="textarea" />
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="handleUpdateDetail">
-            确定
-          </el-button>
-        </span>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -94,8 +49,8 @@
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
-import Alias from './Alias.vue'
-import Editor from "../Common/Editor.vue"
+// import Alias from './Alias.vue'
+import Editor from "../Common/fileTreeEditor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
@@ -103,54 +58,48 @@ import { useI18n } from 'vue-i18n'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
 import { findItem } from '@/api/jsonApi'
-
+import { funcUploadCode, funcPathContent } from '@/api/api'
+const route = useRoute();
+const { t } = useI18n()
 interface Row {
   name: '',
   description: '',
-  envversion: '',
-  file: '',
+  cat: '',
   created: ''
 }
-
 const data = ref<Row>({ 
   name: '',
   description: '',
-  envversion: '',
-  file: '',
+  cat: '',
   created: ''
  })
 const form = reactive<Row>({
   name: '',
   description: '',
-  envversion: '',
-  file: '',
+  cat: '',
   created: ''
 })
-
-const route = useRoute();
-const { t } = useI18n()
 const dialogVisible = ref<boolean>(false)
 const activeName = ref<string>("code")
 const details = ref<any>({})
+const zipUrl = ref<string>('')
+const codeContent = ref<string>('')
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
-  console.log(tab, event)
   activeName.value = tab.paneName
 }
 
-const handleUpdateDetail = () => {
-  dialogVisible.value = false
-  // TODO: update detail
-}
-
-onMounted(() => {
-  // TODO: query data
-  form.name = data.value.name
-  form.description = data.value.desc
-})
-
-const onsave = () => {
-  
+const onsave = (res) => {
+  const params = {
+    "type": "edit",
+    "content": res
+  }
+  funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
+    ElMessage({
+      message: "保存成功",
+      type: 'success',
+    })
+  })
 }
 
 const createVersion = () => {
@@ -203,8 +152,19 @@ const getDetail = async () => {
   const detailsData = await findItem('layers', route.params.id, {include: 'versions'})
   const data = gostore.sync(detailsData.data)
   details.value = data
+  zipUrl.value = data.versions.find(it => it.version === 0).url
+  getEditorCode()
   // versionArray.value = data.versions ? data.versions : []
 }
+
+const getEditorCode = () => {
+  debugger
+  funcPathContent(`${zipUrl.value}`).then(res => {
+    codeContent.value = res.data.data.content
+    console.log(codeContent, "codeContent")
+  })
+}
+
 onMounted(() => {
   getDetail()
 })
