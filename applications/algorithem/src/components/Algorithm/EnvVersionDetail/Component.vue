@@ -26,7 +26,10 @@
         <el-descriptions-item label="版本号:">{{ details.version }}</el-descriptions-item>
         <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
         <el-descriptions-item label="别名:">
-          <el-tag style="margin-right: 10px" v-for="item in details.alias" :key="item">{{ item }}</el-tag>
+          <el-tag  
+            style="margin-right: 10px" 
+            @close="handleCloseTag(item)"
+            v-for="item in alias" closable  :key="item">{{ item }}</el-tag>
         </el-descriptions-item>
       </el-descriptions>
     </div>
@@ -60,6 +63,7 @@ const route = useRoute();
 const { t } = useI18n()
 const data = ref<Row>({ name: '', description: '', latestversion: '', created: '', alias: '' })
 const details = ref<any>({})
+const alias = ref<any>([])
 const dialogVisible = ref<boolean>(false)
 const activeName = ref<string>("code")
 const versionArray = ref<any>([])
@@ -100,6 +104,38 @@ onMounted(() => {
   // form.description = data.value.desc
 })
 
+const handleCloseTag = (name) => {
+  ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+    callback: (action: Action) => {
+      const aliasArr = details.value.alias.filter(it => it !== name)
+      const params = {
+        data: {
+          type: 'environmentversions',
+          id: route.params.versionId,
+          attributes: {
+            "alias": aliasArr
+          }
+        }
+      }
+      patchItem('environmentversions', params).then(res=>{
+        ElMessage({
+          message:  '删除别名成功',
+          type: 'success',
+        })
+        getDetail()
+      }).catch((err) => {
+        let msg = "删除别名失败"
+        ElMessage({
+          message:  msg,
+          type: 'error',
+        })
+      })
+    },
+  })
+}
+
 const createAlias = () => {
   ElMessageBox.prompt('请输入别名', '创建别名', {
     confirmButtonText: '确认',
@@ -108,22 +144,21 @@ const createAlias = () => {
       /^(?!^\d+$).+$/,
     inputErrorMessage: '别名不能为纯数字',
   }).then(({ value }) => {
-    debugger
-    const alias = details.value.alias
-    if (alias.includes(value)) {
+    if (details.value.alias.includes(value)) {
       ElMessage({
         message: "当前别名已存在",
-        type: 'info',
+        type: 'error',
       })
       return;
     }
-    alias.push(value)
+    const alias = [value]
+    const aliasArr = alias.concat(details.value.alias)
     const params = {
       data: {
         type: 'environmentversions',
         id: route.params.versionId,
         attributes: {
-          "alias": alias
+          "alias": aliasArr
         }
       }
     }
@@ -133,6 +168,16 @@ const createAlias = () => {
         type: 'success',
       })
       getDetail()
+    }).catch((err) => {
+      const {response:{data:{errors}}} = err
+      let msg = "新建别名失败"
+      if (errors[0] && errors[0]["code"] == 11000) {
+        msg = "当前别名已存在"
+      }
+      ElMessage({
+        message:  msg,
+        type: 'error',
+      })
     })
   }).catch((err) => {
     console.log(err)
@@ -186,6 +231,7 @@ const getDetail = async () => {
   const detailsData = await findItem('environmentversions', route.params.versionId)
   const data = gostore.sync(detailsData.data)
   details.value = data
+  alias.value = data.alias
 }
 
 onMounted(() => {

@@ -20,26 +20,14 @@
             <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
           </div>
         </div>
-        <!-- <div class="mid-group">
-          <div class="ver-mid">
-            <el-button type="primary" :icon="ArrowRightBold" @click="nextPage" />
-          </div>
-          <el-text size="large">{{ current }}</el-text>
-          <div class="ver-mid">
-            <el-button type="primary" :icon="ArrowLeftBold" @click="prevPage" />
-          </div>
-          <div class="ver-mid">
-            <el-button type="info" plain :disabled="isDeleteBtnDisabled" @click="remove">删除</el-button>
-          </div>
-          <div class="ver-mid">
-            <el-button type="primary" @click="create">创建版本</el-button>
-          </div>
-        </div> -->
       </div>
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table ref="multipleTableRef" :data="tableData" 
+          style="width: 100%" 
+          @selection-change="handleSelectionChange"
+          >
           <el-table-column type="selection" width="55" />
           <el-table-column label="ID" property="id"></el-table-column>
           <el-table-column property="version" label="版本号" width="300">
