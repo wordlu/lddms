@@ -13,7 +13,7 @@
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn" @click="createVersion">发布版本</el-button>
-            <el-button type="info" plain class="info-btn" @click="remove">删除</el-button>
+            <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
@@ -36,9 +36,74 @@
               theme="dracula" :height="500" title="依赖层代码"
               @onsave="onsave"></Editor>
           </div>
+          <el-divider></el-divider>
+          <div class="config-area">
+            <div class="select-form">
+              <b class="title">兼容的环境</b>
+              <el-form :inline="true" 
+                ref="form" 
+                :model="form1" label-width="80px">
+                <el-form-item prop="env">
+                  <el-select 
+                    @change="selectEnvOptions"
+                    v-model="form1.env" 
+                    placeholder="环境">
+                    <el-option
+                      v-for="item in envOptions"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+                <el-form-item prop="envversion">
+                  <el-select v-model="form1.envversion" placeholder="版本">
+                    <el-option
+                      v-for="item in envversionOptions"
+                      :key="item.id"
+                      :label="item.version"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+                <el-button 
+                  :disabled="!form1.envversion"
+                  @click="addEnvVersion"
+                  type="primary" 
+                  class="info-btn" 
+                  :icon="Plus">添加</el-button>
+                <el-button type="info" plain 
+                  class="info-btn" 
+                  :disabled="!currentRow.id" 
+                  @click="remove"
+                  :icon="Delete">删除</el-button>
+              </el-form>
+            </div>
+            <div class="list-panel">
+              <el-table ref="multipleTableRef" 
+                :data="envdata" style="width: 100%">
+                <!-- <el-table-column type="selection" width="55" /> -->
+                <el-table-column label=""  width="65">
+                  <template #default="scope">
+                    <el-radio 
+                      :label="scope.$index"
+                      v-model="radio"
+                      @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
+                  </template>
+                </el-table-column>
+                <el-table-column property="name" label="环境名称">
+                  <template #default="scope">
+                    <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
+                  </template>
+                </el-table-column>
+                <el-table-column property="version" label="环境版本"/>
+                <el-table-column property="description" label="描述" />
+              </el-table>
+            </div>
+          </div>
         </el-tab-pane>
         <el-tab-pane label="版本" name="versions">
-          <Versions :layer="$route.params.id"></Versions>
+          <Versions :layerId="$route.params.id"></Versions>
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -46,7 +111,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ArrowRight } from "@element-plus/icons-vue"
+import { ArrowRight, Plus, Delete } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
 // import Alias from './Alias.vue'
@@ -57,38 +122,41 @@ import jsCookie from 'js-cookie'
 import { useI18n } from 'vue-i18n'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
-import { findItem } from '@/api/jsonApi'
+import { findItem, findAll, patchItem } from '@/api/jsonApi'
 import { funcUploadCode, funcPathContent } from '@/api/api'
 const route = useRoute();
 const { t } = useI18n()
 interface Row {
-  name: '',
-  description: '',
-  cat: '',
-  created: ''
+  env: '',
+  envversion: '',
 }
-const data = ref<Row>({ 
-  name: '',
-  description: '',
-  cat: '',
-  created: ''
- })
-const form = reactive<Row>({
-  name: '',
-  description: '',
-  cat: '',
-  created: ''
+
+const form1 = reactive<Row>({
+  env: '',
+  envversion: '',
 })
+const form = ref()
+const envOptions = ref<any>([])
+const envversionOptions = ref<any>([])
 const dialogVisible = ref<boolean>(false)
 const activeName = ref<string>("code")
 const details = ref<any>({})
 const zipUrl = ref<string>('')
 const codeContent = ref<string>('')
-
+const layerversion0Data = ref({})
+const radio = ref<string>('')
+const envdata = ref([])
+const currentRow = ref<any>({})
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   activeName.value = tab.paneName
 }
 
+const rowClicked = (row: Row) => {
+  window.history.pushState(null, '', `/algorithem/env/${row.id}`)
+}
+const getCurrentRow = (row) => {
+  currentRow.value = row
+}
 const onsave = (res, node) => {
   const params = {
     "type": "edit",
@@ -105,6 +173,39 @@ const onsave = (res, node) => {
 const createVersion = () => {
   window.history.pushState(null, '', "/algorithem/layer/" + route.params.id + "/version/creation")
 }
+
+const addEnvVersion = () => {
+  const ids = envdata.value.map(it => it.id)
+  const params = {
+    data: {
+      type: 'layerversions',
+      id: layerversion0Data.value.id,
+      attributes: {
+        "envversions": Array.from(new Set(ids.concat([form1.envversion])))
+      }
+    }
+  }
+  patchItem('layerversions', params).then(res=>{
+    ElMessage({
+      message:  '添加环境成功',
+      type: 'success',
+    })
+    // getDetail()
+    refresh()
+  }).catch((err) => {
+    const {response:{data:{errors}}} = err
+    let msg = "添加环境成功"
+    if(errors && errors[0]) {
+      msg = errors[0]['detail']
+    }
+    ElMessage({
+      message:  msg,
+      type: 'error',
+    })
+  })
+}
+
+// 删除环境
 const remove = () => {
   ElMessageBox.confirm(
     t(`common['确认删除']`),
@@ -116,22 +217,50 @@ const remove = () => {
     }
   )
   .then(() => {
-    //  删除逻辑
-    const headers = {
-      "Content-Type": "application/json",
-      "Accept": "application/json",
-      "Ld-Project": window.server.client_name,
-      "Authorization": jsCookie.get('Token')
+    const ids = envdata.value.filter(it => it.id !== currentRow.value.id).map(item => item.id)
+    const params = {
+      data: {
+        type: 'layerversions',
+        id: layerversion0Data.value.id,
+        attributes: {
+          "envversions": ids
+        }
+      }
     }
-    try {
-
-    } catch (error) {
-      console.log(error)
-    }
-    //删除逻辑结束
+    patchItem('layerversions', params).then(res=>{
+      ElMessage({
+        message:  '删除环境成功',
+        type: 'success',
+      })
+      // getDetail()
+      refresh()
+    }).catch((err) => {
+      const {response:{data:{errors}}} = err
+      let msg = "删除环境成功"
+      if(errors && errors[0]) {
+        msg = errors[0]['detail']
+      }
+      ElMessage({
+        message:  msg,
+        type: 'error',
+      })
+    })
   })
   .catch(() => {
   })
+}
+
+const refresh = () => {
+  radio.value = ''
+  currentRow.value = {}
+  form.value.resetFields()
+  getEnvList()
+}
+
+const selectEnvOptions = (id:string) => {
+  form.value.resetFields('envversion')
+  const data = envOptions.value.find(it => it.id === id)
+  envversionOptions.value = data.versions.filter(it => it.version > 0)
 }
 
 const getDetail = async () => {
@@ -141,14 +270,36 @@ const getDetail = async () => {
   zipUrl.value = data.versions.find(it => it.version === 0).url
   // getEditorCode()
   // versionArray.value = data.versions ? data.versions : []
+  getAllEnvList()
+  getVersion0Data()
 }
 
-// const getEditorCode = () => {
-//   funcPathContent(`${zipUrl.value}`).then(res => {
-//     codeContent.value = res.data.data.content
-//     console.log(codeContent, "codeContent")
-//   })
-// }
+const getAllEnvList = () => {
+  findAll('environments', {include: 'versions'}).then((res: any) => {
+    gostore.reset()
+    gostore.sync(res.data)
+    envOptions.value = gostore.findAll('environments')
+  }).catch((err: any) => {
+    console.log(err, 'err')
+  })
+}
+
+const getVersion0Data = async () => {
+  const params = {
+    'filter[version]': 0,
+  }
+  findAll('layerversions', params).then(res => {
+    const layerversion = gostore.sync(res.data)
+    layerversion0Data.value = layerversion[0]
+    getEnvList()
+  })
+}
+
+const getEnvList = async () => {
+  const detailsData = await findItem('layerversions', layerversion0Data.value.id, {include: 'envversions'})
+  const data = gostore.sync(detailsData.data)
+  envdata.value = data.envversions
+}
 
 onMounted(() => {
   getDetail()
@@ -234,6 +385,25 @@ onMounted(() => {
     border: 1px solid transparent;
     display: flex;
     flex-direction: column;
+
+    .config-area {
+     
+
+      .select-form {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .el-form-item {
+          margin-bottom: 0;
+        }
+      }
+
+      .title {
+        font-size: 16px;
+        color: #2c3e50;
+      }
+    }
   }
 
   .detail {

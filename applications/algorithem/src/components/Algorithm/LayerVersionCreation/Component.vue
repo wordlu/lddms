@@ -1,39 +1,14 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/userlist' }">算法库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layers' }">依赖库</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/dmsshell/algorithem/layer/' + $route.params.layerId } ">{{ $route.params.layerId }}</el-breadcrumb-item>
-            <el-breadcrumb-item >创建版本</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖库</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId } ">{{ $route.params.layerId }}</el-breadcrumb-item>
+            <el-breadcrumb-item >发布版本</el-breadcrumb-item>
         </el-breadcrumb>
         <el-form  ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-            <el-form-item label="版本名称">
-                <el-input v-model="form.version" />
-            </el-form-item>
             <el-form-item label="版本描述">
                 <el-input v-model="form.desc" type="textarea"/>
-            </el-form-item>
-            <el-form-item label="上传代码">
-                <el-upload
-                    ref="upload"
-                    class="upload-demo"
-                    action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
-                    :limit="1"
-                    :on-exceed="handleExceed"
-                    :auto-upload="false"
-                >
-                    <template #trigger>
-                        <el-button type="primary">select file</el-button>
-                    </template>
-                    <!-- <el-button class="ml-3" type="success" @click="submitUpload"> -->
-                        <!-- upload to server -->
-                    <!-- </el-button> -->
-                    <template #tip>
-                        <div class="el-upload__tip text-red">
-                            只能上传zip格式
-                        </div>
-                    </template>
-                </el-upload>
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
@@ -47,47 +22,24 @@
 import axios from "axios"
 import  { ArrowRight } from "@element-plus/icons-vue"
 import  { ref, reactive } from "vue"
-import { genFileId } from 'element-plus'
-import type { FormRules, UploadInstance, UploadProps, UploadRawFile } from "element-plus"
+import type { FormRules} from "element-plus"
+import { addItem } from '@/api/jsonApi'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { useRoute } from 'vue-router'
 
-const upload = ref<UploadInstance>()
-
-const handleExceed: UploadProps['onExceed'] = (files) => {
-    upload.value!.clearFiles()
-    const file = files[0] as UploadRawFile
-    file.uid = genFileId()
-    upload.value!.handleStart(file)
-}
-
-const submitUpload = () => {
-    upload.value!.submit()
-}
+const route = useRoute()
 
 interface Row {
-    version: String,
-    name: String,
-    desc: String,
-    file: File | undefined
+    desc: String
 }
 
 const formRef = ref()
 // const formSize = ref('default')
 const form = reactive<Row>({
-    version: '',
-    name: '',
     desc: '',
-    file: undefined
 })
 
 const rules = reactive<FormRules<Row>>({
-    version: [
-        { required: true, message: 'Please input Activity name', trigger: 'blur' },
-        { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-    ],
-    name: [
-        { required: true, message: 'Please input Activity name', trigger: 'blur' },
-        { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-    ],
     desc: [
         { required: true, message: 'Please input Activity name', trigger: 'blur' },
         { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
@@ -95,7 +47,6 @@ const rules = reactive<FormRules<Row>>({
 })
 
 const submitForm = async (formEl: any) => {
-    console.log(formEl)
     if (!formEl) return
     await formEl.validate((valid: any, fields: any) => {
         if (valid) {
@@ -109,13 +60,41 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
     try {
-
+      const params = {
+        data: {
+          type: 'layerversions',
+          attributes: {
+            "description": form.desc,
+            "layer": route.params.layerId
+          }
+        }
+          
+      }
+      addItem('layerversions', params).then(res=>{
+        ElMessage({
+          message:  '发布版本成功',
+          type: 'success',
+        })
+        window.history.pushState(null, '', `/algorithem/layer/${route.params.layerId}`)
+      }).catch((err) => {
+        const {response:{data:{errors}}} = err
+        let msg = "发布版本失败"
+        if(errors && errors[0]) {
+          msg = errors[0]['detail']
+        }
+        ElMessage({
+          message: msg,
+          type: 'error',
+        })
+      })
     } catch (error) {
         console.log(error)
     }
 }
 
 const cancel = () => {
+  window.history.pushState(null, '', `/algorithem/env/${route.params.layerId}`)
+
   window.history.pushState(null, '',"/algorithem/layers")
 }
 

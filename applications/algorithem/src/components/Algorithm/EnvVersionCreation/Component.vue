@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/userlist' }">算法库</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">依赖库</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/env/' + $route.params.envId }">{{ $route.params.envId
       }}</el-breadcrumb-item>

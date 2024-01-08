@@ -3,21 +3,6 @@
     <div class="panel">
       <div class="mid-panel">
         <el-input v-model="search" class="search-bar" placeholder="搜索版本名称" @change="change" @input="change" :prefix-icon="Search" />
-        <!-- <div class="mid-group">
-          <div class="ver-mid">
-            <el-button type="primary" :icon="ArrowRightBold" @click="nextPage" />
-          </div>
-          <el-text size="large">{{ current }}</el-text>
-          <div class="ver-mid">
-            <el-button type="primary" :icon="ArrowLeftBold" @click="prevPage" />
-          </div>
-          <div class="ver-mid">
-            <el-button type="info" plain :disabled="isDeleteBtnDisabled" @click="remove">删除</el-button>
-          </div>
-          <div class="ver-mid">
-            <el-button type="primary" @click="create">创建版本</el-button>
-          </div>
-        </div> -->
         <div class="mid-group">
           <div class="ver-mid">
             <el-button type="text" :disabled="current + 1 >= currentmax" :icon="ArrowRightBold" @click="nextPage" />
@@ -29,26 +14,37 @@
           <div class="ver-mid">
             <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">删除</el-button>
           </div>
-          <div class="ver-mid">
-            <el-button type="primary" class="info-btn" plain  @click="create" :icon="Plus">创建版本</el-button>
-          </div>
         </div>
       </div>
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
-          <el-table-column type="selection" width="55" />
-          <el-table-column property="name" label="版本号" width="300">
+        <el-table ref="multipleTableRef" 
+          :data="tableData" 
+          style="width: 100%">
+          <!-- <el-table-column type="selection" width="55" /> -->
+          <el-table-column label=""  width="65">
             <template #default="scope">
-              <el-button link @click="rowClicked(scope.row)">{{ scope.row.version }}</el-button>
+              <el-radio 
+                :label="scope.$index"
+                v-model="radio"
+                @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
             </template>
           </el-table-column>
-          <el-table-column label="版本名称" width="300">
-            <template #default="scope">{{ scope.row.name }}</template>
+          <el-table-column label="ID" property="id"></el-table-column>
+          <el-table-column property="version" label="版本号" width="300">
+            <template #default="scope">
+              <el-button link style="text-decoration: underline; color: #606266;"  @click="rowClicked(scope.row)">{{ scope.row.version }}</el-button>
+            </template>
           </el-table-column>
+          <el-table-column label="别名" width="300">
+            <template #default="scope">
+              <div style="white-space: pre;">{{ formatterAlias(scope.row.alias) }}</div>
+            </template>
+          </el-table-column>
+          <el-table-column label="版本描述" property="description"></el-table-column>
           <el-table-column label="创建时间">
-            <template #default="scope">{{ scope.row.date }}</template>
+            <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
       </div>
@@ -59,12 +55,16 @@
 
 <script lang="ts" setup>
 import { ref } from "vue"
-import { ElTable } from 'element-plus'
+import { ElTable, ElMessage, ElMessageBox  } from 'element-plus'
 // @ts-ignore 
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Delete } from "@element-plus/icons-vue" // eslint-disable-line
+import gostore from '@/services/algorithm-store'
+import { findItem, findAll, deleteItem } from '@/api/jsonApi'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const props = defineProps({
-  layer: String
+  layerId: String
 })
 
 interface Row {
@@ -75,48 +75,124 @@ interface Row {
 
 const current = ref(0)
 const search = ref('')
+const count = ref(0)
+const step = ref(10)
 const currentmax = ref(0)
 const multipleTableRef = ref<InstanceType<typeof ElTable>>()
-const multipleSelection = ref<Row[]>([])
-const isDeleteBtnDisabled = ref<boolean>(true)
+// const multipleSelection = ref<Row[]>([])
+// const isDeleteBtnDisabled = ref<boolean>(true)
+const currentRow = ref<any>({})
+const tableData = ref<Row[]>([])
+const radio = ref<string>('')
 
-const handleSelectionChange = (val: Row[]) => {
-  multipleSelection.value = val
-  if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
-  else isDeleteBtnDisabled.value = false
+// const handleSelectionChange = (val: Row[]) => {
+//   multipleSelection.value = val
+//   if (multipleSelection.value.length === 0) isDeleteBtnDisabled.value = true
+//   else isDeleteBtnDisabled.value = false
+// }
+
+const getCurrentRow = (row) => {
+  currentRow.value = row
+}
+
+const formatterAlias = (data) => {
+  return data.join('\n')
 }
 
 const nextPage = () => {
-
+  getList(current.value + 1)
 }
 
 const prevPage = () => {
-
+  getList(current.value - 1)
 }
 
 const remove = () => {
+  ElMessageBox.confirm(
+    t(`common['确认删除']`),
+    'Warning',
+    {
+      confirmButtonText: t(`common['确认']`),
+      cancelButtonText: t(`common['取消']`),
+      type: 'warning',
+    }
+  ).then(() => {
+    const params = {
+      data: {
+        id: currentRow.value.id,
+        type: 'layerversions'
+      }
+    }
+    deleteItem('layerversions', params).then(res => {
+      ElMessage({
+        message: "删除成功",
+        type: 'success',
+      })
+      refresh()
+    })
+  })
+  .catch((err) => {
+    console.log(err)
+  })
+}
 
+const refresh = () => {
+  radio.value = ''
+  currentRow.value = {}
+  getList(0)
 }
 
 const change = () => {
-}
-
-const create = () => {
-  window.history.pushState(null, '', "/algorithem/layer/" + props.layer + "/version/creation")
+  getList(0)
 }
 
 const rowClicked = (row: Row) => {
-  window.history.pushState(null, '', "/algorithem/layer/" + props.layer + "/version/" + row.name)
+  window.history.pushState(null, '', `/algorithem/layer/${props.layerId}/version/${row.id}`)
 }
 
-
-const tableData = [
-  {
-    version: 1,
-    name: "abcde",
-    date: "2023-1-19"
+const formatter = (thistime: any, fmt: string) => {
+  if (!thistime) return '--'
+  const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+  // const isUTC = ""
+  let $this = new Date(thistime)
+  let o = {
+    'M+': $this[`get${isUTC}Month`]() + 1,
+    'd+': $this[`get${isUTC}Date`](),
+    'h+': $this[`get${isUTC}Hours`](),
+    'm+': $this[`get${isUTC}Minutes`](),
+    's+': $this[`get${isUTC}Seconds`](),
+    'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+    'S': $this[`get${isUTC}Milliseconds`]()
   }
-]
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+  }
+  for (var k in o) {
+    if (new RegExp('(' + k + ')').test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+    }
+  }
+  return fmt
+}
+
+const getList = async (page: number) => {
+  const params = {
+    offset: step.value * page,
+    limit: step.value,
+    version: search.value,
+    'filter[version][min]': 1,
+    layer: props.layerId,
+  }
+  findAll('layerversions', params).then(res => {
+    const layerversion = gostore.sync(res.data)
+    current.value = page
+    count.value = res.data.meta.count
+    currentmax.value = Math.ceil(count.value / step.value)
+    tableData.value = layerversion
+  })
+}
+
+getList(0)
 
 </script>
 

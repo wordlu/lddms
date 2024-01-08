@@ -157,6 +157,7 @@ const editorRef = ref()
 const treeData = ref([])
 
 const fileTreeNodeClick = async(node, resolve) => {
+  currentNode.value = node
   if(node.type === 'file') {
     await getEditorCode(node)
   }
@@ -164,7 +165,6 @@ const fileTreeNodeClick = async(node, resolve) => {
 
 // 模拟异步加载节点数据
 async function loadNode(node, resolve) {
-  currentNode.value = node.data
   // console.log({ node })
   // if (node.level === 0) {
   //   // 顶层节点，直接加载

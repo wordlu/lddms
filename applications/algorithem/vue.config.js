@@ -9,6 +9,7 @@ module.exports = defineConfig({
   publicPath: `/apps/algorithem`,
   lintOnSave:false,
   devServer:{
+    port: 9082,
     headers: {
       'Access-Control-Allow-Origin': '*',
     },
