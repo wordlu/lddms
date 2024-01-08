@@ -9,7 +9,6 @@
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn"
               @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
-            <!-- <el-button type="primary" class="info-btn" :icon="Upload" @click="dialogVisible = true">上传zip文件</el-button> -->
           </div>
         </div>
       </div>
@@ -17,29 +16,6 @@
     <div class=ace>
       <div ref="editorRef" class="editor"></div>
     </div>
-    <!-- <el-dialog v-model="dialogVisible" title="上传zip文件" width="30%" :before-close="handleClose">
-      <div>
-        <el-upload ref="upload" class="upload-demo" :limit="1" accept=".zip" :on-error="upError"
-          :http-request="handleUploadFile" :on-success="handleAvatarSuccess" :auto-upload="false">
-          <template #trigger>
-            <el-button type="primary" plain :icon="Upload">上传</el-button>
-          </template>
-          <template #tip>
-            <div class="el-upload__tip text-red">
-              当您上传新的 .zip 文件包时，它会覆盖现有代码
-            </div>
-          </template>
-        </el-upload>
-      </div>
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitUpload">
-            确认
-          </el-button>
-        </span>
-      </template>
-    </el-dialog> -->
   </div>
 </template>
 
@@ -61,8 +37,7 @@ const props = defineProps({     // eslint-disable-line
   height: Number,
   theme: String,
   language: String,
-  disable: Boolean,
-  zipUrl: String
+  disable: Boolean
 })
 // @ts-ignore 
 const emit = defineEmits(['onsave', 'onchange']) // eslint-disable-line
@@ -71,41 +46,6 @@ const dialogVisible = ref(false)
 let style = computed(() => {
   return "height: " + props.height + "px;"
 })
-
-const submitUpload = () => {
-  upload.value!.submit()
-}
-
-const upError = (res) => {
-  ElMessage({
-    message: '上传文件失败',
-    type: 'error',
-  })
-}
-
-const handleAvatarSuccess: UploadProps['onSuccess'] = (
-  response,
-  uploadFile
-) => {
-  dialogVisible.value = false
-}
-
-// 处理上传文件
-const handleUploadFile = async (param: any) => {
-
-  let formData = new FormData()
-  formData.append('file', param.file)
-  funcUploadCode(formData, props.zipUrl).then(res => {
-    ElMessage({
-      message: res.data.data.message,
-      type: 'success',
-    })
-  })
-}
-const handleClose = (done: () => void) => {
-  done()
-}
-
 let editorInstance: any = null
 onMounted(() => {
   // editorInstance = new PhCodeEditorHandler(editorRef.value, "dracula", "json", 1000)

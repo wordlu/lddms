@@ -33,15 +33,15 @@
         </el-descriptions-item>
       </el-descriptions>
     </div>
+    <div class="editor">
+      <Editor language="dockerfile" :content="codeContent" theme="dracula" :height="500" title="环境代码"></Editor>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
-import Versions from './Versions.vue'
-import Alias from './Alias.vue'
-import Layers from './Layers.vue'
 import Editor from "../Common/Editor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
@@ -50,53 +50,14 @@ import { useI18n } from 'vue-i18n'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
 import { findItem, patchItem } from '@/api/jsonApi'
-// import { funcUploadCode, funcPathContent } from '@/api/api'
+import { funcPathContent } from '@/api/api'
 
-// interface Row {
-//   name: '',
-//   description: '',
-//   latestversion: '',
-//   created: '',
-//   alias: ''
-// }
 const route = useRoute();
 const { t } = useI18n()
-// const data = ref<Row>({ name: '', description: '', latestversion: '', created: '', alias: '' })
 const details = ref<any>({})
+const codeContent = ref<string>('')
+const zipUrl = ref<string>('')
 const alias = ref<any>([])
-// const dialogVisible = ref<boolean>(false)
-// const activeName = ref<string>("code")
-// const versionArray = ref<any>([])
-// const zipUrl = ref<string>('')
-// const codeContent = ref<string>('')
-
-// const handleClick = (tab: TabsPaneContext, event: Event) => {
-//   console.log(tab, event)
-//   activeName.value = tab.paneName
-// }
-
-// const onsave = (res) => {
-//   const params = {
-//     "type": "edit",
-//     "content": res
-//   }
-//   funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
-//     ElMessage({
-//       message: "保存成功",
-//       type: 'success',
-//     })
-//   })
-// }
-
-// const formatterAlias = (data) => {
-//   // return data ? data.toString() : '暂无别名'
-//   return data
-// }
-
-// const handleUpdateDetail = () => {
-//   dialogVisible.value = false
-//   // TODO: update detail
-// }
 
 const handleCloseTag = (name) => {
   ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
@@ -178,54 +139,21 @@ const createAlias = () => {
   })
 }
 
-const remove = () => {
-  ElMessageBox.confirm(
-    t(`common['确认删除']`),
-    'Warning',
-    {
-      confirmButtonText: t(`common['确认']`),
-      cancelButtonText: t(`common['取消']`),
-      type: 'warning',
-    }
-  )
-    .then(() => {
-      //  删除逻辑
-      const headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "Ld-Project": window.server.client_name,
-        "Authorization": jsCookie.get('Token')
-      }
-      try {
-        // axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
-        //   headers: headers
-        // }).then((res) => {
-        //   ElMessage({
-        //     message: t(`common['删除成功']`),
-        //     type: 'success',
-        //   })
-        //   window.history.pushState(null, '', `/dmsshell/userlist`)
-        // }).catch(err => {
-        //   const { response: { data: { errorMessage } } } = err
-        //   ElMessage({
-        //     message: errorMessage ? errorMessage : t(`common['操作失败']`),
-        //     type: 'error',
-        //   })
-        // })
-      } catch (error) {
-        console.log(error)
-      }
-      //删除逻辑结束
-    })
-    .catch(() => {
-    })
-}
-
 const getDetail = async () => {
   const detailsData = await findItem('environmentversions', route.params.versionId, {})
   const data = gostore.sync(detailsData.data)
   details.value = data
   alias.value = data.alias
+  zipUrl.value = details.value.url
+  getEditorCode()
+
+}
+
+const getEditorCode = () => {
+  funcPathContent(`${zipUrl.value}Dockerfile`).then(res => {
+    codeContent.value = res.data.data.content
+    console.log(codeContent, "codeContent")
+  })
 }
 
 onMounted(() => {
