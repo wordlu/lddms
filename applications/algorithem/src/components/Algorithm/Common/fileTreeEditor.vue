@@ -6,7 +6,7 @@
           <div class="info-detail">
             <b>{{ title }}</b>
           </div>
-          <div class="info-btn-group">
+          <div class="info-btn-group" v-if="!props.hideButton">
             <el-button type="primary" class="info-btn"
               @click="$emit('onsave', editorInstance.outContent(), currentNode)">保存</el-button>
             <el-button type="primary" class="info-btn" :icon="Upload" @click="dialogVisible = true">上传zip文件</el-button>
@@ -22,13 +22,13 @@
           @node-click="fileTreeNodeClick"
           icon-class="none">
             <template  #default="{ node, data }">
-              <Folder style="width: 1em; height: 1em; margin-right: 8px" v-if="data.type==='dir'" />
-              <Document style="width: 1em; height: 1em; margin-right: 8px" v-if="data.type==='file'" />
+              <Folder style="width: 1em; height: 1em; margin-right: 8px" v-if="data.type === 'dir'" />
+              <Document style="width: 1em; height: 1em; margin-right: 8px" v-if="data.type === 'file'" />
               <span>{{ node.label }}</span>
             </template>
         </el-tree>
       </div>
-      <div class=ace>
+      <div class="ace">
         <div ref="editorRef" class="editor"></div>
       </div>
     </div>
@@ -61,7 +61,7 @@ import { Upload } from "@element-plus/icons-vue"
 import { onMounted, onBeforeUnmount, ref, computed, onUpdated, watch } from "vue"
 import type { UploadProps, UploadInstance, UploadRawFile } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import fileTree from './fileTree.vue'
+// import fileTree from './fileTree.vue'
 import PhCodeEditorHandler from '../../lib/codeeditorhandler'
 // @ts-ignore 
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Folder, Document } from "@element-plus/icons-vue" // eslint-disable-line
@@ -76,7 +76,8 @@ const props = defineProps({     // eslint-disable-line
   theme: String,
   language: String,
   disable: Boolean,
-  zipUrl: String
+  zipUrl: String,
+  hideButton: Boolean,
 })
 // @ts-ignore 
 const emit = defineEmits(['onsave', 'onchange']) // eslint-disable-line
@@ -152,7 +153,6 @@ onBeforeUnmount(() => {
 
 const editorRef = ref()
 
-
 // 初始化树数据
 const treeData = ref([])
 
@@ -163,20 +163,7 @@ const fileTreeNodeClick = async(node, resolve) => {
   }
 }
 
-// 模拟异步加载节点数据
 async function loadNode(node, resolve) {
-  // console.log({ node })
-  // if (node.level === 0) {
-  //   // 顶层节点，直接加载
-  //   const data = await fetchRootData()
-  //   resolve(data)
-  // } else {
-  //   // 子节点，延迟加载
-  //   setTimeout(async () => {
-  //     const data = await fetchChildData(node.key)
-  //     resolve(data)
-  //   }, 1000)
-  // }
   if (node.data.type === 'dir') {
     const data = await getTreeNodeData(node.data)
     resolve(data)
@@ -211,28 +198,6 @@ const getTreeNodeData = async (node) => {
     return item
   })
   return fileList
-}
-
-// 获取顶层节点数据
-async function fetchRootData() {
-  // 在这里编写获取顶层节点数据的逻辑，可以调用后端接口等方式获取数据
-  // 返回一个符合Element Plus el-tree要求的数组格式，例如：
-  return [
-    { id: 1, label: '节点1', children: [], isLeaf: false },
-    { id: 2, label: '节点2', children: [], isLeaf: false },
-    { id: 3, label: '节点3', children: [], isLeaf: false },
-  ]
-}
-
-// 获取子节点数据
-async function fetchChildData(parentKey) {
-  // 在这里编写获取子节点数据的逻辑，可以调用后端接口等方式获取数据
-  // 返回一个符合Element Plus el-tree要求的数组格式，例如：
-  return [
-    { id: parentKey + '-1', label: '子节点1', children: [], isLeaf: true },
-    { id: parentKey + '-2', label: '子节点2', children: [], isLeaf: true },
-    { id: parentKey + '-3', label: '子节点3', children: [], isLeaf: true },
-  ]
 }
 
 const getFileRootTree = () => {
@@ -298,7 +263,7 @@ watch(
     flex-direction: row;
 
     .info {
-      padding: 10px;
+      // padding: 10px;
       width: 100%;
       display: flex;
       flex-direction: row;

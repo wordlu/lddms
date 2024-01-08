@@ -15,7 +15,7 @@
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn" @click="createAlias">创建别名</el-button>
-            <el-button type="info" plain class="info-btn" @click="remove">删除</el-button>
+            <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
@@ -50,65 +50,59 @@ import { useI18n } from 'vue-i18n'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
 import { findItem, patchItem } from '@/api/jsonApi'
-import { funcUploadCode, funcPathContent } from '@/api/api'
+// import { funcUploadCode, funcPathContent } from '@/api/api'
 
-interface Row {
-  name: '',
-  description: '',
-  latestversion: '',
-  created: '',
-  alias: ''
-}
+// interface Row {
+//   name: '',
+//   description: '',
+//   latestversion: '',
+//   created: '',
+//   alias: ''
+// }
 const route = useRoute();
 const { t } = useI18n()
-const data = ref<Row>({ name: '', description: '', latestversion: '', created: '', alias: '' })
+// const data = ref<Row>({ name: '', description: '', latestversion: '', created: '', alias: '' })
 const details = ref<any>({})
 const alias = ref<any>([])
-const dialogVisible = ref<boolean>(false)
-const activeName = ref<string>("code")
-const versionArray = ref<any>([])
-const zipUrl = ref<string>('')
-const codeContent = ref<string>('')
+// const dialogVisible = ref<boolean>(false)
+// const activeName = ref<string>("code")
+// const versionArray = ref<any>([])
+// const zipUrl = ref<string>('')
+// const codeContent = ref<string>('')
 
-const handleClick = (tab: TabsPaneContext, event: Event) => {
-  console.log(tab, event)
-  activeName.value = tab.paneName
-}
+// const handleClick = (tab: TabsPaneContext, event: Event) => {
+//   console.log(tab, event)
+//   activeName.value = tab.paneName
+// }
 
-const onsave = (res) => {
-  const params = {
-    "type": "edit",
-    "content": res
-  }
-  funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
-    ElMessage({
-      message: "保存成功",
-      type: 'success',
-    })
-  })
-}
+// const onsave = (res) => {
+//   const params = {
+//     "type": "edit",
+//     "content": res
+//   }
+//   funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
+//     ElMessage({
+//       message: "保存成功",
+//       type: 'success',
+//     })
+//   })
+// }
 
-const formatterAlias = (data) => {
-  // return data ? data.toString() : '暂无别名'
-  return data
-}
+// const formatterAlias = (data) => {
+//   // return data ? data.toString() : '暂无别名'
+//   return data
+// }
 
-const handleUpdateDetail = () => {
-  dialogVisible.value = false
-  // TODO: update detail
-}
-
-onMounted(() => {
-  // TODO: query data
-  // form.name = data.value.name
-  // form.description = data.value.desc
-})
+// const handleUpdateDetail = () => {
+//   dialogVisible.value = false
+//   // TODO: update detail
+// }
 
 const handleCloseTag = (name) => {
   ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
     confirmButtonText: '确认',
     cancelButtonText: '取消',
-    callback: (action: Action) => {
+    callback: (action) => {
       const aliasArr = details.value.alias.filter(it => it !== name)
       const params = {
         data: {
@@ -228,7 +222,7 @@ const remove = () => {
 }
 
 const getDetail = async () => {
-  const detailsData = await findItem('environmentversions', route.params.versionId)
+  const detailsData = await findItem('environmentversions', route.params.versionId, {})
   const data = gostore.sync(detailsData.data)
   details.value = data
   alias.value = data.alias

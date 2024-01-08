@@ -93,7 +93,7 @@
                 </el-table-column>
                 <el-table-column property="name" label="环境名称">
                   <template #default="scope">
-                    <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
+                    <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
                   </template>
                 </el-table-column>
                 <el-table-column property="version" label="环境版本"/>
@@ -115,7 +115,8 @@ import { ArrowRight, Plus, Delete } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
 // import Alias from './Alias.vue'
-import Editor from "./fileTreeEditor.vue"
+// import Editor from "./fileTreeEditor.vue"
+import Editor from "@/components/Algorithm/Common/fileTreeEditor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
@@ -124,6 +125,7 @@ import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
 import { findItem, findAll, patchItem } from '@/api/jsonApi'
 import { funcUploadCode, funcPathContent } from '@/api/api'
+
 const route = useRoute();
 const { t } = useI18n()
 interface Row {
@@ -152,7 +154,7 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 }
 
 const rowClicked = (row: Row) => {
-  window.history.pushState(null, '', `/algorithem/env/${row.id}`)
+  // window.history.pushState(null, '', `/algorithem/env/${row.id}`)
 }
 const getCurrentRow = (row) => {
   currentRow.value = row
@@ -387,8 +389,6 @@ onMounted(() => {
     flex-direction: column;
 
     .config-area {
-     
-
       .select-form {
         display: flex;
         align-items: center;
