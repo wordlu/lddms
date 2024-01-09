@@ -68,6 +68,7 @@ const props = defineProps({
 })
 
 interface Row {
+  id: string
   version: number
   name: string
   date: string
