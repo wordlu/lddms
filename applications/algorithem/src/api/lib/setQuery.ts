@@ -42,7 +42,7 @@ function filterQuery(arg:any,value:any){
 
 function setValue(value:any,item:any){
   if(Array.isArray(value)){
-    return value[1]
+    return value.toString()
   }else{
     if(isNaN(value) && value.indexOf(',') !== -1){
       const params = value.split(',')

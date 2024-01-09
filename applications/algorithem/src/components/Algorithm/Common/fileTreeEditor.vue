@@ -104,6 +104,7 @@ const handleAvatarSuccess: UploadProps['onSuccess'] = (
   uploadFile
 ) => {
   dialogVisible.value = false
+  getFileRootTree()
 }
 
 // 处理上传文件

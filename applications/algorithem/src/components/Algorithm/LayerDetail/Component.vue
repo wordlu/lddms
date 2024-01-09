@@ -149,6 +149,7 @@ const layerversion0Data = ref({})
 const radio = ref<string>('')
 const envdata = ref([])
 const currentRow = ref<any>({})
+
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   activeName.value = tab.paneName
 }
@@ -196,7 +197,7 @@ const addEnvVersion = () => {
     refresh()
   }).catch((err) => {
     const {response:{data:{errors}}} = err
-    let msg = "添加环境成功"
+    let msg = "添加环境失败"
     if(errors && errors[0]) {
       msg = errors[0]['detail']
     }
@@ -238,7 +239,7 @@ const remove = () => {
       refresh()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = "删除环境成功"
+      let msg = "删除环境失败"
       if(errors && errors[0]) {
         msg = errors[0]['detail']
       }
@@ -289,6 +290,7 @@ const getAllEnvList = () => {
 const getVersion0Data = async () => {
   const params = {
     'filter[version]': 0,
+    layer: route.params.id,
   }
   findAll('layerversions', params).then(res => {
     const layerversion = gostore.sync(res.data)

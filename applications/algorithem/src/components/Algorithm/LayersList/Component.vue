@@ -61,8 +61,6 @@
 
 <script lang="ts" setup>
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Plus, Refresh, Delete } from "@element-plus/icons-vue"
-import jsCookie from 'js-cookie'
-import axios from "axios"
 import { ref, onMounted } from "vue"
 import { ElTable } from 'element-plus'
 import { findAll, deleteItem } from '@/api/jsonApi'
@@ -74,7 +72,7 @@ interface Row {
   id: string,
   name: string,
   cat: string,
-  env: object,
+  description: object,
   created: Date,
   modified: Date,
 }

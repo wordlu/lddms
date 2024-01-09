@@ -26,7 +26,6 @@
 </template>
 
 <script lang="ts" setup>
-import axios from "axios"
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
 import type { FormRules } from "element-plus"
