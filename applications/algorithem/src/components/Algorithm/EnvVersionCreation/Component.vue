@@ -36,27 +36,14 @@
 </template>
 
 <script lang="ts" setup>
-import axios from "axios"
-import { ArrowRight, Upload } from "@element-plus/icons-vue"
+import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive } from "vue"
-import { genFileId } from 'element-plus'
 import { addItem } from '@/api/jsonApi'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
-import type { FormRules, UploadInstance, UploadProps, UploadRawFile } from "element-plus"
+import type { FormRules } from "element-plus"
 
-const upload = ref<UploadInstance>()
 const route = useRoute()
-const handleExceed: UploadProps['onExceed'] = (files) => {
-  upload.value!.clearFiles()
-  const file = files[0] as UploadRawFile
-  file.uid = genFileId()
-  upload.value!.handleStart(file)
-}
-
-const submitUpload = () => {
-  upload.value!.submit()
-}
 
 interface Row {
   version: String,
@@ -66,7 +53,6 @@ interface Row {
 }
 
 const formRef = ref()
-// const formSize = ref('default')
 const form = reactive<Row>({
   version: '',
   name: '',
@@ -75,14 +61,6 @@ const form = reactive<Row>({
 })
 
 const rules = reactive<FormRules<Row>>({
-  version: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-  ],
-  name: [
-    { required: true, message: 'Please input Activity name', trigger: 'blur' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-  ],
   desc: [
     { required: true, message: 'Please input Activity name', trigger: 'blur' },
     { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
@@ -138,7 +116,6 @@ const creation = () => {
 const cancel = () => {
   window.history.pushState(null, '', `/algorithem/env/${route.params.envId}`)
 }
-
 </script>
 
 <style lang="scss" scoped>
@@ -147,13 +124,10 @@ const cancel = () => {
   flex-direction: column;
   justify-content: space-around;
 }
-
-
 .el-button--primary {
   background: #FF7900;
   border: none;
 }
-
 
 .el-tabs__item.is-active {
   color: #FF7900;
@@ -172,8 +146,6 @@ const cancel = () => {
     margin-top: 15px;
     flex-grow: 1;
     border: 1px solid transparent;
-    // display: flex;
-    // flex-direction: row;
   }
 }
 </style>

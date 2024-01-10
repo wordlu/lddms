@@ -158,7 +158,10 @@
           <Versions :algorithem="$route.params.id"></Versions>
         </el-tab-pane>
         <el-tab-pane label="参数" name="params">
-          <Layers ></Layers>
+          <Params 
+            :arguments="algorithmVersion0Data.arguments"
+            :algorithemversionId="algorithmVersion0Data.id"
+            :algorithemId="$route.params.id" ></Params>
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -170,7 +173,7 @@ import { ArrowRight, Plus, Delete } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
 // import Alias from './Alias.vue'
-import Layers from './Layers.vue'
+import Params from './Params.vue'
 import Editor from "@/components/Algorithm/Common/fileTreeEditor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
@@ -205,7 +208,7 @@ const activeName = ref<string>("code")
 const details = ref<any>({})
 const zipUrl = ref<string>('')
 const codeContent = ref<string>('')
-const algorithmVersion0Data = ref({})
+const algorithmVersion0Data = ref<any>({})
 const radio = ref<string>('')
 const envdata = ref<any>({})
 const layerdata = ref([])
