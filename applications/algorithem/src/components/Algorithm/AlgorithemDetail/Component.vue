@@ -154,14 +154,14 @@
             </div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="版本" name="versions">
-          <Versions :algorithem="$route.params.id"></Versions>
-        </el-tab-pane>
         <el-tab-pane label="参数" name="params">
           <Params 
             :arguments="algorithmVersion0Data.arguments"
             :algorithemversionId="algorithmVersion0Data.id"
             :algorithemId="$route.params.id" ></Params>
+        </el-tab-pane>
+        <el-tab-pane label="版本" name="versions">
+          <Versions :algorithem="$route.params.id"></Versions>
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -396,8 +396,8 @@ const remove = () => {
 const refresh = () => {
   radio.value = ''
   currentRow.value = {}
-  form1Ref.value.resetFields()
-  form2Ref.value.resetFields()
+  form1Ref.value && form1Ref.value.resetFields()
+  form2Ref.value && form2Ref.value.resetFields()
   getEnvList()
 }
 
@@ -475,7 +475,8 @@ const getEnvList = async () => {
   const data = gostore.sync(detailsData.data)
   envdata.value = data.envversion
   layerdata.value = data.layerversions
-  getLayerOptions()
+  if (envdata.value && envdata.value.id) getLayerOptions()
+  
 }
 
 onMounted(() => {
