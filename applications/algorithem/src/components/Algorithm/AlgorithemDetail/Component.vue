@@ -23,8 +23,7 @@
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
         <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
         <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="共多少版本:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="创建时间:">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item label="创建时间:">{{ formatter(details.created, "yyyy-MM-dd hh:mm:ss") }}</el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="summary">
@@ -220,6 +219,31 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 
 const rowClicked = (row: Row) => {
   // window.history.pushState(null, '', `/algorithem/env/${row.id}`)
+}
+
+const formatter = (thistime: any, fmt: string) => {
+  if (!thistime) return '--'
+  const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+  // const isUTC = ""
+  let $this = new Date(thistime)
+  let o = {
+    'M+': $this[`get${isUTC}Month`]() + 1,
+    'd+': $this[`get${isUTC}Date`](),
+    'h+': $this[`get${isUTC}Hours`](),
+    'm+': $this[`get${isUTC}Minutes`](),
+    's+': $this[`get${isUTC}Seconds`](),
+    'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+    'S': $this[`get${isUTC}Milliseconds`]()
+  }
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+  }
+  for (var k in o) {
+    if (new RegExp('(' + k + ')').test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+    }
+  }
+  return fmt
 }
 const getCurrentRow = (row) => {
   currentRow.value = row
