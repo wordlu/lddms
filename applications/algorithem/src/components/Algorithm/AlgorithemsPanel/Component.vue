@@ -1,60 +1,27 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item :to="{ path: '/algorithems' }">算法库</el-breadcrumb-item>
+            <el-breadcrumb-item>资源面板</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
-            <div class="title-panel">
-                <div class="info">
-                    <div class="info-detail">
-                        <b>算法库</b>
-                    </div>
-                    <div class="info-btn-group">
-                        <el-button type="danger" class="info-btn" @click="create">创建算法</el-button>
-                    </div>
-                </div>
-            </div>
-            <div class="summary">
+            <div class="summary" >
                 <div class="title-pane">
-                    <h2>算法库摘要</h2>
+                    <h2>算法库统计</h2>
                 </div> 
                 <div class="detail-pane">
-                    <el-col :span="6">
-                        <el-statistic title="注册算法" :value="100" />
+                    <el-col :span="8">
+                        <el-statistic class="pane-item" title="注册算法" :value="algorithemNum" />
                     </el-col>
-                    <el-col :span="6">
-                        <el-statistic :value="100" >
-                            <template #title>
-                                <div style="display: inline-flex; align-items: center">
-                                    占用空间
-                                </div>
-                            </template>
-                            <template #suffix>G</template></el-statistic>
+                    <el-col :span="8">
+                        <el-statistic class="pane-item" title="依赖个数" :value="layerNum" />
                     </el-col>
-                    <el-col :span="6">
-                        <el-statistic title="环境个数" :value="100" />
+                    <el-col :span="8">
+                        <el-statistic class="pane-item" title="环境个数" :value="envNum" />
                     </el-col>
                 </div>
             </div>
-            <div class="chart">
-                <el-card class="chart-row">
-                    <template #header>
-                    <div class="card-header">
-                        <span>Card name</span>
-                        <el-button class="button" text>Operation button</el-button>
-                    </div>
-                    </template>
-                    <div class="">TODO: // 添加一个算法库的算法分布饼图，包括：感知算法，建图算法，场景挖掘算法，KPI算法等</div>
-                </el-card>
-                <el-card class="chart-row">
-                    <template #header>
-                    <div class="card-header">
-                        <span>Card name</span>
-                        <el-button class="button" text>Operation button</el-button>
-                    </div>
-                    </template>
-                    <div class="">TODO: // 添加一个算法库算法注册的线图，展示不同类别图的注册走向</div>
-                </el-card>
+            <div class="chart" ref="chartRef">
+                <insightpage :allData="allData" />
             </div>
         </div>
     </div>
@@ -62,20 +29,74 @@
 
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
-// import axios from "axios"
-import  { ref, onMounted } from "vue"
-// import { ElTable } from 'element-plus'
+import gostore from '@/services/algorithm-store'
+import  { ref, onMounted, reactive } from "vue"
+import { findAll } from '@/api/jsonApi'
+import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 
 onMounted(() => {
-    queryAlgorithemStatistic()
+  queryAlgorithemData()
+  queryLayerData()
+  queryEnvData()
+  queryAlgorithemStatistic()
+  debugger
+  allData.initWidth = chartRef.value.offsetWidth - 24 * 4
 })
 
-const queryAlgorithemStatistic = () => {
-    try {
+const chartRef = ref()
+const algorithemNum = ref<number>(0)
+const layerNum = ref<number>(0)
+const envNum = ref<number>(0)
+const allData = reactive({
+  data: [],
+  activeContent: {
+    policyName: 'arcPie',
+    index: 1,
+    x: 'id',
+    y: 'count'
+  },
+  initHeight: 300,
+  initWidth: 600,
+  initTitle: '数据分布图',
+  needTitle: false,
+})
 
-    } catch (error) {
-        console.log(error)
-    }
+const queryAlgorithemData = () => {
+  findAll('algorithms', {limit: 1}).then((res: any) => {
+    algorithemNum.value = res.data.meta ? res.data.meta.count : 0
+  }).catch((err: any) => {
+    console.log(err, 'err')
+  })
+}
+
+const queryLayerData = () => {
+  findAll('layers', {limit: 1}).then((res: any) => {
+    layerNum.value = res.data.meta ? res.data.meta.count : 0
+  }).catch((err: any) => {
+    console.log(err, 'err')
+  })
+}
+
+const queryEnvData = () => {
+  findAll('environments', {limit: 1}).then((res: any) => {
+    envNum.value = res.data.meta ? res.data.meta.count : 0
+  }).catch((err: any) => {
+    console.log(err, 'err')
+  })
+}
+const queryAlgorithemStatistic = () => {
+  findAll('algorithmstatistics', {limit: 100}).then((res: any) => {
+    gostore.reset()
+    gostore.sync(res.data)
+    allData.data = gostore.findAll('algorithmstatistics').map(it => {
+      return {
+        id: it.id,
+        count: it.count
+      }
+    })
+  }).catch((err: any) => {
+    console.log(err, 'err')
+  })
 }
 
 const create = () => {
@@ -104,45 +125,6 @@ const create = () => {
         margin-top: 15px;
         flex-grow: 1;
         border: 1px solid transparent;
-
-        .title-panel {
-            background-color: white;
-            display: flex;
-            flex-direction: row;
-
-            .info {
-                padding: 10px;
-                width: 100%;
-                display: flex;
-                flex-direction: row;
-
-                .info-detail {
-                    display: flex;
-                    flex-direction: column;
-
-                    b {
-                        display: flex;
-                    }
-
-                    p {
-                        font-weight: 400;
-                        margin-top: 2px;
-                    }
-                }
-
-                .info-btn-group {
-                    flex-grow: 1;
-                    width: 100px;
-                    display: flex;
-                    flex-direction: row-reverse;
-
-                    .info-btn {
-                        margin: 5px;
-                    }
-                }
-
-            }
-        }
     }
 
     .summary {
@@ -156,6 +138,7 @@ const create = () => {
         .title-pane {
             display: flex;
             flex-direction: row;
+            margin-bottom: 40px;
             // background-color: lightgrey;
 
             h2 {
@@ -166,7 +149,29 @@ const create = () => {
         .detail-pane {
             display: flex;
             flex-direction: row;
-            // background-color: grey;
+            .pane-item {
+              height: 160px;
+              margin: 10px;
+              background: #f9f9fb;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              flex-direction: column;
+
+              :deep(.el-statistic__head) {
+                font-weight: 600;
+                font-size: 18px;
+                color: #5a5e72;
+                
+              }
+
+              :deep(.el-statistic__content) {
+                color: #2d2f39;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 600;
+              }
+            }
 
             .row-pane {
                 display: flex;
@@ -178,6 +183,7 @@ const create = () => {
     .chart {
         display: flex;
         flex-direction: colum;
+        margin-top: 40px;
 
         .chart-row {
             // display: flex;

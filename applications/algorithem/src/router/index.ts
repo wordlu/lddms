@@ -52,10 +52,10 @@ const router = createRouter({
               path: 'detail/:algorithemId/version/creation',
               component:AlgorithemVersionCreation
           },
-          {
-              path: 'detail/:algorithemId/alias/:aliasId',
-              component:AlgorithemAliasDetail
-          },
+          // {
+          //     path: 'detail/:algorithemId/alias/:aliasId',
+          //     component:AlgorithemAliasDetail
+          // },
           {
               path: 'detail/:algorithemId/params/creation',
               component:AlgorithemParamsCreation
@@ -76,18 +76,18 @@ const router = createRouter({
               path: 'layer/:layerId/version/:versionId',
               component:LayerVersionDetail
           },
-          {
-              path: 'layer/:layerId/alias/:aliasId',
-              component:LayerAliasDetail
-          },
+          // {
+          //     path: 'layer/:layerId/alias/:aliasId',
+          //     component:LayerAliasDetail
+          // },
           {
               path: 'layer/:layerId/version/creation',
               component:LayerVersionCreation
           },
-          {
-              path: 'layer/:layerId/alias/creation',
-              component:LayerAliasCreation
-          },
+          // {
+          //     path: 'layer/:layerId/alias/creation',
+          //     component:LayerAliasCreation
+          // },
           {
               path: 'envs',
               component:EnvList

@@ -2,11 +2,6 @@
   <div class="container">
     <div class="panel">
       <div class="mid-panel">
-        <!-- <el-input v-model="search" class="search-bar">
-                    <template #prepend>
-                        <el-button :icon="Search" />
-                    </template>
-                </el-input> -->
         <el-input v-model="search" class="search-bar" placeholder="搜索版本号" @change="change" @input="change" :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
