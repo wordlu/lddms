@@ -46,7 +46,7 @@
           </el-table-column>
           <!-- <el-table-column type="selection" width="55" /> -->
           <el-table-column property="id" label="ID" width="300" />
-          <el-table-column property="name" label="算法名" width="300">
+          <el-table-column property="name" label="算法名称" width="300">
             <template #default="scope">
               <el-button  style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
             </template>
