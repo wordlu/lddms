@@ -3,16 +3,18 @@
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">算法列表</el-breadcrumb-item>
-      <el-breadcrumb-item>{{ details ? details.name : '' }}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/detail/' + $route.params.algorithemId }">{{ $route.params.algorithemId
+      }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ details ? details.version : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b>{{ details ? details.name : '' }}</b>
+            <b>{{ details ? details.version : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createVersion">发布版本</el-button>
+            <el-button type="primary" class="info-btn" @click="createAlias">创建别名</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
@@ -21,10 +23,14 @@
     <div class="detail">
       <el-descriptions title="详细信息">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item label="版本号:">{{ details.version }}</el-descriptions-item>
         <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="共多少版本:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="创建时间:">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item label="别名:">
+          <el-tag  
+            style="margin-right: 10px" 
+            @close="handleCloseTag(item)"
+            v-for="item in alias" closable  :key="item">{{ item }}</el-tag>
+        </el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="summary">
@@ -32,6 +38,7 @@
         <el-tab-pane label="代码" name="code">
           <div class="editor">
             <Editor language="python" 
+              :hideButton="true"
               :content="codeContent"  
               :zipUrl="zipUrl"
               theme="dracula" :height="500" title="算法代码"
@@ -41,7 +48,7 @@
           <div class="config-area">
             <div class="select-form">
               <b class="title">环境</b>
-              <el-form :inline="true" 
+              <!-- <el-form :inline="true" 
                 ref="form1Ref" 
                 :model="form1" label-width="80px">
                 <el-form-item prop="env">
@@ -72,19 +79,14 @@
                   @click="addEnvVersion"
                   type="primary" 
                   class="info-btn">保存</el-button>
-                <!-- <el-button type="info" plain 
-                  class="info-btn" 
-                  :disabled="!envdata.id" 
-                  @click="removeEnv"
-                  :icon="Delete">删除</el-button> -->
-              </el-form>
+              </el-form> -->
             </div>
             <div class="list-panel">
               <el-descriptions title="">
                 <el-descriptions-item label="环境名称:">{{ envdata.name }}</el-descriptions-item>
                 <el-descriptions-item label="环境版本:">{{ envdata.version }}</el-descriptions-item>
                 <el-descriptions-item label="环境描述:">{{ envdata.description }}</el-descriptions-item>
-                <el-descriptions-item label="处理程序:">{{ algorithmVersion0Data.handler }}</el-descriptions-item>
+                <el-descriptions-item label="处理程序:">{{ algorithmVersionData.handler }}</el-descriptions-item>
               </el-descriptions>
             </div>
           </div>
@@ -92,7 +94,7 @@
           <div class="config-area" v-if="envdata.id">
             <div class="select-form">
               <b class="title">依赖层</b>
-              <el-form :inline="true" 
+              <!-- <el-form :inline="true" 
                 ref="form2Ref" 
                 :model="form2" label-width="80px">
                 <el-form-item prop="layer">
@@ -129,20 +131,20 @@
                   :disabled="!currentRow.id" 
                   @click="remove"
                   :icon="Delete">删除</el-button>
-              </el-form>
+              </el-form> -->
             </div>
             <div class="list-panel">
               <el-table ref="multipleTableRef" 
                 :data="layerdata" style="width: 100%">
                 <!-- <el-table-column type="selection" width="55" /> -->
-                <el-table-column label=""  width="65">
+                <!-- <el-table-column label=""  width="65">
                   <template #default="scope">
                     <el-radio 
                       :label="scope.$index"
                       v-model="radio"
                       @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
                   </template>
-                </el-table-column>
+                </el-table-column> -->
                 <el-table-column property="name" label="依赖名称">
                   <template #default="scope">
                     <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
@@ -156,13 +158,13 @@
         </el-tab-pane>
         <el-tab-pane label="参数" name="params">
           <Params 
-            :arguments="algorithmVersion0Data.arguments"
-            :algorithemversionId="algorithmVersion0Data.id"
+            :arguments="algorithmVersionData.arguments"
+            :algorithemversionId="algorithmVersionData.id"
             :algorithemId="$route.params.id" ></Params>
         </el-tab-pane>
-        <el-tab-pane label="版本" name="versions">
+        <!-- <el-tab-pane label="版本" name="versions">
           <Versions :algorithem="$route.params.id"></Versions>
-        </el-tab-pane>
+        </el-tab-pane> -->
       </el-tabs>
     </div>
   </div>
@@ -194,6 +196,7 @@ const form2 = reactive({
   layer: '',
   layerversion: ''
 })
+const alias = ref<any>([])
 
 
 const form1Ref = ref()
@@ -208,7 +211,7 @@ const activeName = ref<string>("code")
 const details = ref<any>({})
 const zipUrl = ref<string>('')
 const codeContent = ref<string>('')
-const algorithmVersion0Data = ref<any>({})
+const algorithmVersionData = ref<any>({})
 const radio = ref<string>('')
 const envdata = ref<any>({})
 const layerdata = ref([])
@@ -241,12 +244,94 @@ const createVersion = () => {
   window.history.pushState(null, '', "/algorithem/detail/" + route.params.id + "/version/creation")
 }
 
+// 创建别名
+const createAlias = () => {
+  ElMessageBox.prompt('请输入别名', '创建别名', {
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+    inputPattern:
+      /^(?!^\d+$).+$/,
+    inputErrorMessage: '别名不能为纯数字',
+  }).then(({ value }) => {
+    if (details.value.alias.includes(value)) {
+      ElMessage({
+        message: "当前别名已存在",
+        type: 'error',
+      })
+      return;
+    }
+    const alias = [value]
+    const aliasArr = alias.concat(details.value.alias)
+    const params = {
+      data: {
+        type: 'algorithmversions',
+        id: route.params.versionId,
+        attributes: {
+          "alias": aliasArr
+        }
+      }
+    }
+    patchItem('algorithmversions', params).then(res=>{
+      ElMessage({
+        message:  '新建别名成功',
+        type: 'success',
+      })
+      getDetail()
+    }).catch((err) => {
+      const {response:{data:{errors}}} = err
+      let msg = "新建别名失败"
+      if (errors[0] && errors[0]["code"] == 11000) {
+        msg = "当前别名已存在"
+      }
+      ElMessage({
+        message:  msg,
+        type: 'error',
+      })
+    })
+  }).catch((err) => {
+    console.log(err)
+  })
+}
+
+// 删除别名
+const handleCloseTag = (name) => {
+  ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+    callback: (action) => {
+      const aliasArr = details.value.alias.filter(it => it !== name)
+      const params = {
+        data: {
+          type: 'algorithmversions',
+          id: route.params.versionId,
+          attributes: {
+            "alias": aliasArr
+          }
+        }
+      }
+      patchItem('algorithmversions', params).then(res=>{
+        ElMessage({
+          message:  '删除别名成功',
+          type: 'success',
+        })
+        getDetail()
+      }).catch((err) => {
+        let msg = "删除别名失败"
+        ElMessage({
+          message:  msg,
+          type: 'error',
+        })
+      })
+    },
+  })
+}
+
 // 添加环境
 const addEnvVersion = () => {
   const params = {
     data: {
       type: 'algorithmversions',
-      id: algorithmVersion0Data.value.id,
+      id: algorithmVersionData.value.id,
       attributes: {
         "envversion": form1.envversion
       }
@@ -287,7 +372,7 @@ const removeEnv = () => {
     const params = {
       data: {
         type: 'algorithmversions',
-        id: algorithmVersion0Data.value.id,
+        id: algorithmVersionData.value.id,
         attributes: {
           "envversion": ''
         }
@@ -321,7 +406,7 @@ const addLayerVersion = () => {
   const params = {
     data: {
       type: 'algorithmversions',
-      id: algorithmVersion0Data.value.id,
+      id: algorithmVersionData.value.id,
       attributes: {
         "layerversions": Array.from(new Set(ids.concat([form2.layerversion])))
       }
@@ -363,7 +448,7 @@ const remove = () => {
     const params = {
       data: {
         type: 'algorithmversions',
-        id: algorithmVersion0Data.value.id,
+        id: algorithmVersionData.value.id,
         attributes: {
           "layerversions": ids
         }
@@ -415,15 +500,16 @@ const selectLayerOptions = (id:string) => {
 
 // 查询详情
 const getDetail = async () => {
-  const detailsData = await findItem('algorithms', route.params.id, {})
+  const detailsData = await findItem('algorithmversions', route.params.versionId, {})
   const data = gostore.sync(detailsData.data)
   details.value = data
+  alias.value = data.alias
   // 获取环境下拉
-  getAllEnvList()
+  // getAllEnvList()
   // 获取依赖层下拉
-  getAllLayerList()
+  // getAllLayerList()
   // 获取version=0版本数据
-  getVersion0Data()
+  getVersionData()
 }
 
 const getAllEnvList = () => {
@@ -456,22 +542,22 @@ const getAllLayerList = () => {
   })
 }
 
-const getVersion0Data = async () => {
-  const params = {
-    'filter[version]': 0,
-    algorithm: route.params.id,
-  }
-  findAll('algorithmversions', params).then(res => {
+const getVersionData = async () => {
+  // const params = {
+  //   'filter[version]': 0,
+  //   algorithm: route.params.id,
+  // }
+  findItem('algorithmversions', route.params.versionId, {}).then(res => {
     const layerversion = gostore.sync(res.data)
-    algorithmVersion0Data.value = layerversion[0]
-    zipUrl.value = algorithmVersion0Data.value.url
+    algorithmVersionData.value = layerversion
+    zipUrl.value = algorithmVersionData.value.url
     // 获取0版本的环境
     getEnvList()
   })
 }
 
 const getEnvList = async () => {
-  const detailsData = await findItem('algorithmversions', algorithmVersion0Data.value.id, {include: ['envversion,layerversions']})
+  const detailsData = await findItem('algorithmversions', algorithmVersionData.value.id, {include: ['envversion,layerversions']})
   const data = gostore.sync(detailsData.data)
   envdata.value = data.envversion
   layerdata.value = data.layerversions

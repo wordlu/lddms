@@ -4,7 +4,7 @@
       <div class="mid-panel">
         <div class="mid-group">
           <div class="ver-mid">
-            <el-button type="primary" class="info-btn save-btn" @click="submitForm(ruleFormRef)">编辑</el-button>
+            <!-- <el-button type="primary" class="info-btn save-btn" @click="submitForm(ruleFormRef)">编辑</el-button> -->
           </div>
         </div>
       </div>
