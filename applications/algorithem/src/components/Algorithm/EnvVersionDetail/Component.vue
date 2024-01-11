@@ -97,7 +97,7 @@ const createAlias = () => {
     cancelButtonText: '取消',
     inputPattern:
       /^(?!^\d+$).+$/,
-    inputErrorMessage: '别名不能为纯数字',
+    inputErrorMessage: '别名必填且不能为纯数字',
   }).then(({ value }) => {
     if (details.value.alias.includes(value)) {
       ElMessage({

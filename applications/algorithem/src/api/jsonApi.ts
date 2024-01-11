@@ -12,6 +12,17 @@ export function findAll(module:string,data:any) {
   })
 }
 
+export function findAllSpace(module:string,data:any) {
+  const url = setQuery(module,data)
+  return request({
+    url: `http://dms${window.server.domain}/api/shell/models/${url}`,
+    method: 'get',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    }
+  })
+}
+
 export function findItem(module:string,id:number,data:any) {
   const urlstr = `/${module}/${id}`
   const url = setQuery(urlstr, data)

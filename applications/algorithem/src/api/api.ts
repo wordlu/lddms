@@ -5,6 +5,19 @@ declare global {
   interface Window { server: any; }
 }
 
+//发布算法
+export function funcReleaseToSpace(data:any) {
+  return request({
+    url: `http://dms${window.server.domain}/api/func-release-to-space`,
+    method: 'post',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    },
+    data
+  })
+}
+
+
 export function funcGovernanceTask(data:any) {
   return request({
     url: `http://dms${window.server.domain}/api/func-governance-task`,
