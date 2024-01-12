@@ -8,7 +8,7 @@
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn"
-              @click="$emit('onsave', editorInstance.outContent())">保存</el-button>
+              @click="$emit('onsave', editorInstance.outContent())">{{$t(`common['保存']`)}}</el-button>
           </div>
         </div>
       </div>
@@ -29,7 +29,9 @@ import { genFileId } from 'element-plus'
 import PhCodeEditorHandler from '../../lib/codeeditorhandler'
 // @ts-ignore 
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold } from "@element-plus/icons-vue" // eslint-disable-line
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 // @ts-ignore 
 const props = defineProps({     // eslint-disable-line
   title: String,

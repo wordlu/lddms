@@ -1,19 +1,19 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">算法列表</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{$t(`algorithm['算法库']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">{{$t(`algorithm['算法列表']`)}}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/detail/' + $route.params.algorithemId }">{{
         $route.params.algorithemId }}</el-breadcrumb-item>
-      <el-breadcrumb-item>创建版本</el-breadcrumb-item>
+      <el-breadcrumb-item>{{$t(`algorithm['创建版本']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="版本描述">
+      <el-form-item :label="$t(`algorithm['版本描述']`)">
         <el-input v-model="form.desc" type="textarea" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
-        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submitForm(formRef)">{{$t(`common['确认']`)}}</el-button>
+        <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -26,7 +26,9 @@ import { addItem } from '@/api/jsonApi'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import type { FormRules } from "element-plus"
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const route = useRoute()
 interface Row {
   version: String,
@@ -76,15 +78,16 @@ const creation = () => {
     }
     addItem('algorithmversions', params).then(res=>{
       ElMessage({
-        message:  '发布版本成功',
+        message: t(`algorithm['发布版本成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', `/algorithem/detail/${route.params.algorithemId}`)
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = "发布版本失败"
+      let msg = t(`algorithm['发布版本失败']`)
       if(errors && errors[0]) {
-        msg = errors[0]['detail']
+        const errmsg = errors[0]['detail']
+        msg =  t(`algorithem[${errmsg}]`)
       }
       ElMessage({
         message: msg,

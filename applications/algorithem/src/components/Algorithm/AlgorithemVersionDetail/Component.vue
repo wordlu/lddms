@@ -1,8 +1,8 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">算法列表</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{$t(`algorithm['算法库']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">{{$t(`algorithm['算法列表']`)}}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/detail/' + $route.params.algorithemId }">{{ $route.params.algorithemId
       }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ details ? details.version : '' }}</el-breadcrumb-item>
@@ -14,19 +14,19 @@
             <b>{{ details ? details.version : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createAlias">创建别名</el-button>
-            <el-button type="primary" class="info-btn" @click="publish">发布算法</el-button>
+            <el-button type="primary" class="info-btn" @click="createAlias">{{$t(`algorithm['创建别名']`)}}</el-button>
+            <el-button type="primary" class="info-btn" @click="publish">{{$t(`algorithm['发布算法']`)}}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <el-descriptions title="详细信息">
+      <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item label="版本号:">{{ details.version }}</el-descriptions-item>
-        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="别名:">
+        <el-descriptions-item :label="$t(`algorithm['版本号']`)">{{ details.version }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['别名']`)">
           <el-tag  
             style="margin-right: 10px" 
             @close="handleCloseTag(item)"
@@ -36,48 +36,48 @@
     </div>
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
-        <el-tab-pane label="代码" name="code">
+        <el-tab-pane :label="$t(`algorithm['代码']`)" name="code">
           <div class="editor">
             <Editor language="python" 
               :hideButton="true"
               :content="codeContent"  
               :zipUrl="zipUrl"
-              theme="dracula" :height="500" title="算法代码"></Editor>
+              theme="dracula" :height="500" :title="$t(`algorithm['算法代码']`)"></Editor>
           </div>
           <el-divider></el-divider>
           <div class="config-area">
             <div class="select-form">
-              <b class="title">环境</b>
+              <b class="title">{{ $t(`algorithm['环境']`) }}</b>
             </div>
             <div class="list-panel">
               <el-descriptions title="">
-                <el-descriptions-item label="环境名称:">{{ envdata.name }}</el-descriptions-item>
-                <el-descriptions-item label="环境版本:">{{ envdata.version }}</el-descriptions-item>
-                <el-descriptions-item label="环境描述:">{{ envdata.description }}</el-descriptions-item>
-                <el-descriptions-item label="处理程序:">{{ details.handler }}</el-descriptions-item>
+                <el-descriptions-item :label="$t(`algorithm['环境名称']`)">{{ envdata.name }}</el-descriptions-item>
+                <el-descriptions-item :label="$t(`algorithm['环境版本']`)">{{ envdata.version }}</el-descriptions-item>
+                <el-descriptions-item :label="$t(`algorithm['环境描述']`)">{{ envdata.description }}</el-descriptions-item>
+                <el-descriptions-item :label="$t(`algorithm['处理程序']`)">{{ details.handler }}</el-descriptions-item>
               </el-descriptions>
             </div>
           </div>
           <el-divider v-if="envdata.id"></el-divider>
           <div class="config-area" v-if="envdata.id">
             <div class="select-form">
-              <b class="title">依赖层</b>
+              <b class="title">{{ $t(`algorithm['依赖层']`) }}</b>
             </div>
             <div class="list-panel">
               <el-table ref="multipleTableRef" 
                 :data="layerdata" style="width: 100%">
-                <el-table-column property="name" label="依赖名称">
+                <el-table-column property="name" :label="$t(`algorithm['依赖名称']`)">
                   <template #default="scope">
                     <el-button link>{{ scope.row.name }}</el-button>
                   </template>
                 </el-table-column>
-                <el-table-column property="version" label="依赖版本"/>
-                <el-table-column property="description" label="依赖描述" />
+                <el-table-column property="version" :label="$t(`algorithm['依赖版本']`)"/>
+                <el-table-column property="description" :label="$t(`algorithm['依赖描述']`)" />
               </el-table>
             </div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="参数" name="params">
+        <el-tab-pane :label="$t(`algorithm['参数']`)" name="params">
           <Params 
             :arguments="details.arguments"
             :algorithemversionId="details.id"
@@ -88,7 +88,7 @@
 
     <el-dialog
       v-model="dialogVisible"
-      title="发布算法"
+      :title="$t(`algorithm['发布算法']`)"
       class="publish_algo"
       width="30%"
       :before-close="handleClose"
@@ -97,10 +97,10 @@
           ref="form1Ref" 
           :rules="rules"
           :model="form1" label-width="120px">
-          <el-form-item label="请选择空间" prop="space">
+          <el-form-item :label="$t(`algorithm['请选择空间']`)" prop="space">
             <el-select
               v-model="form1.space" 
-              placeholder="请选择">
+              :placeholder="$t(`algorithm['请选择空间']`)">
               <el-option
                 v-for="item in spacesList"
                 :key="item.id"
@@ -112,9 +112,9 @@
         </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="handleClose">取消</el-button>
+          <el-button @click="handleClose">{{ $t(`common['取消']`) }}</el-button>
           <el-button type="primary" @click="publishAlgoSubmit(form1Ref)">
-            确认
+            {{ $t(`common['确认']`) }}
           </el-button>
         </span>
       </template>
@@ -151,7 +151,7 @@ const alias = ref<any>([])
 
 const rules = reactive<FormRules<Row>>({
     space: [
-        { required: true, message: '请选择空间', trigger: 'blur' },
+        { required: true, message: t(`algorithm['请选择空间']`), trigger: 'blur' },
     ],
 })
 const form1Ref = ref()
@@ -184,15 +184,16 @@ const publishAlgoSubmit = (formEl) => {
       }
       funcReleaseToSpace(params).then(res => {
         ElMessage({
-          message:  '发布算法成功',
+          message: t(`algorithm['发布算法成功']`),
           type: 'success',
         })
         handleClose()
       }).catch(err => {
         const {response:{data:{errors}}} = err
-        let msg = "发布算法失败"
+        let msg = t(`algorithm['发布算法失败']`)
         if(errors && errors[0]) {
-          msg = errors[0]['detail']
+          const errmsg = errors[0]['detail']
+          msg =  t(`algorithem[${errmsg}]`)
         }
         ElMessage({
           message: msg,
@@ -213,16 +214,16 @@ const publish = () => {
 
 // 创建别名
 const createAlias = () => {
-  ElMessageBox.prompt('请输入别名', '创建别名', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  ElMessageBox.prompt(t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
     inputPattern:
       /^(?!^\d+$).+$/,
-    inputErrorMessage: '别名必填且不能为纯数字',
+    inputErrorMessage: t(`algorithm['别名必填且不能为纯数字']`),
   }).then(({ value }) => {
     if (details.value.alias.includes(value)) {
       ElMessage({
-        message: "当前别名已存在",
+        message: t(`algorithm["当前别名已存在"]`),
         type: 'error',
       })
       return;
@@ -240,15 +241,15 @@ const createAlias = () => {
     }
     patchItem('algorithmversions', params).then(res=>{
       ElMessage({
-        message:  '新建别名成功',
+        message: t(`algorithm['新建别名成功']`),
         type: 'success',
       })
       getDetail()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = "新建别名失败"
+      let msg = t(`algorithm["新建别名失败"]`)
       if (errors[0] && errors[0]["code"] == 11000) {
-        msg = "当前别名已存在"
+        msg = t(`algorithm["当前别名已存在"]`)
       }
       ElMessage({
         message:  msg,
@@ -262,9 +263,9 @@ const createAlias = () => {
 
 // 删除别名
 const handleCloseTag = (name) => {
-  ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  ElMessageBox.alert(`${t(`algorithm["确认删除别名"]`)} ${name} ？`, t(`algorithm['删除别名']`), {
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
     callback: (action) => {
       const aliasArr = details.value.alias.filter(it => it !== name)
       const params = {
@@ -278,12 +279,12 @@ const handleCloseTag = (name) => {
       }
       patchItem('algorithmversions', params).then(res=>{
         ElMessage({
-          message:  '删除别名成功',
+          message: t(`algorithm['删除别名成功']`),
           type: 'success',
         })
         getDetail()
       }).catch((err) => {
-        let msg = "删除别名失败"
+        let msg = t(`algorithm["删除别名失败"]`)
         ElMessage({
           message:  msg,
           type: 'error',

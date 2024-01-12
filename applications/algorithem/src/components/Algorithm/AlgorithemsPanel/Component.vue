@@ -1,22 +1,22 @@
 <template>
     <div class="container">
         <el-breadcrumb :separator-icon="ArrowRight">
-            <el-breadcrumb-item>资源面板</el-breadcrumb-item>
+            <el-breadcrumb-item>{{ $t('algorithm["资源面板"]') }}</el-breadcrumb-item>
         </el-breadcrumb>
         <div class="panel">
             <div class="summary" >
                 <div class="title-pane">
-                    <h2>算法库统计</h2>
+                    <h2>{{ $t('algorithm["算法库统计"]') }}</h2>
                 </div> 
                 <div class="detail-pane">
                     <el-col :span="8">
-                        <el-statistic class="pane-item" title="注册算法" :value="algorithemNum" />
+                        <el-statistic class="pane-item" :title="$t(`algorithm['注册算法']`)" :value="algorithemNum" />
                     </el-col>
                     <el-col :span="8">
-                        <el-statistic class="pane-item" title="依赖个数" :value="layerNum" />
+                        <el-statistic class="pane-item" :title="$t(`algorithm['依赖个数']`)" :value="layerNum" />
                     </el-col>
                     <el-col :span="8">
-                        <el-statistic class="pane-item" title="环境个数" :value="envNum" />
+                        <el-statistic class="pane-item" :title="$t(`algorithm['环境个数']`)" :value="envNum" />
                     </el-col>
                 </div>
             </div>
@@ -33,6 +33,7 @@ import gostore from '@/services/algorithm-store'
 import  { ref, onMounted, reactive } from "vue"
 import { findAll } from '@/api/jsonApi'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import { useI18n } from 'vue-i18n'
 
 onMounted(() => {
   queryAlgorithemData()
@@ -42,7 +43,7 @@ onMounted(() => {
   debugger
   allData.initWidth = chartRef.value.offsetWidth - 24 * 4
 })
-
+const { t } = useI18n()
 const chartRef = ref()
 const algorithemNum = ref<number>(0)
 const layerNum = ref<number>(0)
@@ -57,8 +58,8 @@ const allData = reactive({
   },
   initHeight: 300,
   initWidth: 600,
-  initTitle: '数据分布图',
-  needTitle: false,
+  initTitle: t('algorithm["算法类型分布图"]'),
+  needTitle: true,
 })
 
 const queryAlgorithemData = () => {
@@ -130,7 +131,7 @@ const create = () => {
     .summary {
         margin-top: 15px;
         // padding: 15px;
-        padding: 0 30px;
+        padding: 0 10px;
         border: 1px solid transparent;
         display: flex;
         flex-direction: column;
@@ -183,7 +184,8 @@ const create = () => {
     .chart {
         display: flex;
         flex-direction: colum;
-        margin-top: 40px;
+        // margin-top: 40px;
+        padding: 20px;
 
         .chart-row {
             // display: flex;

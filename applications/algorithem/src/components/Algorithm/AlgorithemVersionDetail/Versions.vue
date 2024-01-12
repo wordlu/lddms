@@ -2,7 +2,7 @@
   <div class="container">
     <div class="panel">
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索版本名称" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`algorithm['搜索版本名称']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
@@ -14,7 +14,7 @@
           </div>
           <div class="ver-mid">
             <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove"
-              :icon="Delete">删除</el-button>
+              :icon="Delete">{{ $t(`common['删除']`) }}</el-button>
           </div>
         </div>
       </div>
@@ -31,18 +31,18 @@
             </template>
           </el-table-column>
           <el-table-column label="ID" property="id"></el-table-column>
-          <el-table-column property="name" label="版本号" width="300">
+          <el-table-column property="name" :label="$t(`algorithm['版本号']`)" width="300">
             <template #default="scope">
               <el-button link style="text-decoration: underline; color: #606266;"  @click="rowClicked(scope.row)">{{ scope.row.version }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column label="别名" width="300">
+          <el-table-column :label="$t(`algorithm['别名']`)" width="300">
             <template #default="scope">
               <div style="white-space: pre;">{{ formatterAlias(scope.row.alias) }}</div>
             </template>
           </el-table-column>
-          <el-table-column label="版本描述" property="description"></el-table-column>
-          <el-table-column label="创建时间">
+          <el-table-column :label="$t(`algorithm['版本描述']`)" property="description"></el-table-column>
+          <el-table-column :label="$t(`algorithm['创建时间']`)">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
@@ -126,7 +126,7 @@ const remove = () => {
     }
     deleteItem('algorithmversions', params).then(res => {
       ElMessage({
-        message: "删除成功",
+        message: t(`common["删除成功"]`),
         type: 'success',
       })
       refresh()

@@ -15,66 +15,66 @@
           <br>
           <div class="script-input script-params">
             <div class="script-params-title">
-              <span><span style="color: #F56C6C;">*</span>输入参数</span>
+              <span><span style="color: #F56C6C;">*</span>{{$t(`algorithm['输入参数']`)}}</span>
               <el-button type="primary" plain  :icon="Plus" @click="addScriptInput"></el-button>
             </div>
             <div class="script-params-body">
               <el-form-item v-for="(item, index) in ruleForm.inputs" :key="index"
-                :label="`输入参数 ${index + 1}`">
+                :label="`${$t(`algorithm['输入参数']`)} ${index+1}`">
                 <div class="script-params-body-item">
                   <el-input v-model.trim="ruleForm.inputs[index]"></el-input>
                   <el-button type="danger" :icon="Delete"  @click="deleteScriptInput(index)"
                     style="margin-left: 8px;" plain></el-button>
                 </div>
                 <div class="scriptMessage" style="color: #F56C6C;font-size: 12px;" v-if="scriptRulesInput(item, index)">
-                  名称仅支持大小写字母、数字及下划线(首位为字母)
+                  {{ $t(`algorithm['名称仅支持大小写字母数字及下划线首位为字母']`) }}
                 </div>
               </el-form-item>
             </div>
           </div>
           <div class="script-output script-params">
             <div class="script-params-title">
-              <span><span style="color: #F56C6C;">*</span> 输出参数</span> 
+              <span><span style="color: #F56C6C;">*</span>{{$t(`algorithm['输出参数']`)}}</span> 
               <el-button type="primary" plain  :icon="Plus" @click="addScriptOutput"></el-button>
             </div>
             <div class="script-params-body">
-              <el-form-item v-for="(item,index) in ruleForm.outputs" :key="index" :label="`输出参数 ${index+1}`">
+              <el-form-item v-for="(item,index) in ruleForm.outputs" :key="index" :label="`${$t(`algorithm['输出参数']`)} ${index+1}`">
                 <div class="script-params-body-item">
                   <el-input v-model.trim="ruleForm.outputs[index]"></el-input>
                   <el-button type="danger" :icon="Delete"  @click="deleteScriptOutput(index)" style="margin-left: 8px;" plain></el-button>
                 </div>
                 <div class="scriptMessage" style="color: #F56C6C;font-size: 12px;" v-if="scriptRulesOutput(item,index)">
-                  名称仅支持大小写字母、数组及下划线(首位为字母)
+                  {{ $t(`algorithm['名称仅支持大小写字母数字及下划线首位为字母']`) }}
                 </div>
               </el-form-item>
             </div>
           </div>
           <div class="script-ego script-params">
             <div class="script-params-title">
-              <span>算法自身参数 <i style="color: #F56C6C;">非必填</i></span>
+              <span>{{ $t(`algorithm['算法自身参数']`) }} <i style="color: #F56C6C;">{{ $t(`algorithm['非必填']`) }}</i></span>
               <el-button type="primary" plain :icon="Plus"  @click="addScriptegoParam"></el-button>
             </div>
             <div class="script-params-body">
               <div v-for="(item,index) in ruleForm.parameter" :key="index" style="margin-bottom: 4px;">
                 <div style="margin-bottom: 4px;display: flex;justify-content: space-between;">
-                  参数 {{ index + 1 }} : <el-button type="danger" :icon="Delete"  @click="deleteScriptegoParam(index)" style="margin-left: 8px;" plain></el-button>
+                  {{ $t(`algorithm['参数']`) }} {{ index + 1 }} : <el-button type="danger" :icon="Delete"  @click="deleteScriptegoParam(index)" style="margin-left: 8px;" plain></el-button>
                 </div>
                 <div class="script-ego-params">
-                  <el-input v-model.trim="item.title" :placeholder="`参数 ${index+1} 中文名称`" style="margin-right: 4px;"></el-input>
-                  <el-input v-model.trim="item.key" :placeholder="`参数 ${index+1} 英文名称`" style="margin-right: 4px;"></el-input>
-                  <el-input v-model.trim="item.value" :placeholder="`参数 ${index+1} 值`"></el-input>
+                  <el-input v-model.trim="item.title" :placeholder="`${$t(`algorithm['参数']`)} ${index+1} ${$t(`algorithm['中文名称']`)}`" style="margin-right: 4px;"></el-input>
+                  <el-input v-model.trim="item.key" :placeholder="`${$t(`algorithm['参数']`)} ${index+1} ${$t(`algorithm['英文名称']`)}`" style="margin-right: 4px;"></el-input>
+                  <el-input v-model.trim="item.value" :placeholder="`${$t(`algorithm['参数']`)} ${index+1} ${$t(`algorithm['值']`)}`"></el-input>
                 </div>
-                <el-input type="textarea" v-model="item.comment" :placeholder="`参数 ${index+1}描述`"></el-input>
+                <el-input type="textarea" v-model="item.comment" :placeholder="`${$t(`algorithm['参数']`)} ${index+1} ${$t(`algorithm['描述']`)}`"></el-input>
                 <div class="egoMessage" style="color: #F56C6C;font-size: 12px;" v-if="scriptRulesEgo(item,index)">
-                  英文名称仅支持大小写字母、数组及下划线(首位为字母)
+                  {{ $t(`algorithm['名称仅支持大小写字母数字及下划线首位为字母']`) }}
                 </div>
               </div>
             </div>
           </div>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="submitForm(ruleFormRef)">确认</el-button>
-          <el-button @click="cancel">取消</el-button>
+          <el-button type="primary" @click="submitForm(ruleFormRef)">{{ $t(`common['确认']`) }}</el-button>
+          <el-button @click="cancel">{{ $t(`common['取消']`) }}</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -88,7 +88,9 @@ import { ElTable, ElMessage} from 'element-plus'
 import { Plus, Delete } from "@element-plus/icons-vue" // eslint-disable-line
 import { patchItem, findAll, findItem  } from '@/api/jsonApi'
 import gostore from '@/services/algorithm-store'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const props = defineProps({
   algorithemversionId: String,
   algorithemId: String
@@ -121,11 +123,6 @@ const addScriptInput = () =>{
 }
 
 const getVersion0Data = async () => {
-  // debugger
-  // const params = {
-  //   'filter[version]': 0,
-  //   algorithm: props.algorithemId,
-  // }
   findItem('algorithmversions', props.algorithemversionId, {}).then(res => {
     const layerversion = gostore.sync(res.data)
     algorithmVersion0Data.value = layerversion
@@ -144,7 +141,7 @@ const setArguments = (data) => {
 const deleteScriptInput = (index) =>{
   if(ruleForm.inputs.length == 1){
     ElMessage({
-      message: "最少填写一个输入参数",
+      message: t(`algorithm['最少填写一个输入参数']`),
       type: 'warning',
     })
   }else{
@@ -168,7 +165,7 @@ const addScriptOutput = () => {
 const deleteScriptOutput = (index) => {
   if(ruleForm.outputs.length == 1){
     ElMessage({
-      message: "最少填写一个输出参数",
+      message: t(`algorithm['最少填写一个输出参数']`),
       type: 'warning',
     })
   }else{
@@ -226,7 +223,7 @@ const creation = () => {
     // 检查输入参数是否填写
     if(ruleFormData.inputs.length == 1 && ruleFormData.inputs[0] == ''){
       ElMessage({
-        message: "最少填写一个输入参数",
+        message: t(`algorithm['最少填写一个输入参数']`),
         type: 'warning',
       })
       return;
@@ -234,7 +231,7 @@ const creation = () => {
     for(let i=0;i<ruleFormData.inputs.length;i++){
       if(ruleFormData.inputs[i] == ''){
         ElMessage({
-          message: "请完善输入参数",
+          message: t(`algorithm['请完善输入参数']`),
           type: 'warning',
         })
         return;
@@ -243,7 +240,7 @@ const creation = () => {
 
       if(rule){
         ElMessage({
-          message:  `输入参数 ${i+1} 命名规范有误`,
+          message:  `${t(`algorithm['输入参数']`)} ${i+1} ${t(`algorithm['命名规范有误']`)}`,
           type: 'warning',
         })
         return;
@@ -253,7 +250,7 @@ const creation = () => {
     // 检查输出参数是否填写
     if(ruleFormData.outputs.length == 1 && ruleFormData.outputs[0] == ''){
       ElMessage({
-        message: "最少填写一个输出参数",
+        message: t(`algorithm['最少填写一个输出参数']`),
         type: 'warning',
       })
       return;
@@ -261,7 +258,7 @@ const creation = () => {
     for(let i=0;i<ruleFormData.outputs.length;i++){
       if(ruleFormData.outputs[i] == ''){
         ElMessage({
-          message: "请完善输出参数",
+          message: t(`algorithm['请完善输出参数']`),
           type: 'warning',
         })
         return;
@@ -271,7 +268,7 @@ const creation = () => {
 
       if(rule){
         ElMessage({
-          message:  `输出参数 ${i+1} 命名规范有误`,
+          message:  `${t(`algorithm['输出参数']`)} ${i+1} ${t(`algorithm['命名规范有误']`)}`,
           type: 'warning',
         })
         return;
@@ -292,14 +289,14 @@ const creation = () => {
           let rule = scriptRulesEgo('',i)
           if(rule){
             ElMessage({
-              message: `自身参数 ${i+1} 英文命名规范有误`,
+              message: `${t(`algorithm['自身参数']`)} ${i+1} ${t(`algorithm['英文命名规范有误']`)}`,
               type: 'warning',
             })
             return;
           }
       }else{
         ElMessage({
-          message: '请完善自身参数' + (i+1),
+          message: t(`algorithm['请完善自身参数']`) + (i+1),
           type: 'warning',
         })
         return;
@@ -323,13 +320,13 @@ const creation = () => {
     }
     patchItem('algorithmversions', params).then(res => {
       ElMessage({
-        message: '创建成功',
+        message: t(`algorithm['创建成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', `/algorithem/detail/${props.algorithemId}`)
     }).catch(err => {
       ElMessage({
-        message: '创建失败',
+        message: t(`algorithm['创建失败']`),
         type: 'success',
       })
     })
@@ -338,14 +335,10 @@ const creation = () => {
   }
 }
 
+const cancel = () => {
+  window.history.pushState(null, '', `/algorithem/detail/${props.algorithemId}`)
+}
 
-// watch(
-//   () => props.algorithemId,
-//   (newVal, oldVal) => {
-//     debugger
-//     getVersion0Data()
-//   }
-// )
 getVersion0Data()
 </script>
 

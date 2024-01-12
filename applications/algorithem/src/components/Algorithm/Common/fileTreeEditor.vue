@@ -8,8 +8,8 @@
           </div>
           <div class="info-btn-group" v-if="!props.hideButton">
             <el-button type="primary" class="info-btn"
-              @click="$emit('onsave', editorInstance.outContent(), currentNode)">保存</el-button>
-            <el-button type="primary" class="info-btn" :icon="Upload" @click="dialogVisible = true">上传zip文件</el-button>
+              @click="$emit('onsave', editorInstance.outContent(), currentNode)">{{$t(`common['保存']`)}}</el-button>
+            <el-button type="primary" class="info-btn" :icon="Upload" @click="dialogVisible = true">{{$t(`algorithm['上传zip文件']`)}}</el-button>
           </div>
         </div>
       </div>
@@ -32,7 +32,7 @@
         <div ref="editorRef" class="editor"></div>
       </div>
     </div>
-    <el-dialog v-model="dialogVisible" title="上传zip文件" width="30%" :before-close="handleClose">
+    <el-dialog v-model="dialogVisible" :title="$t(`algorithm['上传zip文件']`)" width="30%" :before-close="handleClose">
       <div>
         <el-upload ref="upload" class="upload-demo" :limit="1" accept=".zip" :on-error="upError"
           :http-request="handleUploadFile" :on-success="handleAvatarSuccess" :auto-upload="false">
@@ -41,15 +41,15 @@
           </template>
           <template #tip>
             <div class="el-upload__tip text-red">
-              当您上传新的 .zip 文件包时，它会覆盖现有代码
+              {{ $t(`algorithm['当您上传新的.zip文件包时,它会覆盖现有代码']`) }}
             </div>
           </template>
         </el-upload>
       </div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitUpload">确认</el-button>
+          <el-button @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+          <el-button type="primary" @click="submitUpload">{{$t(`common['确认']`)}}</el-button>
         </span>
       </template>
     </el-dialog>
@@ -67,7 +67,9 @@ import PhCodeEditorHandler from '../../lib/codeeditorhandler'
 import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Folder, Document } from "@element-plus/icons-vue" // eslint-disable-line
 import { ElTree } from 'element-plus'
 import { funcUploadCode, funcPathContent } from '@/api/api'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 // @ts-ignore 
 const props = defineProps({     // eslint-disable-line
   title: String,
@@ -94,7 +96,7 @@ const submitUpload = () => {
 
 const upError = (res) => {
   ElMessage({
-    message: '上传文件失败',
+    message: t(`algorithm['上传文件失败']`),
     type: 'error',
   })
 }

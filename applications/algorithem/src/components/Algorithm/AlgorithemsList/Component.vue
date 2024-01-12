@@ -1,25 +1,25 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item>算法列表</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }"> {{ $t('algorithm["算法库"]') }} </el-breadcrumb-item>
+      <el-breadcrumb-item>{{  $t('algorithm["算法列表"]') }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">算法库<span class="count">({{ count }})</span></b>
+            <b class="title">{{ $t('algorithm["算法库"]') }}<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建算法</el-button>
-            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove" :icon="Delete">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="refresh" :icon="Refresh">刷新</el-button>
+            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{ $t('algorithm["创建算法"]') }}</el-button>
+            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove" :icon="Delete">{{ $t('common["删除"]') }}</el-button>
+            <el-button type="info" plain class="info-btn" @click="refresh" :icon="Refresh">{{ $t('common["刷新"]') }}</el-button>
           </div>
         </div>
       </div>
       <div class="mid-panel">
         <el-input v-model="search" class="search-bar" 
-          placeholder="搜索算法名称" 
+          :placeholder="$t(`algorithm['搜索算法名称']`)"
           @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
@@ -46,14 +46,14 @@
           </el-table-column>
           <!-- <el-table-column type="selection" width="55" /> -->
           <el-table-column property="id" label="ID" width="300" />
-          <el-table-column property="name" label="算法名称" width="300">
+          <el-table-column property="name" :label="$t(`algorithm['算法名称']`)" width="300">
             <template #default="scope">
               <el-button  style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="cat" label="算法类型" width="120" />
-          <el-table-column property="description" label="描述"/>
-          <el-table-column label="创建时间">
+          <el-table-column property="cat" :label="$t(`algorithm['算法类型']`)" width="160" />
+          <el-table-column property="description" :label="$t(`algorithm['描述']`)"/>
+          <el-table-column :label="$t(`algorithm['创建时间']`)">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
@@ -70,6 +70,7 @@ import { findAll, deleteItem } from '@/api/jsonApi'
 import { ElTable } from 'element-plus'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 interface Row {
   id: string,
@@ -79,7 +80,6 @@ interface Row {
   created: Date,
   modified: Date,
 }
-const { t } = useI18n()
 const count = ref(0)
 const step = ref(15)
 const search = ref('')
@@ -189,15 +189,16 @@ const remove = () => {
     }
     deleteItem('algorithms', params).then(res => {
       ElMessage({
-        message: "删除成功",
+        message: t(`common['删除成功']`),
         type: 'success',
       })
       refresh()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = '删除失败'
+      let msg = t(`common['删除失败']`)
       if(errors && errors[0]) {
-        msg = errors[0]['detail']
+        const errmsg = errors[0]['detail']
+        msg =  t(`algorithem[${errmsg}]`)
       }
       ElMessage({
         message: msg,
