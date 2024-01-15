@@ -87,8 +87,8 @@
               </el-descriptions>
             </div>
           </div>
-          <el-divider v-if="envdata.id"></el-divider>
-          <div class="config-area" v-if="envdata.id">
+          <el-divider v-if="envdata && envdata.id"></el-divider>
+          <div class="config-area" v-if="envdata && envdata.id">
             <div class="select-form">
               <b class="title">{{$t(`algorithm['依赖层']`)}}</b>
               <el-form :inline="true" 
@@ -502,7 +502,7 @@ const getVersion0Data = async () => {
 const getEnvList = async () => {
   const detailsData = await findItem('algorithmversions', algorithmVersion0Data.value.id, {include: ['envversion,layerversions']})
   const data = gostore.sync(detailsData.data)
-  envdata.value = data.envversion
+  envdata.value = data.envversion ? data.envversion : {}
   layerdata.value = data.layerversions
   if (envdata.value && envdata.value.id) getLayerOptions()
   
