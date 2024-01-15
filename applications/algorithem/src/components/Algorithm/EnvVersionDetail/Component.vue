@@ -1,11 +1,11 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">环境列表</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">{{ $t('algorithm["环境列表"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: `/algorithem/env/${$route.params.envId}` }">{{ $route.params.envId
       }}</el-breadcrumb-item>
-      <el-breadcrumb-item>版本: {{ details ? details.version : '' }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ $t('algorithm["版本"]') }}: {{ details ? details.version : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
@@ -14,18 +14,18 @@
             <b>{{ details ? details.version : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createAlias">创建别名</el-button>
+            <el-button type="primary" class="info-btn" @click="createAlias">{{ $t('algorithm["创建别名"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <el-descriptions title="详细信息">
+      <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item label="版本号:">{{ details.version }}</el-descriptions-item>
-        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="别名:">
+        <el-descriptions-item :label="$t(`algorithm['版本号']`)">{{ details.version }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['别名']`)">
           <el-tag  
             style="margin-right: 10px" 
             @close="handleCloseTag(item)"
@@ -34,7 +34,7 @@
       </el-descriptions>
     </div>
     <div class="editor">
-      <Editor language="dockerfile" :content="codeContent" theme="dracula" :height="500" title="环境代码"></Editor>
+      <Editor language="dockerfile" :content="codeContent" theme="dracula" :height="500" :title="$t(`algorithm['环境代码']`)"></Editor>
     </div>
   </div>
 </template>
@@ -60,9 +60,9 @@ const zipUrl = ref<string>('')
 const alias = ref<any>([])
 
 const handleCloseTag = (name) => {
-  ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  ElMessageBox.alert(`${t(`algorithm['确认删除别名']`)} ${name} ？`, t(`algorithm['删除别名']`), {
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
     callback: (action) => {
       const aliasArr = details.value.alias.filter(it => it !== name)
       const params = {
@@ -76,12 +76,12 @@ const handleCloseTag = (name) => {
       }
       patchItem('environmentversions', params).then(res=>{
         ElMessage({
-          message:  '删除别名成功',
+          message: t(`common['删除别名成功']`),
           type: 'success',
         })
         getDetail()
       }).catch((err) => {
-        let msg = "删除别名失败"
+        let msg = t(`common["删除别名失败"]`)
         ElMessage({
           message:  msg,
           type: 'error',
@@ -92,16 +92,16 @@ const handleCloseTag = (name) => {
 }
 
 const createAlias = () => {
-  ElMessageBox.prompt('请输入别名', '创建别名', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  ElMessageBox.prompt(t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
     inputPattern:
       /^(?!^\d+$).+$/,
-    inputErrorMessage: '别名必填且不能为纯数字',
+    inputErrorMessage: t(`algorithm['别名必填且不能为纯数字']`),
   }).then(({ value }) => {
     if (details.value.alias.includes(value)) {
       ElMessage({
-        message: "当前别名已存在",
+        message: t(`algorithm["当前别名已存在"]`),
         type: 'error',
       })
       return;
@@ -119,15 +119,15 @@ const createAlias = () => {
     }
     patchItem('environmentversions', params).then(res=>{
       ElMessage({
-        message:  '新建别名成功',
+        message: t(`algorithm['新建别名成功']`),
         type: 'success',
       })
       getDetail()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = "新建别名失败"
+      let msg = t(`algorithm["新建别名失败"]`)
       if (errors[0] && errors[0]["code"] == 11000) {
-        msg = "当前别名已存在"
+        msg = t(`algorithm["当前别名已存在"]`)
       }
       ElMessage({
         message:  msg,

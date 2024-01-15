@@ -1,11 +1,11 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖层</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{$t('algorithm["算法库"]')}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">{{ $t('algorithm["依赖层"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId }">{{ $route.params.layerId
       }}</el-breadcrumb-item>
-      <el-breadcrumb-item>版本: {{ details ? details.version : '' }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ $t('algorithm["版本"]') }}: {{ details ? details.version : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
@@ -14,18 +14,18 @@
             <b>{{ details ? details.version : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createAlias">创建别名</el-button>
+            <el-button type="primary" class="info-btn" @click="createAlias">{{ $t('algorithm["创建别名"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <el-descriptions title="详细信息">
+      <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item label="版本号:">{{ details.version }}</el-descriptions-item>
-        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
-        <el-descriptions-item label="别名:">
+        <el-descriptions-item :label="$t(`algorithm['版本号']`)">{{ details.version }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['别名']`)">
           <el-tag  
             style="margin-right: 10px" 
             @close="handleCloseTag(item)"
@@ -38,64 +38,32 @@
         :content="codeContent"  
         :zipUrl="zipUrl"
         :hideButton="true"
-        theme="dracula" :height="500" title="依赖层代码"></Editor>
+        theme="dracula" :height="500" :title="$t(`algorithm['依赖层代码']`)"></Editor>
     </div>
     <el-divider></el-divider>
     <div class="config-area">
       <div class="select-form">
-        <b class="title">兼容的环境</b>
+        <b class="title">{{ $t('algorithm["兼容的环境"]') }}</b>
       </div>
       <div class="list-panel">
         <el-table ref="multipleTableRef" 
           :data="envdata" style="width: 100%">
-          <!-- <el-table-column type="selection" width="55" /> -->
-          <!-- <el-table-column label=""  width="65">
-            <template #default="scope">
-              <el-radio 
-                :label="scope.$index"
-                v-model="radio"
-                @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
-            </template>
-          </el-table-column> -->
-          <el-table-column property="name" label="环境名称">
+          <el-table-column property="name" :label="$t(`algorithm['环境名称']`)">
             <template #default="scope">
               <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="version" label="环境版本"/>
-          <el-table-column property="description" label="描述" />
+          <el-table-column property="version" :label="$t(`algorithm['环境版本']`)"/>
+          <el-table-column property="description" :label="$t(`algorithm['描述']`)" />
         </el-table>
       </div>
     </div>
-    <!-- <div class="editor">
-      <Editor language="python" theme="dracula" :height="500" title="依赖层代码" disable @onsave="onsave"></Editor>
-    </div> -->
-
-    <!-- <el-dialog v-model="dialogVisible" title="Tips" width="30%" draggable>
-      <el-form :model="form" label-width="120px">
-        <el-form-item label="版本名">
-          <el-input v-model="form.name" />
-        </el-form-item>
-        <el-form-item label="版本描述">
-          <el-input v-model="form.desc" type="textarea" />
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="handleUpdateDetail">
-            确定
-          </el-button>
-        </span>
-      </template>
-    </el-dialog> -->
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ArrowRight } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
-// import Editor from "../Common/Editor.vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
@@ -104,55 +72,23 @@ import { ElMessageBox, ElMessage } from 'element-plus'
 import gostore from '@/services/algorithm-store'
 import { findItem, patchItem } from '@/api/jsonApi'
 import Editor from "@/components/Algorithm/Common/fileTreeEditor.vue"
-
-// interface Row {
-//   name: '',
-//   desc: '',
-//   created: ''
-// }
-
-// const data = ref<Row>({ name: '', desc: '', created: '' })
-// const form = reactive<Row>({
-//   name: '',
-//   desc: '',
-//   created: ''
-// })
 const codeContent = ref<string>('')
 const zipUrl = ref<string>('')
 const { t } = useI18n()
 const route = useRoute()
-// const dialogVisible = ref<boolean>(false)
 const alias = ref<any>([])
 const envdata = ref([])
 const radio = ref<string>('')
 const details = ref<any>({})
-// const activeName = ref<string>("versions")
-
-// const handleClick = (tab: TabsPaneContext, event: Event) => {
-//     console.log(tab, event)
-//     activeName.value = tab.paneName 
-// }
-
-// const handleUpdateDetail = () => {
-//   dialogVisible.value = false
-//   // TODO: update detail
-// }
-
-// const onsave = (content: string) => {
-// }
-
-// const create = (layerId: string) => {
-//   window.history.pushState(null, '', "/algorithem/layer/" + layerId + "/version/creation")
-// }
 
 const rowClicked = (row) => {
   // window.history.pushState(null, '', `/algorithem/env/${row.id}`)
 }
 
 const handleCloseTag = (name) => {
-  ElMessageBox.alert(`确认删除别名 ${name} ？`, '删除别名', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  ElMessageBox.alert(`${t(`algorithem["确认删除别名"]`)} ${name} ？`, t(`algorithem['删除别名']`), {
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
     callback: (action) => {
       const aliasArr = details.value.alias.filter(it => it !== name)
       const params = {
@@ -166,12 +102,12 @@ const handleCloseTag = (name) => {
       }
       patchItem('layerversions', params).then(res=>{
         ElMessage({
-          message:  '删除别名成功',
+          message: t(`algorithem['删除别名成功']`),
           type: 'success',
         })
         getDetail()
       }).catch((err) => {
-        let msg = "删除别名失败"
+        let msg = t(`algorithem["删除别名失败"]`)
         ElMessage({
           message:  msg,
           type: 'error',
@@ -182,16 +118,16 @@ const handleCloseTag = (name) => {
 }
 
 const createAlias = () => {
-  ElMessageBox.prompt('请输入别名', '创建别名', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  ElMessageBox.prompt(t(`algorithem['请输入别名']`), t(`algorithem['创建别名']`), {
+    confirmButtonText: t(`common['确认']`),
+    cancelButtonText: t(`common['取消']`),
     inputPattern:
       /^(?!^\d+$).+$/,
-    inputErrorMessage: '别名必填且不能为纯数字',
+    inputErrorMessage: t(`algorithem['别名必填且不能为纯数字']`),
   }).then(({ value }) => {
     if (details.value.alias.includes(value)) {
       ElMessage({
-        message: "当前别名已存在",
+        message: t(`algorithem["当前别名已存在"]`),
         type: 'error',
       })
       return;
@@ -209,15 +145,15 @@ const createAlias = () => {
     }
     patchItem('layerversions', params).then(res=>{
       ElMessage({
-        message:  '新建别名成功',
+        message: t(`algorithem['新建别名成功']`),
         type: 'success',
       })
       getDetail()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = "新建别名失败"
+      let msg = t(`algorithem["新建别名失败"]`)
       if (errors[0] && errors[0]["code"] == 11000) {
-        msg = "当前别名已存在"
+        msg = t(`algorithem["当前别名已存在"]`)
       }
       ElMessage({
         message:  msg,
@@ -227,49 +163,6 @@ const createAlias = () => {
   }).catch((err) => {
     console.log(err)
   })
-}
-
-const remove = () => {
-  ElMessageBox.confirm(
-    t(`common['确认删除']`),
-    'Warning',
-    {
-      confirmButtonText: t(`common['确认']`),
-      cancelButtonText: t(`common['取消']`),
-      type: 'warning',
-    }
-  )
-    .then(() => {
-      //  删除逻辑
-      const headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "Ld-Project": window.server.client_name,
-        "Authorization": jsCookie.get('Token')
-      }
-      try {
-        // axios.delete(`http://${window.server.ssoPrefix}/api/access-policy/users/${route.params.id}`, {
-        //   headers: headers
-        // }).then((res) => {
-        //   ElMessage({
-        //     message: t(`common['删除成功']`),
-        //     type: 'success',
-        //   })
-        //   window.history.pushState(null, '', `/dmsshell/userlist`)
-        // }).catch(err => {
-        //   const { response: { data: { errorMessage } } } = err
-        //   ElMessage({
-        //     message: errorMessage ? errorMessage : t(`common['操作失败']`),
-        //     type: 'error',
-        //   })
-        // })
-      } catch (error) {
-        console.log(error)
-      }
-      //删除逻辑结束
-    })
-    .catch(() => {
-    })
 }
 
 const getDetail = async () => {

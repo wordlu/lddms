@@ -1,8 +1,8 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">环境列表</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">{{ $t('algorithm["环境列表"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ details ? details.name : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
@@ -12,29 +12,29 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createVersion">发布版本</el-button>
+            <el-button type="primary" class="info-btn" disabled @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <el-descriptions title="详细信息">
+      <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['类型']`)">{{ details.cat }}</el-descriptions-item>
         <!-- <el-descriptions-item label="执行环境:">{{ details.runtime }}</el-descriptions-item> -->
         <!-- <el-descriptions-item label="版本:">{{ details.latestversion }}</el-descriptions-item> -->
-        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
       </el-descriptions>
     </div>
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
-        <el-tab-pane label="代码" name="code">
+        <el-tab-pane :label="$t(`algorithm['代码']`)" name="code">
           <div class="editor">
-            <Editor language="dockerfile" :content="codeContent" :zipUrl="zipUrl" theme="dracula" :height="500" title="环境代码" @onsave="onsave"></Editor>
+            <Editor language="dockerfile" :content="codeContent" :zipUrl="zipUrl" theme="dracula" :hideButton="true" :height="500" :title="$t(`algorithm['环境代码']`)" @onsave="onsave"></Editor>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="版本" name="versions">
+        <el-tab-pane :label="$t(`algorithm['版本']`)" name="versions">
           <Versions :envId="$route.params.id" ></Versions>
         </el-tab-pane>
       </el-tabs>
@@ -91,7 +91,7 @@ const onsave = (res) => {
   }
   funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
     ElMessage({
-      message: "保存成功",
+      message: t(`common['保存成功']`),
       type: 'success',
     })
   })

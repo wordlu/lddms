@@ -1,8 +1,8 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖层</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">{{ $t('algorithm["依赖层"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ details ? details.name : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
@@ -12,34 +12,34 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="createVersion">发布版本</el-button>
+            <el-button type="primary" class="info-btn" @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
       </div>
     </div>
     <div class="detail">
-      <el-descriptions title="详细信息">
+      <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item label="类型:">{{ details.cat }}</el-descriptions-item>
-        <el-descriptions-item label="描述:">{{ details.description }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['类型']`)">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
       </el-descriptions>
       
     </div>
     <div class="summary">
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
-        <el-tab-pane label="代码" name="code">
+        <el-tab-pane :label="$t(`algorithm['代码']`)" name="code">
           <div class="editor">
             <Editor language="python" 
               :content="codeContent"  
               :zipUrl="zipUrl"
-              theme="dracula" :height="500" title="依赖层代码"
+              theme="dracula" :height="500" :title="$t(`algorithm['依赖层代码']`)"
               @onsave="onsave"></Editor>
           </div>
           <el-divider></el-divider>
           <div class="config-area">
             <div class="select-form">
-              <b class="title">兼容的环境</b>
+              <b class="title">{{ $t('algorithm["兼容的环境"]') }}</b>
               <el-form :inline="true" 
                 ref="form" 
                 :model="form1" label-width="80px">
@@ -47,7 +47,7 @@
                   <el-select 
                     @change="selectEnvOptions"
                     v-model="form1.env" 
-                    placeholder="环境">
+                    :placeholder="$t(`algorithm['环境']`)">
                     <el-option
                       v-for="item in envOptions"
                       :key="item.id"
@@ -57,7 +57,7 @@
                   </el-select>
                 </el-form-item>
                 <el-form-item prop="envversion">
-                  <el-select v-model="form1.envversion" placeholder="版本">
+                  <el-select v-model="form1.envversion" :placeholder="$t(`algorithm['版本']`)">
                     <el-option
                       v-for="item in envversionOptions"
                       :key="item.id"
@@ -71,12 +71,12 @@
                   @click="addEnvVersion"
                   type="primary" 
                   class="info-btn" 
-                  :icon="Plus">添加</el-button>
+                  :icon="Plus">{{ $t('common["添加"]') }}</el-button>
                 <el-button type="info" plain 
                   class="info-btn" 
                   :disabled="!currentRow.id" 
                   @click="remove"
-                  :icon="Delete">删除</el-button>
+                  :icon="Delete">{{ $t('common["删除"]') }}</el-button>
               </el-form>
             </div>
             <div class="list-panel">
@@ -91,18 +91,18 @@
                       @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
                   </template>
                 </el-table-column>
-                <el-table-column property="name" label="环境名称">
+                <el-table-column property="name" :label="$t(`algorithm['环境名称']`)">
                   <template #default="scope">
                     <el-button link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
                   </template>
                 </el-table-column>
-                <el-table-column property="version" label="环境版本"/>
-                <el-table-column property="description" label="描述" />
+                <el-table-column property="version" :label="$t(`algorithm['环境版本']`)"/>
+                <el-table-column property="description" :label="$t(`algorithm['描述']`)" />
               </el-table>
             </div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="版本" name="versions">
+        <el-tab-pane :label="$t(`algorithm['版本']`)" name="versions">
           <Versions :layerId="$route.params.id"></Versions>
         </el-tab-pane>
       </el-tabs>
@@ -167,7 +167,7 @@ const onsave = (res, node) => {
   }
   funcUploadCode(params, `${node.path}`).then(res => {
     ElMessage({
-      message: "保存成功",
+      message: t(`common["保存成功"]`),
       type: 'success',
     })
   })
@@ -190,16 +190,17 @@ const addEnvVersion = () => {
   }
   patchItem('layerversions', params).then(res=>{
     ElMessage({
-      message:  '添加环境成功',
+      message: t(`algorithm['添加环境成功']`),
       type: 'success',
     })
     // getDetail()
     refresh()
   }).catch((err) => {
     const {response:{data:{errors}}} = err
-    let msg = "添加环境失败"
+    let msg = t(`algorithm["添加环境失败"]`)
     if(errors && errors[0]) {
-      msg = errors[0]['detail']
+      const errmsg = errors[0]['detail']
+      msg =  t(`algorithem[${errmsg}]`)
     }
     ElMessage({
       message:  msg,
@@ -232,16 +233,17 @@ const remove = () => {
     }
     patchItem('layerversions', params).then(res=>{
       ElMessage({
-        message:  '删除环境成功',
+        message: t(`algorithm['删除环境成功']`),
         type: 'success',
       })
       // getDetail()
       refresh()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = "删除环境失败"
+      let msg = t(`algorithm["删除环境失败"]`)
       if(errors && errors[0]) {
-        msg = errors[0]['detail']
+        const errmsg = errors[0]['detail']
+        msg =  t(`algorithem[${errmsg}]`)
       }
       ElMessage({
         message:  msg,

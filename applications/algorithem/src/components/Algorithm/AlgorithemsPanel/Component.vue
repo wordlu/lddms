@@ -40,7 +40,6 @@ onMounted(() => {
   queryLayerData()
   queryEnvData()
   queryAlgorithemStatistic()
-  debugger
   allData.initWidth = chartRef.value.offsetWidth - 24 * 4
 })
 const { t } = useI18n()

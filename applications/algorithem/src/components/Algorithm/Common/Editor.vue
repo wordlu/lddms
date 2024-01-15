@@ -6,7 +6,7 @@
           <div class="info-detail">
             <b>{{ title }}</b>
           </div>
-          <div class="info-btn-group">
+          <div class="info-btn-group" v-if="!props.hideButton">
             <el-button type="primary" class="info-btn"
               @click="$emit('onsave', editorInstance.outContent())">{{$t(`common['保存']`)}}</el-button>
           </div>
@@ -39,7 +39,8 @@ const props = defineProps({     // eslint-disable-line
   height: Number,
   theme: String,
   language: String,
-  disable: Boolean
+  disable: Boolean,
+  hideButton: Boolean,
 })
 // @ts-ignore 
 const emit = defineEmits(['onsave', 'onchange']) // eslint-disable-line

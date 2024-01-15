@@ -1,24 +1,24 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item>依赖层</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ $t('algorithm["依赖层"]') }}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
       <div class="title-panel">
         <div class="info">
           <div class="info-detail">
-            <b class="title">依赖层<span class="count">({{ count }})</span></b>
+            <b class="title">{{ $t('algorithm["依赖层"]') }}<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">创建依赖</el-button>
-            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove" :icon="Delete">删除</el-button>
-            <el-button type="info" plain class="info-btn" @click="refresh" :icon="Refresh">刷新</el-button>
+            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{ $t('algorithm["创建依赖"]') }}</el-button>
+            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove" :icon="Delete">{{ $t('common["删除"]') }}</el-button>
+            <el-button type="info" plain class="info-btn" @click="refresh" :icon="Refresh">{{ $t('common["刷新"]') }}</el-button>
           </div>
         </div>
       </div>
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" placeholder="搜索依赖层名称" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`algorithm['搜索依赖层名称']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
@@ -43,14 +43,14 @@
             </template>
           </el-table-column>
           <el-table-column property="id" label="ID" width="300" />
-          <el-table-column property="name" label="依赖库名" width="300">
+          <el-table-column property="name" :label="$t(`algorithm['依赖库名']`)" width="300">
             <template #default="scope">
               <el-button  style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{ scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="cat" label="依赖库类型" width="120" />
-          <el-table-column property="description" label="描述" />
-          <el-table-column label="创建时间">
+          <el-table-column property="cat" :label="$t(`algorithm['依赖库类型']`)" width="120" />
+          <el-table-column property="description" :label="$t(`algorithm['描述']`)" />
+          <el-table-column :label="$t(`algorithm['创建时间']`)">
             <template #default="scope">{{ formatter(scope.row.created, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
         </el-table>
@@ -186,15 +186,16 @@ const remove = () => {
     }
     deleteItem('layers', params).then(res => {
       ElMessage({
-        message: "删除成功",
+        message: t(`common["删除成功"]`),
         type: 'success',
       })
       refresh()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = '删除失败'
+      let msg = t(`common['删除失败']`)
       if(errors && errors[0]) {
-        msg = errors[0]['detail']
+        const errmsg = errors[0]['detail']
+        msg =  t(`algorithem[${errmsg}]`)
       }
       ElMessage({
         message: msg,

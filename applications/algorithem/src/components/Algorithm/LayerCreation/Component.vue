@@ -1,25 +1,25 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">算法库</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">依赖层</el-breadcrumb-item>
-      <el-breadcrumb-item>创建依赖层</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">{{ $t('algorithm["依赖层"]') }}</el-breadcrumb-item>
+      <el-breadcrumb-item>{{ $t('algorithm["创建依赖层"]') }}</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item label="依赖名" prop="name">
+      <el-form-item :label="$t(`algorithm['依赖名']`)" prop="name">
         <el-input v-model="form.name" />
       </el-form-item>
-      <el-form-item label="依赖描述">
+      <el-form-item :label="$t(`algorithm['依赖描述']`)">
         <el-input v-model="form.description" />
       </el-form-item>
-      <el-form-item label="类型" prop="cat">
-        <el-select v-model="form.cat" placeholder="请选择类型" style="width: 100%">
+      <el-form-item :label="$t(`algorithm['类型']`)" prop="cat">
+        <el-select v-model="form.cat" :placeholder="$t(`algorithm['请选择类型']`)" style="width: 100%">
           <el-option v-for="item in catArray" :key="item" :label="item" :value="item" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="submitForm(formRef)">确认</el-button>
-        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submitForm(formRef)">{{ $t('common["确认"]') }}</el-button>
+        <el-button @click="cancel">{{ $t('common["取消"]') }}</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -31,7 +31,9 @@ import { ref, reactive } from "vue"
 import type { FormRules } from "element-plus"
 import { addItem } from '@/api/jsonApi'
 import { ElMessage } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 interface Row {
   name: '',
   description: '',
@@ -48,16 +50,16 @@ const form = reactive<Row>({
 
 const rules = reactive<FormRules<Row>>({
   name: [
-    { required: true, message: '请输入名称', trigger: 'blur' },
+    { required: true, message: t(`algorithm['请输入名称']`), trigger: 'blur' },
     {
       required: true,
       pattern: /^[a-zA-z0-9][a-zA-Z0-9_\-]+[a-zA-z]{0,64}$/,
-      message: '名称只能包含字母、数字、连字符和下划线',
+      message: t(`algorithm['名称只能包含字母数字连字符和下划线']`),
       trigger: 'blur'
     }
   ],
   cat: [
-    { required: true, message: '请选择类型', trigger: 'blur' },
+    { required: true, message: t(`algorithm['请选择类型']`), trigger: 'blur' },
   ],
 })
 const catArray = ref<any>(['感知', '场景库', '评测', '其它'])
@@ -89,13 +91,13 @@ const creation = () => {
     }
     addItem('layers', params).then(res => {
       ElMessage({
-        message: '创建成功',
+        message: t(`common['创建成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', "/algorithem/layers")
     }).catch(err => {
       ElMessage({
-        message: '创建失败',
+        message: t(`common['创建失败']`),
         type: 'success',
       })
     })
