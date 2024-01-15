@@ -193,7 +193,7 @@ const publishAlgoSubmit = (formEl) => {
         let msg = t(`algorithm['发布算法失败']`)
         if(errors && errors[0]) {
           const errmsg = errors[0]['detail']
-          msg =  t(`algorithem[${errmsg}]`)
+          msg =  t(`algorithm[${errmsg}]`)
         }
         ElMessage({
           message: msg,

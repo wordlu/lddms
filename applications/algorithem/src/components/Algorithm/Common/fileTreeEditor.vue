@@ -41,7 +41,7 @@
           </template>
           <template #tip>
             <div class="el-upload__tip text-red">
-              {{ $t(`algorithm['当您上传新的.zip文件包时,它会覆盖现有代码']`) }}
+              {{ $t(`algorithm['当您上传新的zip文件包时,它会覆盖现有代码']`) }}
             </div>
           </template>
         </el-upload>

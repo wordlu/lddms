@@ -21,7 +21,7 @@
     <div class="detail">
       <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item :label="$t(`algorithm['类型']`)">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`common['类型']`)">{{ details.cat }}</el-descriptions-item>
         <!-- <el-descriptions-item label="执行环境:">{{ details.runtime }}</el-descriptions-item> -->
         <!-- <el-descriptions-item label="版本:">{{ details.latestversion }}</el-descriptions-item> -->
         <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>

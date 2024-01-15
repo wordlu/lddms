@@ -26,7 +26,9 @@ import type { FormRules} from "element-plus"
 import { addItem } from '@/api/jsonApi'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const route = useRoute()
 
 interface Row {
@@ -72,16 +74,16 @@ const creation = () => {
       }
       addItem('layerversions', params).then(res=>{
         ElMessage({
-          message: t(`algorithem['发布版本成功']`),
+          message: t(`algorithm['发布版本成功']`),
           type: 'success',
         })
         window.history.pushState(null, '', `/algorithem/layer/${route.params.layerId}`)
       }).catch((err) => {
         const {response:{data:{errors}}} = err
-        let msg = t(`algorithem["发布版本失败"]`)
+        let msg = t(`algorithm["发布版本失败"]`)
         if(errors && errors[0]) {
           const errmsg = errors[0]['detail']
-          msg =  t(`algorithem[${errmsg}]`)
+          msg =  t(`algorithm[${errmsg}]`)
         }
         ElMessage({
           message: msg,

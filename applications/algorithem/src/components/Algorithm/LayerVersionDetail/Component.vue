@@ -86,7 +86,7 @@ const rowClicked = (row) => {
 }
 
 const handleCloseTag = (name) => {
-  ElMessageBox.alert(`${t(`algorithem["确认删除别名"]`)} ${name} ？`, t(`algorithem['删除别名']`), {
+  ElMessageBox.alert(`${t(`algorithm["确认删除别名"]`)} ${name} ？`, t(`algorithm['删除别名']`), {
     confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     callback: (action) => {
@@ -102,12 +102,12 @@ const handleCloseTag = (name) => {
       }
       patchItem('layerversions', params).then(res=>{
         ElMessage({
-          message: t(`algorithem['删除别名成功']`),
+          message: t(`algorithm['删除别名成功']`),
           type: 'success',
         })
         getDetail()
       }).catch((err) => {
-        let msg = t(`algorithem["删除别名失败"]`)
+        let msg = t(`algorithm["删除别名失败"]`)
         ElMessage({
           message:  msg,
           type: 'error',
@@ -118,16 +118,16 @@ const handleCloseTag = (name) => {
 }
 
 const createAlias = () => {
-  ElMessageBox.prompt(t(`algorithem['请输入别名']`), t(`algorithem['创建别名']`), {
+  ElMessageBox.prompt(t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
     confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     inputPattern:
       /^(?!^\d+$).+$/,
-    inputErrorMessage: t(`algorithem['别名必填且不能为纯数字']`),
+    inputErrorMessage: t(`algorithm['别名必填且不能为纯数字']`),
   }).then(({ value }) => {
     if (details.value.alias.includes(value)) {
       ElMessage({
-        message: t(`algorithem["当前别名已存在"]`),
+        message: t(`algorithm["当前别名已存在"]`),
         type: 'error',
       })
       return;
@@ -145,15 +145,15 @@ const createAlias = () => {
     }
     patchItem('layerversions', params).then(res=>{
       ElMessage({
-        message: t(`algorithem['新建别名成功']`),
+        message: t(`algorithm['新建别名成功']`),
         type: 'success',
       })
       getDetail()
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = t(`algorithem["新建别名失败"]`)
+      let msg = t(`algorithm["新建别名失败"]`)
       if (errors[0] && errors[0]["code"] == 11000) {
-        msg = t(`algorithem["当前别名已存在"]`)
+        msg = t(`algorithm["当前别名已存在"]`)
       }
       ElMessage({
         message:  msg,

@@ -6,13 +6,13 @@
       <el-breadcrumb-item>{{ $t('algorithm["创建依赖层"]') }}</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
-      <el-form-item :label="$t(`algorithm['依赖名']`)" prop="name">
+      <el-form-item :label="$t(`algorithm['依赖名称']`)" prop="name">
         <el-input v-model="form.name" />
       </el-form-item>
       <el-form-item :label="$t(`algorithm['依赖描述']`)">
         <el-input v-model="form.description" />
       </el-form-item>
-      <el-form-item :label="$t(`algorithm['类型']`)" prop="cat">
+      <el-form-item :label="$t(`common['类型']`)" prop="cat">
         <el-select v-model="form.cat" :placeholder="$t(`algorithm['请选择类型']`)" style="width: 100%">
           <el-option v-for="item in catArray" :key="item" :label="item" :value="item" />
         </el-select>

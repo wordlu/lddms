@@ -21,7 +21,7 @@
     <div class="detail">
       <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item :label="$t(`algorithm['类型']`)">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`common['类型']`)">{{ details.cat }}</el-descriptions-item>
         <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
       </el-descriptions>
       
@@ -200,7 +200,7 @@ const addEnvVersion = () => {
     let msg = t(`algorithm["添加环境失败"]`)
     if(errors && errors[0]) {
       const errmsg = errors[0]['detail']
-      msg =  t(`algorithem[${errmsg}]`)
+      msg =  t(`algorithm[${errmsg}]`)
     }
     ElMessage({
       message:  msg,
@@ -243,7 +243,7 @@ const remove = () => {
       let msg = t(`algorithm["删除环境失败"]`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithem[${errmsg}]`)
+        msg =  t(`algorithm[${errmsg}]`)
       }
       ElMessage({
         message:  msg,

@@ -21,7 +21,7 @@
     <div class="detail">
       <el-descriptions :title="$t(`algorithm['详细信息']`)">
         <el-descriptions-item label="ID:">{{ details.id }}</el-descriptions-item>
-        <el-descriptions-item :label="$t(`algorithm['类型']`)">{{ details.cat }}</el-descriptions-item>
+        <el-descriptions-item :label="$t(`common['类型']`)">{{ details.cat }}</el-descriptions-item>
         <el-descriptions-item :label="$t(`algorithm['描述']`)">{{ details.description }}</el-descriptions-item>
         <el-descriptions-item :label="$t(`algorithm['创建时间']`)">{{ formatter(details.created, "yyyy-MM-dd hh:mm:ss") }}</el-descriptions-item>
       </el-descriptions>
@@ -215,6 +215,7 @@ const currentRow = ref<any>({})
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   activeName.value = tab.paneName
+  console.log(activeName.value)
 }
 
 const rowClicked = (row: Row) => {
@@ -288,7 +289,7 @@ const addEnvVersion = () => {
     let msg = t(`algorithm['更新环境失败']`)
     if(errors && errors[0]) {
       const errmsg = errors[0]['detail']
-      msg =  t(`algorithem[${errmsg}]`)
+      msg =  t(`algorithm[${errmsg}]`)
     }
     ElMessage({
       message:  msg,
@@ -329,7 +330,7 @@ const removeEnv = () => {
       let msg = t(`algorithm['删除环境失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithem[${errmsg}]`)
+        msg =  t(`algorithm[${errmsg}]`)
       }
       ElMessage({
         message:  msg,
@@ -365,7 +366,7 @@ const addLayerVersion = () => {
     let msg =  t(`algorithm['添加依赖层失败']`)
     if(errors && errors[0]) {
       const errmsg = errors[0]['detail']
-      msg =  t(`algorithem[${errmsg}]`)
+      msg =  t(`algorithm[${errmsg}]`)
     }
     ElMessage({
       message:  msg,
@@ -408,7 +409,7 @@ const remove = () => {
       let msg = t(`algorithm['删除依赖层失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithem[${errmsg}]`)
+        msg =  t(`algorithm[${errmsg}]`)
       }
       ElMessage({
         message:  msg,

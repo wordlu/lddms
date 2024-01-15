@@ -195,7 +195,7 @@ const remove = () => {
       let msg = t(`common['删除失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithem[${errmsg}]`)
+        msg =  t(`algorithm[${errmsg}]`)
       }
       ElMessage({
         message: msg,
