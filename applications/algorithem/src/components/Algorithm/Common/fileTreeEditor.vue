@@ -1,5 +1,8 @@
 <template>
-  <div class="editor-container" :style="style">
+  <div class="editor-container" 
+    :style="style" 
+    element-loading-background="rgba(255, 255, 255, 0.4)"
+    v-loading="loading">
     <div class="panel">
       <div class="title-panel">
         <div class="info">
@@ -32,12 +35,19 @@
         <div ref="editorRef" class="editor"></div>
       </div>
     </div>
-    <el-dialog v-model="dialogVisible" :title="$t(`algorithm['上传zip文件']`)" width="30%" :before-close="handleClose">
+    <el-dialog 
+      v-model="dialogVisible" 
+      :title="$t(`algorithm['上传zip文件']`)" width="30%" 
+      :close-on-click-modal="false"
+      :before-close="handleClose">
       <div>
-        <el-upload ref="upload" class="upload-demo" :limit="1" accept=".zip" :on-error="upError"
-          :http-request="handleUploadFile" :on-success="handleAvatarSuccess" :auto-upload="false">
+        <el-upload ref="upload" class="upload-area" 
+          :limit="1" accept=".zip" :on-error="upError"
+          :http-request="handleUploadFile" 
+          :on-success="handleAvatarSuccess"
+          :auto-upload="false">
           <template #trigger>
-            <el-button type="primary" plain :icon="Upload">上传</el-button>
+            <el-button type="primary" class="upload-btn" plain :icon="Upload">上传</el-button>
           </template>
           <template #tip>
             <div class="el-upload__tip text-red">
@@ -48,8 +58,8 @@
       </div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
-          <el-button type="primary" @click="submitUpload">{{$t(`common['确认']`)}}</el-button>
+          <el-button class="upload-cancel" @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+          <el-button class="upload-submit" type="primary" @click="submitUpload">{{$t(`common['确认']`)}}</el-button>
         </span>
       </template>
     </el-dialog>
@@ -70,6 +80,7 @@ import { funcUploadCode, funcPathContent } from '@/api/api'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const loading = ref(false)
 // @ts-ignore 
 const props = defineProps({     // eslint-disable-line
   title: String,
@@ -111,14 +122,30 @@ const handleAvatarSuccess: UploadProps['onSuccess'] = (
 
 // 处理上传文件
 const handleUploadFile = async (param: any) => {
-
   let formData = new FormData()
   formData.append('file', param.file)
+  loading.value = true
   funcUploadCode(formData, props.zipUrl).then(res => {
     ElMessage({
       message: res.data.data.message,
       type: 'success',
     })
+    loading.value = false
+    getFileRootTree()
+    editorInstance.resetValue('')
+    upload.value!.clearFiles()
+  }).catch(err => {
+    let msg = t(`algorithm['上传失败']`)
+    const {response:{data:{errors}}} = err
+    if(errors && errors[0]) {
+      msg = errors[0]['detail']
+    }
+    ElMessage({
+      message: msg,
+      type: 'error',
+    })
+    upload.value!.clearFiles()
+    loading.value = false
   })
 }
 const handleClose = (done: () => void) => {
@@ -179,6 +206,16 @@ const getEditorCode = (node) => {
   funcPathContent(`${node.path}`).then(res => {
     const codeContent = res.data.data.content
     editorInstance.resetValue(codeContent)
+  }).catch(err => {
+    let msg = t(`algorithm['获取文件内容失败']`)
+    const {response:{data:{errors}}} = err
+    if(errors && errors[0]) {
+      msg = errors[0]['detail']
+    }
+    ElMessage({
+      message: msg,
+      type: 'error',
+    })
   })
 }
 
@@ -217,6 +254,16 @@ const getFileRootTree = () => {
       }
     })
     treeData.value = rootFileList
+  }).catch(err => {
+    let msg = "error"
+    const {response:{data:{errors}}} = err
+    if(errors && errors[0]) {
+      msg = errors[0]['detail']
+    }
+    // ElMessage({
+    //   message: msg,
+    //   type: 'error',
+    // })
   })
 }
 
@@ -230,6 +277,26 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+
+.upload-btn, .upload-btn:hover, .upload-btn:active, .upload-btn:focus {
+  color: #FF7900;
+  background: rgba(255,121,0,0.1);
+  border-color: #FF7900;
+}
+.upload-submit, .upload-submit:hover, .upload-submit:active, .upload-submit:focus {
+  color: #FFF;
+  background: #FF7900;
+  border-color: #FF7900;
+}
+.upload-cancel:hover {
+  color: var(--el-button-text-color);
+  background-color: var(--el-button-bg-color);
+  border: var(--el-border);
+  border-color: var(--el-button-border-color);
+  padding: 8px 15px;
+  font-size: var(--el-font-size-base);
+  border-radius: var(--el-border-radius-base);
+}
 .editor-container {
   display: flex;
   flex-direction: column;

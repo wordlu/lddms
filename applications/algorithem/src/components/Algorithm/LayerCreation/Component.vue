@@ -96,9 +96,14 @@ const creation = () => {
       })
       window.history.pushState(null, '', "/algorithem/layers")
     }).catch(err => {
+      let msg = t(`algorithm['创建失败']`)
+      const {response:{data:{errors}}} = err
+      if(errors && errors[0]) {
+        msg = errors[0]['detail']
+      }
       ElMessage({
-        message: t(`algorithm['创建失败']`),
-        type: 'success',
+        message: msg,
+        type: 'error',
       })
     })
   } catch (error) {

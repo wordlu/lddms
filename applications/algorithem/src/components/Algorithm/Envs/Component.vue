@@ -12,7 +12,7 @@
           </div>
           <div class="info-btn-group">
             <el-button type="primary" class="info-btn" disabled @click="create" :icon="Plus">{{ $t('algorithm["创建环境"]') }}</el-button>
-            <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove"
+            <el-button type="info" plain class="info-btn" :disabled="true || !currentRow.id" @click="remove"
               :icon="Delete">{{ $t('common["删除"]') }}</el-button>
             <el-button type="info" plain class="info-btn" @click="queryAlgorithemData(current)"
               :icon="Refresh">{{ $t('common["刷新"]') }}</el-button>
@@ -38,14 +38,14 @@
         <el-table ref="multipleTableRef" 
           :data="data" style="width: 100%">
           <!-- <el-table-column type="selection" width="55" /> -->
-          <el-table-column label=""  width="65">
+          <!-- <el-table-column label=""  width="65">
             <template #default="scope">
               <el-radio 
                 :label="scope.$index"
                 v-model="radio"
                 @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
             </template>
-          </el-table-column>
+          </el-table-column> -->
           <el-table-column property="id" label="ID" width="300" />
           <el-table-column property="name" :label="$t(`algorithm['环境名称']`)" width="300">
             <template #default="scope">
