@@ -96,9 +96,7 @@ const creation = () => {
 }
 
 const cancel = () => {
-  window.history.pushState(null, '', `/algorithem/env/${route.params.layerId}`)
-
-  window.history.pushState(null, '',"/algorithem/layers")
+  window.history.pushState(null, '', `/algorithem/layer/${route.params.layerId}`)
 }
 
 </script>
