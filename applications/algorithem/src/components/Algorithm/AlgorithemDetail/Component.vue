@@ -289,7 +289,7 @@ const addEnvVersion = () => {
     let msg = t(`algorithm['更新环境失败']`)
     if(errors && errors[0]) {
       const errmsg = errors[0]['detail']
-      msg =  t(`algorithm[${errmsg}]`)
+      msg =  t(`algorithm['${errmsg}']`)
     }
     ElMessage({
       message:  msg,
@@ -330,7 +330,7 @@ const removeEnv = () => {
       let msg = t(`algorithm['删除环境失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithm[${errmsg}]`)
+        msg =  t(`algorithm['${errmsg}']`)
       }
       ElMessage({
         message:  msg,
@@ -366,7 +366,7 @@ const addLayerVersion = () => {
     let msg =  t(`algorithm['添加依赖层失败']`)
     if(errors && errors[0]) {
       const errmsg = errors[0]['detail']
-      msg =  t(`algorithm[${errmsg}]`)
+      msg =  t(`algorithm['${errmsg}']`)
     }
     ElMessage({
       message:  msg,
@@ -409,7 +409,7 @@ const remove = () => {
       let msg = t(`algorithm['删除依赖层失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithm[${errmsg}]`)
+        msg =  t(`algorithm['${errmsg}']`)
       }
       ElMessage({
         message:  msg,

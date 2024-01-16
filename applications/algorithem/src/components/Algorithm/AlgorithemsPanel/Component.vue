@@ -30,11 +30,12 @@
 <script lang="ts" setup>
 import  { ArrowRight } from "@element-plus/icons-vue"
 import gostore from '@/services/algorithm-store'
-import  { ref, onMounted, reactive } from "vue"
+import  { ref, onMounted, reactive, watch } from "vue"
 import { findAll } from '@/api/jsonApi'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 onMounted(() => {
   queryAlgorithemData()
   queryLayerData()
@@ -42,7 +43,6 @@ onMounted(() => {
   queryAlgorithemStatistic()
   allData.initWidth = chartRef.value.offsetWidth - 24 * 4
 })
-const { t } = useI18n()
 const chartRef = ref()
 const algorithemNum = ref<number>(0)
 const layerNum = ref<number>(0)
@@ -57,7 +57,7 @@ const allData = reactive({
   },
   initHeight: 300,
   initWidth: 600,
-  initTitle: t('algorithm["算法类型分布图"]'),
+  initTitle: '',
   needTitle: true,
 })
 
@@ -99,9 +99,12 @@ const queryAlgorithemStatistic = () => {
   })
 }
 
-const create = () => {
-    // TODO: 创建一个算法库版本
-}
+watch(
+  () => t(`algorithm["算法类型分布图"]`),
+  (newVal, oldVal) => {
+    allData.initTitle = newVal
+  }
+)
 
 </script>
 

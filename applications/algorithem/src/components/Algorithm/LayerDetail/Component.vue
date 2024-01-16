@@ -200,7 +200,7 @@ const addEnvVersion = () => {
     let msg = t(`algorithm["添加环境失败"]`)
     if(errors && errors[0]) {
       const errmsg = errors[0]['detail']
-      msg =  t(`algorithm[${errmsg}]`)
+      msg =  t(`algorithm['${errmsg}']`)
     }
     ElMessage({
       message:  msg,
@@ -243,7 +243,7 @@ const remove = () => {
       let msg = t(`algorithm["删除环境失败"]`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithm[${errmsg}]`)
+        msg =  t(`algorithm['${errmsg}']`)
       }
       ElMessage({
         message:  msg,

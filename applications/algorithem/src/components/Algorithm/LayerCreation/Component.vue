@@ -91,13 +91,13 @@ const creation = () => {
     }
     addItem('layers', params).then(res => {
       ElMessage({
-        message: t(`common['创建成功']`),
+        message: t(`algorithm['创建成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', "/algorithem/layers")
     }).catch(err => {
       ElMessage({
-        message: t(`common['创建失败']`),
+        message: t(`algorithm['创建失败']`),
         type: 'success',
       })
     })

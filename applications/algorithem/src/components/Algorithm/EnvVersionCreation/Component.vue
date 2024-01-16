@@ -86,9 +86,10 @@ const creation = () => {
     }).catch((err) => {
       const {response:{data:{errors}}} = err
       let msg =  t(`algorithm["发布版本失败"]`)
+      debugger
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
-        msg =  t(`algorithm[${errmsg}]`)
+        msg =  t(`algorithm['${errmsg}']`)
       }
       ElMessage({
         message: msg,
