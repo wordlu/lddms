@@ -1,6 +1,5 @@
 <template>
-  <div class="editor-container" 
-    :style="style" 
+  <div class="editor-container"
     element-loading-background="rgba(255, 255, 255, 0.4)"
     v-loading="loading">
     <div class="panel">
@@ -31,7 +30,7 @@
             </template>
         </el-tree>
       </div>
-      <div class="ace">
+      <div class="ace" :style="style">
         <div ref="editorRef" class="editor"></div>
       </div>
     </div>
@@ -68,13 +67,13 @@
 
 <script lang="ts" setup>
 import { Upload } from "@element-plus/icons-vue"
-import { onMounted, onBeforeUnmount, ref, computed, onUpdated, watch } from "vue"
-import type { UploadProps, UploadInstance, UploadRawFile } from 'element-plus'
+import { onMounted, onBeforeUnmount, ref, computed, watch } from "vue"
+import type { UploadProps, UploadInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 // import fileTree from './fileTree.vue'
 import PhCodeEditorHandler from '../../lib/codeeditorhandler'
 // @ts-ignore 
-import { ArrowRight, Search, ArrowRightBold, ArrowLeftBold, Folder, Document } from "@element-plus/icons-vue" // eslint-disable-line
+import { Folder, Document } from "@element-plus/icons-vue" // eslint-disable-line
 import { ElTree } from 'element-plus'
 import { funcUploadCode, funcPathContent } from '@/api/api'
 import { useI18n } from 'vue-i18n'
@@ -155,22 +154,34 @@ const handleClose = (done: () => void) => {
 let editorInstance: any = null
 onMounted(() => {
   // editorInstance = new PhCodeEditorHandler(editorRef.value, "dracula", "json", 1000)
-  editorInstance = new PhCodeEditorHandler(editorRef.value, props.theme, props.language, 1000)
+  editorInstance = new PhCodeEditorHandler(editorRef.value, props.theme, props.language, 29)
   editorInstance.setEditorOptions({
     value: props.content,
     fontSize: 14,
     tabSize: 4,
     readOnly: false,
-    wrap: true, // 用户输入的sql语句，自动换行
-    enableSnippets: true, // 启用代码段
-    showLineNumbers: true, // 显示行号
-    enableLiveAutocompletion: true, // 启用实时自动完成功能 （比如：智能代码提示）
-    enableBasicAutocompletion: true, // 启用基本自动完成功能
-    scrollPastEnd: true, // 滚动位置
-    highlightActiveLine: true, // 高亮当前行
     selectionStyle: "text",
+    enableBasicAutocompletion: true,
+    enableSnippets: true,
+    enableLiveAutocompletion: true,
+    wrap: true,
     autoScrollEditorIntoView: true,
-    setShowPrintMargin: false
+    setShowPrintMargin: false,
+    highlightGutterLine:true,
+    animatedScroll:true,
+    showFoldWidgets:true,
+    highlightSelectedWord:true,
+    highlightActiveLine:true,
+    showLineNumbers: true, // 显示行号
+    // wrap: true, // 用户输入的sql语句，自动换行
+    // enableSnippets: true, // 启用代码段
+    // enableLiveAutocompletion: true, // 启用实时自动完成功能 （比如：智能代码提示）
+    // enableBasicAutocompletion: true, // 启用基本自动完成功能
+    // scrollPastEnd: true, // 滚动位置
+    // highlightActiveLine: true, // 高亮当前行
+    // selectionStyle: "text",
+    // autoScrollEditorIntoView: true,
+    // setShowPrintMargin: false
   })
   if (props.disable) {
     editorInstance.setReadOnly()
@@ -318,6 +329,8 @@ watch(
       margin-top: 10px;
       width: 200px;
       overflow: auto;
+      display: flex;
+      height: 490px;
     }
   }
 
@@ -376,10 +389,15 @@ watch(
     flex-direction: column;
     flex-grow: 1;
 
+    // .editor {
+    //   flex-grow: 1;
+    //   margin: 10px 0;
+    //   border: 1px solid #c6e2ff;
+    // }
     .editor {
-      flex-grow: 1;
-      margin: 10px 0;
-      border: 1px solid #c6e2ff;
+      // position: absolute;
+      inset: 0 0;
+      min-height: 100%;
     }
   }
 }

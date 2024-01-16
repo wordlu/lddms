@@ -18,50 +18,48 @@ import cssWorkerUrl from 'file-loader!ace-builds/src-noconflict/worker-css'
 // import cssSniWorkUrl from 'file-loader!ace-builds/src-noconflict/snippets/javascript.js'
 
 export default class PhCodeEditorHandler {
-    constructor(ref, theme, language, maxLines) {
-        ace.config.setModuleUrl('ace/mode/javascript_worker', jsWorkerUrl)
-        ace.config.setModuleUrl('ace/mode/json_worker', jsonWorkerUrl)
-        ace.config.setModuleUrl('ace/mode/css_worker', cssWorkerUrl)
-        ace.config.setModuleUrl(
-            'ace/snippets/javascript',
-            // javascriptWorkUrl
-            require('file-loader!ace-builds/src-noconflict/snippets/javascript.js')
-        )
-        ace.config.setModuleUrl('ace/snippets/css', 
-            // cssSniWorkUrl)
-            require('file-loader!ace-builds/src-noconflict/snippets/css.js'))
+  constructor(ref, theme, language, maxLines) {
+    ace.config.setModuleUrl('ace/mode/javascript_worker', jsWorkerUrl)
+    ace.config.setModuleUrl('ace/mode/json_worker', jsonWorkerUrl)
+    ace.config.setModuleUrl('ace/mode/css_worker', cssWorkerUrl)
+    ace.config.setModuleUrl(
+      'ace/snippets/javascript',
+      require('file-loader!ace-builds/src-noconflict/snippets/javascript.js')
+    )
+    ace.config.setModuleUrl('ace/snippets/css',
+      require('file-loader!ace-builds/src-noconflict/snippets/css.js'))
 
-        this.editor = ace.edit(ref, {
-            mode: `ace/mode/${language}`,
-            theme: `ace/theme/${theme}`,
-            maxLines: maxLines
-        })
-    }
+    this.editor = ace.edit(ref, {
+      mode: `ace/mode/${language}`,
+      theme: `ace/theme/${theme}`,
+      maxLines: maxLines
+    })
+  }
 
-    resetValue(value) {
-        this.editor.setValue(value)
-    }
+  resetValue(value) {
+    this.editor.setValue(value)
+  }
 
-    // 设置属性等，具体需要可根据官方参数自行设置
-    setEditorOptions(options) {
-        this.editor.setOptions(options)
-    }
+  // 设置属性等，具体需要可根据官方参数自行设置
+  setEditorOptions(options) {
+    this.editor.setOptions(options)
+  }
 
-    // 获取编辑器内容
-    outContent() {
-        return this.editor.getValue()
-    }
+  // 获取编辑器内容
+  outContent() {
+    return this.editor.getValue()
+  }
 
-    gotoLine(lineNumber) {
-        this.editor.gotoLine(lineNumber)
-    }
+  gotoLine(lineNumber) {
+    this.editor.gotoLine(lineNumber)
+  }
 
-    setReadOnly() {
-        this.editor.setReadOnly(true)
-    }
-    
-    destroy() {
-        this.editor.destroy()
-    }
+  setReadOnly() {
+    this.editor.setReadOnly(true)
+  }
+
+  destroy() {
+    this.editor.destroy()
+  }
 
 }
