@@ -3,7 +3,7 @@
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{$t(`algorithm['算法库']`)}}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">{{$t(`algorithm['算法列表']`)}}</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/detail/' + $route.params.algorithemId }">{{ $route.params.algorithemId
+      <el-breadcrumb-item :to="{ path: '/algorithem/detail/' + $route.params.algorithemId }">{{ $route.query.name
       }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ details ? details.version : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
@@ -125,7 +125,7 @@
 
 <script lang="ts" setup>
 import { ArrowRight, Plus, Delete } from "@element-plus/icons-vue"
-import { ref, reactive, onMounted } from "vue"
+import { ref, reactive, onMounted, h } from "vue"
 import Versions from './Versions.vue'
 // import Alias from './Alias.vue'
 import Params from './Params.vue'
@@ -215,13 +215,17 @@ const publish = () => {
 
 // 创建别名
 const createAlias = () => {
-  ElMessageBox.prompt("* "+t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
+  ElMessageBox.prompt(h('p', null, [
+    h('i', { style: 'color: red' }, '*'),
+    h('span', null, t(`algorithm['请输入别名']`))
+  ]), t(`algorithm['创建别名']`), {
     confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     inputPattern:
       /^(?!^\d+$).+$/,
     inputErrorMessage: t(`algorithm['别名必填且不能为纯数字']`),
-  }).then(({ value }) => {
+  })
+  .then(({ value }) => {
     if (details.value.alias.includes(value)) {
       ElMessage({
         message: t(`algorithm["当前别名已存在"]`),

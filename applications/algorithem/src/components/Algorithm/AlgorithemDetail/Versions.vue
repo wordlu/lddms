@@ -63,7 +63,8 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const props = defineProps({
-  algorithem: String
+  algorithem: String,
+  name: String
 })
 
 interface Row {
@@ -155,7 +156,7 @@ const refresh = () => {
 }
 
 const rowClicked = (row: Row) => {
-  window.history.pushState(null, '', `/algorithem/detail/${props.algorithem}/version/${row.id}`)
+  window.history.pushState(null, '', `/algorithem/detail/${props.algorithem}/version/${row.id}?name=${props.name}`)
 }
 
 const change = () => {

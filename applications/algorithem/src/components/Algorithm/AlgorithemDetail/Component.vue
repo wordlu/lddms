@@ -160,7 +160,9 @@
             :algorithemId="$route.params.id" ></Params>
         </el-tab-pane>
         <el-tab-pane :label="$t(`algorithm['版本']`)" name="versions">
-          <Versions :algorithem="$route.params.id"></Versions>
+          <Versions 
+            :name="details ? details.name : ''"
+            :algorithem="$route.params.id"></Versions>
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -270,7 +272,7 @@ const onsave = (res, node) => {
 }
 
 const createVersion = () => {
-  window.history.pushState(null, '', "/algorithem/detail/" + route.params.id + "/version/creation")
+  window.history.pushState(null, '', "/algorithem/detail/" + route.params.id + "/version/creation" + `?name=${details.value.name}`)
 }
 
 // 添加环境

@@ -65,10 +65,12 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const props = defineProps({
-  envId: String
+  envId: String,
+  name: String
 })
 
 interface Row {
+  id: string
   version: number
   name: string
   date: string
@@ -158,7 +160,7 @@ const change = () => {
 }
 
 const rowClicked = (row: Row) => {
-  window.history.pushState(null, '', `/algorithem/env/${props.envId}/version/${row.id}`)
+  window.history.pushState(null, '', `/algorithem/env/${props.envId}/version/${row.id}?name=${props.name}`)
 }
 
 const formatter = (thistime: any, fmt: string) => {

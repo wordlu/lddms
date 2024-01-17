@@ -3,7 +3,7 @@
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{$t('algorithm["算法库"]')}}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">{{ $t('algorithm["依赖层"]') }}</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId }">{{ $route.params.layerId
+      <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId }">{{ $route.query.name
       }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ $t('algorithm["版本"]') }}: {{ details ? details.version : '' }}</el-breadcrumb-item>
     </el-breadcrumb>
@@ -63,7 +63,7 @@
 
 <script lang="ts" setup>
 import { ArrowRight } from "@element-plus/icons-vue"
-import { ref, reactive, onMounted } from "vue"
+import { ref, reactive, onMounted, h } from "vue"
 import type { TabsPaneContext } from 'element-plus'
 import { useRoute } from 'vue-router'
 import jsCookie from 'js-cookie'
@@ -118,7 +118,10 @@ const handleCloseTag = (name) => {
 }
 
 const createAlias = () => {
-  ElMessageBox.prompt("* "+t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
+  ElMessageBox.prompt(h('p', null, [
+    h('i', { style: 'color: red' }, '*'),
+    h('span', null, t(`algorithm['请输入别名']`))
+  ]), t(`algorithm['创建别名']`), {
     confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     inputPattern:

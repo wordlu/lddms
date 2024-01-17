@@ -35,7 +35,9 @@
           </div>
         </el-tab-pane>
         <el-tab-pane :label="$t(`algorithm['版本']`)" name="versions">
-          <Versions :envId="$route.params.id" ></Versions>
+          <Versions 
+            :name="details ? details.name : ''"
+            :envId="$route.params.id" ></Versions>
         </el-tab-pane>
       </el-tabs>
     </div>
@@ -105,7 +107,7 @@ const onsave = (res) => {
 }
 
 const createVersion = () => {
-  window.history.pushState(null, '', "/algorithem/env/" + route.params.id + "/version/creation")
+  window.history.pushState(null, '', "/algorithem/env/" + route.params.id + "/version/creation" + `?name=${details.value.name}`)
 }
 
 const remove = () => {

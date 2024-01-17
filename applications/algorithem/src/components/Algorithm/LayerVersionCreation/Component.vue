@@ -5,7 +5,7 @@
         <el-breadcrumb :separator-icon="ArrowRight" >
             <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
             <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">{{ $t('algorithm["依赖库"]') }}</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId } ">{{ $route.params.layerId }}</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId } ">{{ $route.query.name }}</el-breadcrumb-item>
             <el-breadcrumb-item >{{ $t('algorithm["发布版本"]') }}</el-breadcrumb-item>
         </el-breadcrumb>
         <el-form  ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
