@@ -224,8 +224,8 @@ const rowClicked = (row: Row) => {
 
 const formatter = (thistime: any, fmt: string) => {
   if (!thistime) return '--'
-  const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
-  // const isUTC = ""
+  // const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+  const isUTC = ""
   let $this = new Date(thistime)
   let o = {
     'M+': $this[`get${isUTC}Month`]() + 1,
