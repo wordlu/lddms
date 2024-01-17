@@ -76,12 +76,12 @@ const handleCloseTag = (name) => {
       }
       patchItem('environmentversions', params).then(res=>{
         ElMessage({
-          message: t(`common['删除别名成功']`),
+          message: t(`algorithm['删除别名成功']`),
           type: 'success',
         })
         getDetail()
       }).catch((err) => {
-        let msg = t(`common["删除别名失败"]`)
+        let msg = t(`algorithm["删除别名失败"]`)
         ElMessage({
           message:  msg,
           type: 'error',
