@@ -12,7 +12,7 @@
             <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
           <div class="ver-mid">
-            <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove" :icon="Delete">{{ $t('common["删除"]') }}</el-button>
+            <el-button type="info" class="info-btn" plain :disabled="!currentRow.id" @click="remove" :icon="Delete">{{ $t('common["删除"]') }}</el-button>
           </div>
         </div>
       </div>
@@ -110,8 +110,8 @@ const prevPage = () => {
 
 const remove = () => {
   ElMessageBox.confirm(
-    t(`common['确认删除']`),
-    'Warning',
+    t(`common['确认删除']`)+'？',
+    t(`common['删除']`),
     {
       confirmButtonText: t(`common['确认']`),
       cancelButtonText: t(`common['取消']`),
@@ -197,7 +197,24 @@ getList(0)
 
 </script>
 
+<style lang="scss">
+.el-message-box {
+  .el-button:hover {
+    color: #FF7900;
+    background: rgba(255,121,0,0.1);
+    border-color: #FF7900;
+  }
+  .el-button--primary, .el-button--primary:hover, .el-button--primary:focus {
+    background: #FF7900;
+    border: none;
+    color: #fff;
+  }
+}
+</style>
+
 <style lang="scss" scoped>
+
+
 .user-tabs>.el-tabs__content {
   padding: 32px;
   color: #6b778c;
@@ -242,11 +259,7 @@ getList(0)
       flex-direction: row-reverse;
       margin: 0 15px;
 
-      .el-button--primary {
-        background: #FF7900;
-        border: none;
-        color: #fff;
-      }
+      
 
       .el-button--text {
         color: #FF7900;

@@ -13,7 +13,7 @@
             <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
           <div class="ver-mid">
-            <el-button type="info" class="info-btn" plain :disabled="isDeleteBtnDisabled" @click="remove"
+            <el-button type="info" class="info-btn" plain :disabled="!currentRow.id" @click="remove"
               :icon="Delete">{{ $t(`common['删除']`) }}</el-button>
           </div>
         </div>
@@ -110,8 +110,8 @@ const prevPage = () => {
 
 const remove = () => {
   ElMessageBox.confirm(
-    t(`common['确认删除']`),
-    'Warning',
+    t(`common['确认删除']`)+'？',
+    t(`common['删除']`),
     {
       confirmButtonText: t(`common['确认']`),
       cancelButtonText: t(`common['取消']`),

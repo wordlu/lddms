@@ -1,6 +1,8 @@
 <template>
-    <div class="container">
-        <el-breadcrumb :separator-icon="ArrowRight">
+    <div class="container" 
+      v-loading="loading" 
+      element-loading-background="rgba(255, 255, 255, 0.4)">
+        <el-breadcrumb :separator-icon="ArrowRight" >
             <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
             <el-breadcrumb-item :to="{ path: '/algorithem/layers' }">{{ $t('algorithm["依赖库"]') }}</el-breadcrumb-item>
             <el-breadcrumb-item :to="{ path: '/algorithem/layer/' + $route.params.layerId } ">{{ $route.params.layerId }}</el-breadcrumb-item>
@@ -30,6 +32,7 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const route = useRoute()
+const loading = ref(false)
 
 interface Row {
     desc: String
@@ -62,6 +65,7 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
     try {
+    loading.value = true
       const params = {
         data: {
           type: 'layerversions',
@@ -77,8 +81,10 @@ const creation = () => {
           message: t(`algorithm['发布版本成功']`),
           type: 'success',
         })
+        loading.value = false
         window.history.pushState(null, '', `/algorithem/layer/${route.params.layerId}`)
       }).catch((err) => {
+        loading.value = false
         const {response:{data:{errors}}} = err
         let msg = t(`algorithm["发布版本失败"]`)
         if(errors && errors[0]) {
@@ -123,6 +129,7 @@ const cancel = () => {
     display:flex;
     flex-direction: column;
     margin: 0 30px;
+    height: 100%;
 
     .bread-font {
         font-weight: 700;

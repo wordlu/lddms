@@ -12,7 +12,7 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="primary" class="info-btn" disabled @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
+            <el-button type="info" plain class="info-btn" disabled @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
@@ -103,8 +103,8 @@ const createVersion = () => {
 
 const remove = () => {
   ElMessageBox.confirm(
-    t(`common['确认删除']`),
-    'Warning',
+    t(`common['确认删除']`)+'？',
+    t(`common['删除']`),
     {
       confirmButtonText: t(`common['确认']`),
       cancelButtonText: t(`common['取消']`),

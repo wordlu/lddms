@@ -154,7 +154,7 @@ const handleClose = (done: () => void) => {
 let editorInstance: any = null
 onMounted(() => {
   // editorInstance = new PhCodeEditorHandler(editorRef.value, "dracula", "json", 1000)
-  editorInstance = new PhCodeEditorHandler(editorRef.value, props.theme, props.language, 29)
+  editorInstance = new PhCodeEditorHandler(editorRef.value, props.theme, props.language, 26)
   editorInstance.setEditorOptions({
     value: props.content,
     fontSize: 14,

@@ -1,5 +1,7 @@
 <template>
-  <div class="container">
+  <div class="container" 
+    element-loading-background="rgba(255, 255, 255, 0.4)"
+    v-loading="loading">
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/envs' }">{{ $t('algorithm["依赖库"]') }}</el-breadcrumb-item>
@@ -30,7 +32,7 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const route = useRoute()
-
+const loading = ref(false)
 interface Row {
   version: String,
   name: String,
@@ -67,6 +69,7 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
   try {
+    loading.value = true
     const params = {
       data: {
         type: 'environmentversions',
@@ -82,11 +85,12 @@ const creation = () => {
         message: t(`algorithm['发布版本成功']`),
         type: 'success',
       })
+      loading.value = false
       window.history.pushState(null, '', `/algorithem/env/${route.params.envId}`)
     }).catch((err) => {
       const {response:{data:{errors}}} = err
       let msg =  t(`algorithm["发布版本失败"]`)
-      debugger
+      loading.value = false
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
         msg =  t(`algorithm['${errmsg}']`)
@@ -125,6 +129,7 @@ const cancel = () => {
   display: flex;
   flex-direction: column;
   margin: 0 30px;
+  height: 100%;
 
   .bread-font {
     font-weight: 700;
