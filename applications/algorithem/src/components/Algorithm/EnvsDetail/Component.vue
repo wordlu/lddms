@@ -89,6 +89,13 @@ const onsave = (res) => {
     "type": "edit",
     "content": res
   }
+  if (!zipUrl.value) {
+    ElMessage({
+      message: t(`algorithm['请先选择需要修改的文件']`),
+      type: 'error',
+    })
+    return false
+  }
   funcUploadCode(params, `${zipUrl.value}Dockerfile`).then(res => {
     ElMessage({
       message: t(`common['保存成功']`),
