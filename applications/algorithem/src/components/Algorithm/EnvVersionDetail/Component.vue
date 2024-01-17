@@ -90,9 +90,8 @@ const handleCloseTag = (name) => {
     },
   })
 }
-
 const createAlias = () => {
-  ElMessageBox.prompt(t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
+  ElMessageBox.prompt(`* `+t(`algorithm['请输入别名']`), t(`algorithm['创建别名']`), {
     confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     inputPattern:

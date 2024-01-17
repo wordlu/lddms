@@ -331,6 +331,9 @@ watch(
       overflow: auto;
       display: flex;
       height: 490px;
+      .el-tree {
+        width: 100%;
+      }
     }
   }
 

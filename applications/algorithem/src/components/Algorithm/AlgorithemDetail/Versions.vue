@@ -2,7 +2,7 @@
   <div class="container">
     <div class="panel">
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" :placeholder="$t(`algorithm['搜索版本名称']`)" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`algorithm['搜索版本号']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
@@ -130,6 +130,17 @@ const remove = () => {
         type: 'success',
       })
       refresh()
+    }).catch(err => {
+      const {response:{data:{errors}}} = err
+      let msg =  t(`common["删除失败"]`)
+      if(errors && errors[0]) {
+        const errmsg = errors[0]['detail']
+        msg =  t(`algorithm['${errmsg}']`)
+      }
+      ElMessage({
+        message: msg,
+        type: 'error',
+      })
     })
   })
   .catch((err) => {

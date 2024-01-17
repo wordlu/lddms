@@ -2,7 +2,7 @@
   <div class="container">
     <div class="panel">
       <div class="mid-panel">
-        <el-input v-model="search" class="search-bar" :placeholder="$t(`algorithm['搜索版本名称']`)" @change="change" @input="change"
+        <el-input v-model="search" class="search-bar" :placeholder="$t(`algorithm['搜索版本号']`)" @change="change" @input="change"
           :prefix-icon="Search" />
         <div class="mid-group">
           <div class="ver-mid">
