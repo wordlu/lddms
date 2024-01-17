@@ -132,22 +132,22 @@ export default {
         this.subMenu = [
           {
             index: '/algorithem/algorithempanel',
-            title: '资源面板',
+            title: this.$t(`Menu['资源面板']`),
             type: 'elMenuItem',
           },
           {
             index: '/algorithem/lists',
-            title: '算法列表',
+            title: this.$t(`Menu['算法列表']`),
             type: 'elMenuItem',
           },
           {
             index: '/algorithem/layers',
-            title: '依赖层',
+            title: this.$t(`Menu['依赖层']`),
             type: 'elMenuItem',
           },
           {
             index: '/algorithem/envs',
-            title: '环境',
+            title: this.$t(`Menu['环境']`),
             type: 'elMenuItem',
           }
         ]

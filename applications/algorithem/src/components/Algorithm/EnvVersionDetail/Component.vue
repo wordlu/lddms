@@ -34,7 +34,7 @@
       </el-descriptions>
     </div>
     <div class="editor">
-      <Editor language="dockerfile" :content="codeContent" theme="dracula" :height="500" :title="$t(`algorithm['环境代码']`)"></Editor>
+      <Editor language="dockerfile" :hideButton="true" :content="codeContent" theme="dracula" :height="500" :title="$t(`algorithm['环境代码']`)"></Editor>
     </div>
   </div>
 </template>
