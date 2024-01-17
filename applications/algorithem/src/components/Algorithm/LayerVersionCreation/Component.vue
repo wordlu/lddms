@@ -65,7 +65,7 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
     try {
-    loading.value = true
+      loading.value = true
       const params = {
         data: {
           type: 'layerversions',

@@ -173,8 +173,8 @@ const change = () => {
 
 const remove = () => {
   ElMessageBox.confirm(
-    t(`common['确认删除']`),
-    'Warning',
+    t(`common['确认删除']`)+'？',
+    t(`common['删除']`),
     {
       confirmButtonText: t(`common['确认']`),
       cancelButtonText: t(`common['取消']`),

@@ -1,5 +1,7 @@
 <template>
-  <div class="container">
+  <div class="container"
+    v-loading="loading" 
+    element-loading-background="rgba(255, 255, 255, 0.4)">
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{$t(`algorithm['算法库']`)}}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">{{$t(`algorithm['算法列表']`)}}</el-breadcrumb-item>
@@ -36,7 +38,7 @@ interface Row {
   desc: String,
   file: File | undefined
 }
-
+const loading = ref(false)
 const formRef = ref()
 const form = reactive<Row>({
   version: '',
@@ -66,6 +68,7 @@ const submitForm = async (formEl: any) => {
 
 const creation = () => {
   try {
+    loading.value = true
     const params = {
       data: {
         type: 'algorithmversions',
@@ -81,8 +84,10 @@ const creation = () => {
         message: t(`algorithm['发布版本成功']`),
         type: 'success',
       })
+      loading.value = false
       window.history.pushState(null, '', `/algorithem/detail/${route.params.algorithemId}`)
     }).catch((err) => {
+      loading.value = false
       const {response:{data:{errors}}} = err
       let msg = t(`algorithm['发布版本失败']`)
       if(errors && errors[0]) {
@@ -125,6 +130,7 @@ const cancel = () => {
   display: flex;
   flex-direction: column;
   margin: 0 30px;
+  height: 100%;
 
   .bread-font {
     font-weight: 700;
