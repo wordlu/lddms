@@ -46,7 +46,7 @@
           :on-success="handleAvatarSuccess"
           :auto-upload="false">
           <template #trigger>
-            <el-button type="primary" class="upload-btn" plain :icon="Upload">上传</el-button>
+            <el-button type="primary" class="upload-btn" plain :icon="Upload">{{ $t(`algorithm['上传']`) }}</el-button>
           </template>
           <template #tip>
             <div class="el-upload__tip text-red">

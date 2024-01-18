@@ -272,6 +272,7 @@ const handleCloseTag = (name) => {
     confirmButtonText: t(`common['确认']`),
     cancelButtonText: t(`common['取消']`),
     callback: (action) => {
+      if (action === "cancel") return;
       const aliasArr = details.value.alias.filter(it => it !== name)
       const params = {
         data: {
