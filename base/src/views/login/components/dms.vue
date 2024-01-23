@@ -3,10 +3,12 @@
     <div class="logo">
       <img :src="require('@/assets/images/Union.png')" alt="">
     </div>
-
+    <div class="lang-select">
+      <lang-select class="right-menu-item hover-effect" />
+    </div>
     <div class="login-content">
       <div class="title">
-        Welcome to LiangDao
+        Welcome to LiangDao 
       </div>
       <div class="sys_name">
         在线数据闭环解决方案
@@ -29,8 +31,12 @@
 <script>
 import Cookies from 'js-cookie'
 import md5 from 'js-md5';
+import LangSelect from '@/components/LangSelect'
 import keycloakInfo from '@/utils/setKeycloak'
 export default {
+  components: {
+    LangSelect
+  },
   data(){
     var validateUser = (rule, value, callback) => {
       if (value === '') {
@@ -163,14 +169,20 @@ export default {
     }
   }
 
-  .login-bak-img{
-    height: 100%;
+  .lang-select {
     position: absolute;
     top: 24px;
     right: 24px;
+  }
+
+  .login-bak-img{
+    height: 100%;
+    position: absolute;
+    top:72px;
+    right: 24px;
     img{
       width: auto;
-      height: calc(100% - 48px);
+      height: calc(100% - 96px);
     }
   }
 
