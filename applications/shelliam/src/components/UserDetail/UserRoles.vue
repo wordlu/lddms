@@ -131,7 +131,7 @@ const multipleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleAddRoleTableRef = ref<InstanceType<typeof ElTable>>()
 const multipleSelection = ref<Role[]>([])
 const multipleAddRoleSelection = ref<Role[]>([])
-const isDeleteBtnDisabled = ref<boolean>(false)
+const isDeleteBtnDisabled = ref<boolean>(true)
 const isSubmitBtnDisabled = ref<boolean>(true)
 
 const dialogTableClose = () => {

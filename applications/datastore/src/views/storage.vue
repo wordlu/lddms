@@ -101,7 +101,7 @@ getStorages()
               <div class="info-item-label">
                 {{$t(`overview['连接器地址']`)}}
               </div>
-              <div class="info-item-text">
+              <div class="info-item-text" :title="item.attributes.params.endPoint">
                 {{ item.attributes.params.endPoint }}
               </div>
             </div>
@@ -120,7 +120,7 @@ getStorages()
               <div class="info-item-label">
                 {{$t(`overview['连接器secret']`)}}
               </div>
-              <div class="info-item-text">
+              <div class="info-item-text" style="width: 300px;">
                 {{ item.attributes.params.secretKey }}
               </div>
             </div>
@@ -184,10 +184,25 @@ getStorages()
       box-sizing: border-box;
       margin-right: 12px;
       margin-bottom: 12px;
+
+      .info-item-text {
+        flex-wrap: nowrap;
+        width: 100px;
+        white-space: nowrap;
+        text-overflow:ellipsis;
+        overflow:hidden;
+      }
+
+      .info-item-label {
+        min-width: 90px;
+        flex-wrap: nowrap;
+      }
+
       &-header{
         margin-bottom: 10px;
         display: flex;
         justify-content: space-between;
+
         .text{
           display: flex;
           align-items: center;
