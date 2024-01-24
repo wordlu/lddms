@@ -129,12 +129,28 @@ service.interceptors.response.use(
           }
         }
       });
-    }else if(res.error_code == 409){
+    } else if(res.error_code == 409){
       MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {
         confirmButtonText: '确定'
       });
-    }else{
-      Message.error(res.errorMessage ? res.errorMessage : '登录失败')
+    } else if(res.error_code == 503) {
+      if (res.error_message) {
+        // Message.error(res.errorMessage)
+        MessageBox.alert(res.error_message, '登录提示', {
+          confirmButtonText: '确定',
+          callback: action => {
+            store.dispatch('operation/logout').then(() => {
+              // location.reload()
+              // resetTokenExpire = 0
+            })
+            if(process.env.NODE_ENV !== "development"){
+              location.href = keycloakInfo.logout
+            }
+          }
+        });
+      }
+    } else{
+      // Message.error(res.errorMessage ? res.errorMessage : '登录失败')
     }
     // return handleResponseError(res, message);
     return Promise.reject(res,message)
