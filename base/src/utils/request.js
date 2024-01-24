@@ -134,7 +134,7 @@ service.interceptors.response.use(
         confirmButtonText: '确定'
       });
     }else{
-      // Message.error(res.errorMessage?res.errorMessage:res.error_message)
+      Message.error(res.errorMessage ? res.errorMessage : '登录失败')
     }
     // return handleResponseError(res, message);
     return Promise.reject(res,message)
