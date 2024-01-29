@@ -325,9 +325,15 @@ const creation = () => {
       })
       window.history.pushState(null, '', `/algorithem/detail/${props.algorithemId}`)
     }).catch(err => {
+      const {response:{data:{errors}}} = err
+      let msg = t(`algorithm['发布版本失败']`)
+      if(errors && errors[0]) {
+        const errmsg = errors[0]['detail']
+        msg =  t(`algorithm['${errmsg}']`)
+      }
       ElMessage({
-        message: t(`algorithm['创建失败']`),
-        type: 'success',
+        message: msg,
+        type: 'error',
       })
     })
   } catch (error) {
