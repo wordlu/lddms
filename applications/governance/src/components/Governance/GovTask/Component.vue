@@ -31,10 +31,13 @@
     </div>
     <div class="list">
       <div class="list-panel">
-        <el-table ref="multipleTableRef" :data="data" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table ref="multipleTableRef" 
+          :data="data" style="width: 100%" 
+          @selection-change="handleSelectionChange" 
+          :show-overflow-tooltip="true">
           <el-table-column type="selection" width="55" />
           
-          <el-table-column property="name" :label="$t(`overview['任务名']`)">
+          <el-table-column property="name" :label="$t(`overview['任务名']`)" width="300">
             <template #default="scope">
               <el-button style="text-decoration: underline; color: #606266;" link @click="rowClicked(scope.row)">{{
                 scope.row.name }}</el-button>
@@ -46,8 +49,8 @@
               <el-button v-for="tag in scope.row.tags" link :key="tag">{{ tag }}</el-button>
             </template>
           </el-table-column> -->
-          <el-table-column property="trigger-id" :label="$t(`overview['触发器']`)" width="120" />
-          <el-table-column property="proposal-id" :label="$t(`overview['方案']`)" width="120" />
+          <el-table-column property="trigger-id" :label="$t(`overview['触发器']`)" width="150" />
+          <el-table-column property="proposal-id" :label="$t(`overview['方案']`)" width="150" />
           <el-table-column property="status" :label="$t(`common['状态']`)" width="120" />
           <el-table-column :label="$t(`common['开始时间']`)">
             <template #default="scope">{{ formatter(scope.row.start, "yyyy-MM-dd hh:mm:ss") }}</template>

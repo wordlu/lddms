@@ -85,7 +85,7 @@ module.exports = {
         }
       },
       '/icon': {
-        target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
+        target: 'http://dms.10.86.14.200.nip.io',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
         ws: true,

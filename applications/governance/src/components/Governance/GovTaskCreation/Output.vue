@@ -37,6 +37,7 @@ const getParams = () => {
   const output = props.details ? props.details.output : {}
   const connector = output ? output.connector : {}
   const params = connector ? connector.params : {}
+  delete params.password
   return params
 }
 
