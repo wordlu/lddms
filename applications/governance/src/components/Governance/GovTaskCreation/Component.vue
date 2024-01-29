@@ -122,9 +122,13 @@ const creation = () => {
       })
       window.history.pushState(null,'',`/governance/tasks`)
     }).catch(err => {
-      const {response: {data: {errorMessage}}} = err
+      let msg = t(`common['操作失败']`)
+      const {response:{data:{errors}}} = err
+      if(errors && errors[0]) {
+        msg = errors[0]['detail']
+      }
       ElMessage({
-        message: errorMessage ? errorMessage : t(`common['操作失败']`),
+        message: msg,
         type: 'error',
       })
     })
