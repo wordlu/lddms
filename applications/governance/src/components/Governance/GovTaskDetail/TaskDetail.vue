@@ -3,9 +3,36 @@
     <div class="panel">
       <div class="mid-panel">
         <el-descriptions :title="$t(`overview['任务详情']`)">
-          <el-descriptions-item label="ID:">{{getDetailValue('id')}}</el-descriptions-item>
-          <el-descriptions-item :label="$t(`overview['任务名']`)">{{getDetailValue('name')}}</el-descriptions-item>
-          <el-descriptions-item :label="$t(`overview['任务描述']`)">{{getDetailValue('desc')}}</el-descriptions-item>
+          <el-descriptions-item label="ID:">
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              :content="getDetailValue('id')"
+              placement="top-start"
+            >
+              <span>{{getDetailValue('id')}}</span>
+            </el-tooltip>
+          </el-descriptions-item>
+          <el-descriptions-item :label="$t(`overview['任务名']`)">
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              :content="getDetailValue('name')"
+              placement="top-start"
+            >
+              <span>{{getDetailValue('name')}}</span>
+            </el-tooltip>
+          </el-descriptions-item>
+          <el-descriptions-item :label="$t(`overview['任务描述']`)">
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              :content="getDetailValue('desc')"
+              placement="top-start"
+            >
+              <span>{{getDetailValue('desc')}}</span>
+            </el-tooltip>
+          </el-descriptions-item>
           <el-descriptions-item :label="$t(`common['类型']`)">{{getDetailValue('cat')}}</el-descriptions-item>
           <el-descriptions-item :label="$t(`common['状态']`)">{{getDetailValue('status')}}</el-descriptions-item>
           <el-descriptions-item :label="$t(`common['创建时间']`)">{{formatter(getDetailValue('created'), "yyyy-MM-dd hh:mm:ss")}}</el-descriptions-item>
@@ -108,6 +135,14 @@ const formatter = (thistime: any, fmt: string) => {
   .mid-panel {
     display: flex;
     flex-direction: row;
+  }
+
+  :deep(.el-descriptions__cell) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 8px;
+    cursor: pointer;
   }
 
   .title-panel {
