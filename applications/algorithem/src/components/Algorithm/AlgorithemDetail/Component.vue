@@ -155,6 +155,7 @@
         </el-tab-pane>
         <el-tab-pane :label="$t(`algorithm['参数']`)" name="params">
           <Params 
+            :name="details ? details.name : ''"
             :arguments="algorithmVersion0Data.arguments"
             :algorithemversionId="algorithmVersion0Data.id"
             :algorithemId="$route.params.id" ></Params>

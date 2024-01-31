@@ -105,7 +105,8 @@ const { t } = useI18n()
 const props = defineProps({
   algorithemversionId: String,
   algorithemId: String,
-  arguments: Object
+  arguments: Object,
+  name: String
 })
 
 interface Row {
@@ -207,16 +208,7 @@ const scriptRulesEgo = (item,index) => {
 }
 
 const submitForm = async (formEl: any) => {
-  // if (!formEl) return
-  // await formEl.validate((valid: any, fields: any) => {
-  //   if (valid) {
-  //     creation()
-
-  //   } else {
-  //     console.log('error submit!', fields)
-  //   }
-  // })
-  window.history.pushState(null, '', `/algorithem/detail/${props.algorithemId}/params/creation?version0=${props.algorithemversionId}`)
+  window.history.pushState(null, '', `/algorithem/detail/${props.algorithemId}/params/creation?name=${props.name}&version0=${props.algorithemversionId}`)
 }
 
 // 创建参数

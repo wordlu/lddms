@@ -4,7 +4,7 @@
       <el-breadcrumb-item :to="{ path: '/algorithem/algorithempanel' }">{{ $t('algorithm["算法库"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/lists' }">{{ $t('algorithm["算法列表"]') }}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/algorithem/detail/' + $route.params.algorithemId }">{{
-        $route.params.algorithemId }}</el-breadcrumb-item>
+        $route.query.name }}</el-breadcrumb-item>
       <el-breadcrumb-item>{{ $t('algorithm["创建版本"]') }}</el-breadcrumb-item>
     </el-breadcrumb>
     <!-- <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
