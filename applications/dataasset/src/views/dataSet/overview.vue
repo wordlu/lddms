@@ -396,6 +396,7 @@ export default {
       flex-direction: column;
       justify-content: center;
       position: relative;
+      min-height: 120px;
 
       .date {
         position: absolute;

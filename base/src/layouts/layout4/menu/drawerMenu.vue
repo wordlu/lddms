@@ -1,7 +1,7 @@
 <template>
   <div id="dms-drawerMenu">
     <!-- <el-button icon="el-icon-menu" " size="medium"></el-button> -->
-    <i class="el-icon-s-unfold drawer-icon" @click="drawer = true" v-show="drawer == false"></i>
+    <i class="el-icon-s-unfold drawer-icon" @click="drawerClick" v-show="drawer == false"></i>
     <i class="el-icon-s-fold drawer-icon"  @click="drawer = false" v-show="drawer == true"></i>    
     <div class="border-right"></div>
     <el-drawer
@@ -34,6 +34,7 @@
   </div>
 </template>
 <script>
+import Cookies from 'js-cookie'
 export default {
   data(){
     return{
@@ -114,6 +115,10 @@ export default {
     handleClose() {
       console.log("close drawer")
       this.drawer = false
+    },
+    drawerClick() {
+      const account = Cookies.get('account')
+      if (account !== "liangdao.demo") this.drawer = true
     },
   }
 }

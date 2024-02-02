@@ -369,6 +369,7 @@ const actions = {
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
       const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      const account = Cookies.get('account')
       // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
         const client = res.client;
@@ -505,8 +506,17 @@ const actions = {
               name:'Dashboard'
             }
           )
-        }
-        else{
+        } else if (client.client_name == 'shell' && account === "liangdao.demo") {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: '/dataasset/overview',
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        } else{
           accessRoutes.push(
             {
               path: '/',
