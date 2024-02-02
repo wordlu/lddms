@@ -40,7 +40,7 @@
         <div class="options">
           <el-select v-model="value1" class="m-2" :placeholder="$t(`common['请选择']`)" size="small" @change="selectValue1">
             <el-option :label="$t(`overview['存储量']`)" value="size" />
-            <el-option :label="$t(`overview['个数']`)" value="count" />
+            <el-option :label="$t(`overview['项目个数']`)" value="count" />
           </el-select>
           <el-select v-model="value2" class="m-2" :placeholder="$t(`common['请选择']`)" size="small" @change="selectValue2">
             <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
