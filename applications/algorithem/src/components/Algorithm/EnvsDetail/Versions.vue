@@ -12,7 +12,7 @@
             <el-button type="text" :disabled="current === 0" :icon="ArrowLeftBold" @click="prevPage" />
           </div>
           <div class="ver-mid">
-            <el-button type="info" class="info-btn" plain :disabled="true || !currentRow.id" @click="remove" :icon="Delete">{{ $t(`common['删除']`) }}</el-button>
+            <el-button type="info" class="info-btn" plain :disabled="!currentRow.id" @click="remove" :icon="Delete">{{ $t(`common['删除']`) }}</el-button>
           </div>
         </div>
       </div>
@@ -23,14 +23,14 @@
           :data="tableData" 
           style="width: 100%"
         >
-          <!-- <el-table-column label=""  width="65">
+          <el-table-column label=""  width="65">
             <template #default="scope">
               <el-radio 
                 :label="scope.$index"
                 v-model="radio"
                 @change.native="getCurrentRow(scope.row)">&nbsp;</el-radio>
             </template>
-          </el-table-column> -->
+          </el-table-column>
           <!-- <el-table-column type="selection" width="55" /> -->
           <el-table-column label="ID" property="id"></el-table-column>
           <el-table-column property="version" :label="$t(`algorithm['版本号']`)" width="300">

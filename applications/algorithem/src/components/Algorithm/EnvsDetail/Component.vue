@@ -12,7 +12,7 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" disabled @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
+            <el-button type="info" plain class="info-btn" @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>
@@ -31,7 +31,7 @@
       <el-tabs v-model="activeName" class="layer-tabs" @tab-click="handleClick">
         <el-tab-pane :label="$t(`algorithm['代码']`)" name="code">
           <div class="editor">
-            <Editor language="dockerfile" :content="codeContent" :zipUrl="zipUrl" theme="dracula" :hideButton="true" :height="500" :title="$t(`algorithm['环境代码']`)" @onsave="onsave"></Editor>
+            <Editor language="dockerfile" :content="codeContent" :zipUrl="zipUrl" theme="dracula" :hideButton="false" :height="500" :title="$t(`algorithm['环境代码']`)" @onsave="onsave"></Editor>
           </div>
         </el-tab-pane>
         <el-tab-pane :label="$t(`algorithm['版本']`)" name="versions">

@@ -13,8 +13,8 @@
             </div>
           </div>
           <el-descriptions>
-            <el-descriptions-item label="gpu:">{{ regularConfigData.gpu }}</el-descriptions-item>
-            <el-descriptions-item label="cpu:">{{ regularConfigData.cpu }}</el-descriptions-item>
+            <el-descriptions-item label="GPU:">{{ regularConfigData.gpu }}</el-descriptions-item>
+            <el-descriptions-item label="CPU:">{{ regularConfigData.cpu }}</el-descriptions-item>
             <el-descriptions-item :label="$t(`algorithm['内存']`) + ':'">{{ regularConfigData.memory }}</el-descriptions-item>
           </el-descriptions>
         </div>

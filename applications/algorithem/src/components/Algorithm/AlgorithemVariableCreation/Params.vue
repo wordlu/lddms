@@ -1,14 +1,5 @@
 <template>
   <div class="container">
-    <!-- <div class="panel">
-      <div class="mid-panel">
-        <div class="mid-group">
-          <div class="ver-mid">
-            <el-button type="primary" class="info-btn save-btn" @click="submitForm(ruleFormRef)">编辑</el-button>
-          </div>
-        </div>
-      </div>
-    </div> -->
     <div class="list">
       <el-form ref="ruleFormRef" :rules="rules" :model="ruleForm">
         <el-form-item>
@@ -48,7 +39,9 @@ import { Plus, Delete } from "@element-plus/icons-vue" // eslint-disable-line
 import { patchItem, findAll, findItem  } from '@/api/jsonApi'
 import gostore from '@/services/algorithm-store'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
+const route = useRoute()
 const { t } = useI18n()
 const props = defineProps({
   algorithemversionId: String,
@@ -73,11 +66,24 @@ const ruleFormRef = ref()
 const algorithmVersion0Data = ref<any>({})
 const rules = reactive<FormRules<Row>>({})
 
-const getVersion0Data = async () => {
-  findItem('algorithmversions', props.algorithemversionId, {}).then(res => {
+  const getVersion0Data = async () => {
+  const params = {
+    'filter[version]': 0,
+    algorithm: route.params.algorithemId,
+  }
+  findAll('algorithmversions', params).then(res => {
     const layerversion = gostore.sync(res.data)
-    algorithmVersion0Data.value = layerversion
-    setArguments(algorithmVersion0Data.value.arguments)
+    algorithmVersion0Data.value = layerversion[0]
+    resetData(algorithmVersion0Data.value)
+  })
+}
+
+const resetData = (data) => {
+  ruleForm.parameter = Object.keys(data.config.env).map(it => {
+    return {
+      key: it,
+      value: data.config.env[it]
+    }
   })
 }
 
@@ -98,7 +104,7 @@ const deleteScriptegoParam = (index) => {
 
 const scriptRulesEgo = (item,index) => {
   if(ruleForm.parameter[index]){
-    let specialKey = ruleForm.parameter[index].key.replace(/^[a-z]([_a-z0-9]{0,30})$/g,'');
+    let specialKey = ruleForm.parameter[index].key.replace(/^[a-zA-z0-9][a-zA-Z0-9_]+[a-zA-z]{0,64}$/g,'');
     return specialKey;
   }else{
     return false
@@ -157,20 +163,22 @@ const creation = () => {
         id: props.algorithemversionId,
         attributes: {
           config: {
-            env: env
+            env: env,
+            gpu: algorithmVersion0Data.value.config.gpu,
+            resources: algorithmVersion0Data.value.config.resources
           }
         }
       }
     }
     patchItem('algorithmversions', params).then(res => {
       ElMessage({
-        message: t(`algorithm['创建成功']`),
+        message: t(`algorithm['编辑环境变量']`),
         type: 'success',
       })
       window.history.pushState(null, '', `/algorithem/detail/${props.algorithemId}`)
     }).catch(err => {
       const {response:{data:{errors}}} = err
-      let msg = t(`algorithm['发布版本失败']`)
+      let msg = t(`algorithm['编辑环境变量失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
         msg =  t(`algorithm['${errmsg}']`)

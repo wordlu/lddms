@@ -83,6 +83,13 @@
             :algorithemversionId="details.id"
             :algorithemId="$route.params.id" ></Params>
         </el-tab-pane>
+        <el-tab-pane :label="$t(`algorithm['配置']`)" name="config">
+          <Config 
+            :name="details ? details.name : ''"
+            :configData="details.config"
+            :algorithemversionId="details.id"
+            :algorithemId="$route.params.id" ></Config>
+        </el-tab-pane>
       </el-tabs>
     </div>
 
@@ -110,6 +117,9 @@
               </el-option>
             </el-select>
           </el-form-item>
+          <el-form-item :label="$t(`algorithm['算法展示名称']`)" prop="name">
+            <el-input v-model="form1.resourcetitle" />
+          </el-form-item>
         </el-form>
       <template #footer>
         <span class="dialog-footer">
@@ -128,6 +138,7 @@ import { ArrowRight, Plus, Delete } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted, h } from "vue"
 import Versions from './Versions.vue'
 // import Alias from './Alias.vue'
+import Config from './Config.vue'
 import Params from './Params.vue'
 import Editor from "@/components/Algorithm/Common/fileTreeEditor.vue"
 import type { TabsPaneContext } from 'element-plus'
@@ -140,13 +151,15 @@ import {funcReleaseToSpace } from '@/api/api'
 import type { FormRules} from "element-plus"
 
 interface Row {
-  space: String
+  space: String,
+  resourcetitle?: String
 }
 const route = useRoute();
 const { t } = useI18n()
 
 const form1 = reactive({
-  space: ''
+  space: '',
+  resourcetitle: ''
 })
 const alias = ref<any>([])
 
@@ -181,7 +194,8 @@ const publishAlgoSubmit = (formEl) => {
       const params = {
         "resourcetype": "algorithm",
         "resourceid": route.params.versionId,
-        "spaceid": form1.space
+        "spaceid": form1.space,
+        "resourcetitle": form1.resourcetitle
       }
       funcReleaseToSpace(params).then(res => {
         ElMessage({

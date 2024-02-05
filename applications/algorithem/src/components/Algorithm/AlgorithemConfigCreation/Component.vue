@@ -19,7 +19,7 @@
             <span style="font-style: normal; margin-right: 10px">核</span>
           </template> </el-input>
       </el-form-item>
-      <el-form-item label="内存" prop="memory">
+      <el-form-item :label="$t(`algorithm['内存']`)" prop="memory">
         <el-input type="number" v-model="form.memory" :min="128" :max="10240">
           <template #suffix >
             <span style="font-style: normal; margin-right: 10px">MB</span>
@@ -41,7 +41,6 @@ import { patchItem, findAll } from '@/api/jsonApi'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import type { FormRules } from "element-plus"
-import Params from './Params.vue'
 import { useI18n } from 'vue-i18n'
 import gostore from '@/services/algorithm-store'
 
