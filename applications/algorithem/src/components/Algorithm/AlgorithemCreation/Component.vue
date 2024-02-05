@@ -52,8 +52,8 @@ const rules = reactive<FormRules<Row>>({
     { required: true, message: t(`algorithm['请输入名称']`), trigger: 'blur' },
     {
       required: true,
-      pattern: /^[a-zA-z0-9][a-zA-Z0-9_\-]+[a-zA-z]{0,64}$/,
-      message: t(`algorithm['名称只能包含字母数字连字符和下划线']`),
+      pattern: /^[a-zA-z0-9][a-zA-Z0-9_]+[a-zA-z]{0,64}$/,
+      message: t(`algorithm['名称只能包含字母数字和下划线']`),
       trigger: 'blur'
     }
   ],

@@ -7,6 +7,8 @@ import AlgorithemVersionDetail from '../components/Algorithm/AlgorithemVersionDe
 import AlgorithemVersionCreation from '../components/Algorithm/AlgorithemVersionCreation/Component.vue'
 import AlgorithemAliasDetail from '../components/Algorithm/AlgorithemAliasDetail/Component.vue'
 import AlgorithemParamsCreation from '../components/Algorithm/AlgorithemParamsCreation/Component.vue'
+import AlgorithemenvVariableDetail from '../components/Algorithm/AlgorithemVariableCreation/Component.vue'
+import AlgorithemConfigDetail from '../components/Algorithm/AlgorithemConfigCreation/Component.vue'
 import AlgorithemsLayers from '../components/Algorithm/LayersList/Component.vue'
 import LayerDetail from '../components/Algorithm/LayerDetail/Component.vue'
 import LayerCreation from '../components/Algorithm/LayerCreation/Component.vue'
@@ -52,10 +54,14 @@ const router = createRouter({
               path: 'detail/:algorithemId/version/creation',
               component:AlgorithemVersionCreation
           },
-          // {
-          //     path: 'detail/:algorithemId/alias/:aliasId',
-          //     component:AlgorithemAliasDetail
-          // },
+          {
+              path: 'detail/:algorithemId/config/creation',
+              component:AlgorithemConfigDetail
+          },
+          {
+            path: 'detail/:algorithemId/envVariable/creation',
+            component:AlgorithemenvVariableDetail
+        },
           {
               path: 'detail/:algorithemId/params/creation',
               component:AlgorithemParamsCreation

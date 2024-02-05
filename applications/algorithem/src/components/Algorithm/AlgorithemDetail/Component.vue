@@ -160,6 +160,13 @@
             :algorithemversionId="algorithmVersion0Data.id"
             :algorithemId="$route.params.id" ></Params>
         </el-tab-pane>
+        <el-tab-pane :label="$t(`algorithm['配置']`)" name="config">
+          <Config 
+            :name="details ? details.name : ''"
+            :configData="algorithmVersion0Data.config"
+            :algorithemversionId="algorithmVersion0Data.id"
+            :algorithemId="$route.params.id" ></Config>
+        </el-tab-pane>
         <el-tab-pane :label="$t(`algorithm['版本']`)" name="versions">
           <Versions 
             :name="details ? details.name : ''"
@@ -174,6 +181,7 @@
 import { ArrowRight, Plus, Delete } from "@element-plus/icons-vue"
 import { ref, reactive, onMounted } from "vue"
 import Versions from './Versions.vue'
+import Config from './Config.vue'
 // import Alias from './Alias.vue'
 import Params from './Params.vue'
 import Editor from "@/components/Algorithm/Common/fileTreeEditor.vue"
@@ -206,7 +214,7 @@ const layerOptions = ref<any>([])
 const allLayerData = ref<any>([])
 const layerversionOptions = ref<any>([])
 const dialogVisible = ref<boolean>(false)
-const activeName = ref<string>("code")
+const activeName = ref<string>("config")
 const details = ref<any>({})
 const zipUrl = ref<string>('')
 const codeContent = ref<string>('')
