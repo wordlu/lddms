@@ -71,9 +71,9 @@ const getVersion0Data = async () => {
 }
 
 const resetData = (data) => {
-  form.cpu = data.config.resources.cpu
+  form.cpu = data.config.resources.cpu ? Number(data.config.resources.cpu) : 0
   form.gpu = data.config.gpu
-  form.memory = data.config.resources.memory
+  form.memory = data.config.resources.memory ? Number(data.config.resources.memory) : 0
 }
 
 const getGpuList = async () => {
@@ -132,8 +132,8 @@ const creation = () => {
             env: algorithmVersion0Data.value.config.env,
             gpu: form.gpu,
             resources: {
-              cpu: form.cpu,
-              memory: form.memory
+              cpu: Number(form.cpu),
+              memory: Number(form.memory)
             }
           }
         }

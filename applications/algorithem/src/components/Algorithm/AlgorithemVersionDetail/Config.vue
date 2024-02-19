@@ -66,8 +66,8 @@ watch(
 
 const setConfigData = (data:any) => {
   regularConfigData.gpu = data.gpu
-  regularConfigData.cpu = data.resources.cpu
-  regularConfigData.memory = data.resources.memory
+  regularConfigData.cpu = data.resources.cpu ? Number(data.resources.cpu) : 0
+  regularConfigData.memory = data.resources.memory ? Number(data.resources.memory) : 0
   tableData.value = Object.keys(data.env).map(it => {
     return {
       key: it,
@@ -87,7 +87,7 @@ const tableData = ref<Row[]>([])
 const tabName = ref<string>("regularConfig")
 const regularConfigData = reactive({
   gpu: '',
-  cpu: '',
+  cpu: 0,
   memory: 0
 })
 const handleClick = (tab: TabsPaneContext, event: Event) => {
