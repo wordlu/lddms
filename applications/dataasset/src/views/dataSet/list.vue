@@ -14,7 +14,7 @@
     </div>
     <!-- 筛选 -->
     <div class="search">
-      <!-- <div class="search-input">
+      <div class="search-input">
         <el-input
           :placeholder="$t(`common['搜索数据集名称']`)"
           prefix-icon="el-icon-search"
@@ -23,7 +23,7 @@
           v-model="search.input">
         </el-input>
         <div class="vertical"></div>
-      </div> -->
+      </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
         :reAllTags="reAllTags"
