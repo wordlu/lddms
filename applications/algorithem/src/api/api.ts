@@ -17,7 +17,6 @@ export function funcReleaseToSpace(data:any) {
   })
 }
 
-
 export function funcGovernanceTask(data:any) {
   return request({
     url: `http://dms${window.server.domain}/api/func-governance-task`,
