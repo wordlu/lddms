@@ -142,13 +142,13 @@ const creation = () => {
     }
     patchItem('algorithmversions', params).then(res=>{
       ElMessage({
-        message:  t(`algorithm['"编辑基本设置成功']`),
+        message:  t(`algorithm['编辑基本设置成功']`),
         type: 'success',
       })
       window.history.pushState(null, '', `/algorithem/detail/${route.params.algorithemId}`)
     }).catch((err) => {
       const {response:{data:{errors}}} = err
-      let msg = t(`algorithm['"编辑基本设置失败']`)
+      let msg = t(`algorithm['编辑基本设置失败']`)
       if(errors && errors[0]) {
         const errmsg = errors[0]['detail']
         msg =  t(`algorithm['${errmsg}']`)
