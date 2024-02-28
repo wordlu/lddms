@@ -12,7 +12,7 @@
             <b>{{ details ? details.name : '' }}</b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
+            <el-button type="primary" class="info-btn" @click="createVersion">{{ $t('algorithm["发布版本"]') }}</el-button>
             <!-- <el-button type="info" plain class="info-btn" @click="remove">删除</el-button> -->
           </div>
         </div>

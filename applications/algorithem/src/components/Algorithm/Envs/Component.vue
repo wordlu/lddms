@@ -11,7 +11,7 @@
             <b class="title">{{ $t('algorithm["环境"]') }}<span class="count">({{ count }})</span></b>
           </div>
           <div class="info-btn-group">
-            <el-button type="info" plain class="info-btn" @click="create" :icon="Plus">{{ $t('algorithm["创建环境"]') }}</el-button>
+            <el-button type="primary" class="info-btn" @click="create" :icon="Plus">{{ $t('algorithm["创建环境"]') }}</el-button>
             <el-button type="info" plain class="info-btn" :disabled="!currentRow.id" @click="remove"
               :icon="Delete">{{ $t('common["删除"]') }}</el-button>
             <el-button type="info" plain class="info-btn" @click="queryAlgorithemData(current)"

@@ -74,7 +74,7 @@ const rules = reactive<FormRules<Row>>({
     }
   ],
   cat: [
-    { required: true, message: t(`algorithm['请选择类型']`), trigger: 'blur' },
+    { required: true, message: t(`algorithm['请选择类型']`), trigger: 'change' },
   ],
 })
 
