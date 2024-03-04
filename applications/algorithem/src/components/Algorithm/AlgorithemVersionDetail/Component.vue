@@ -165,7 +165,7 @@ const alias = ref<any>([])
 
 const rules = reactive<FormRules<Row>>({
     space: [
-        { required: true, message: t(`algorithm['请选择空间']`), trigger: 'blur' },
+        { required: true, message: t(`algorithm['请选择空间']`), trigger: 'change' },
     ],
 })
 const form1Ref = ref()
