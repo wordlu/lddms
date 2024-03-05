@@ -117,7 +117,7 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item :label="$t(`algorithm['算法展示名称']`)" prop="name">
+          <el-form-item :label="$t(`algorithm['算法展示名称']`)" prop="resourcetitle">
             <el-input v-model="form1.resourcetitle" />
           </el-form-item>
         </el-form>
