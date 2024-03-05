@@ -14,13 +14,13 @@
         </el-select>
       </el-form-item>
       <el-form-item label="CPU" prop="cpu">
-        <el-input v-model="form.cpu" type="number" :min="1" :max="24">
+        <el-input v-model="form.cpu">
           <template #suffix >
             <span style="font-style: normal; margin-right: 10px">核</span>
           </template> </el-input>
       </el-form-item>
       <el-form-item :label="$t(`algorithm['内存']`)" prop="memory">
-        <el-input type="number" v-model="form.memory" :min="128" :max="10240">
+        <el-input v-model="form.memory">
           <template #suffix >
             <span style="font-style: normal; margin-right: 10px">MB</span>
           </template> 
@@ -89,24 +89,44 @@ const getGpuList = async () => {
 getVersion0Data()
 getGpuList()
 
+const  checkcpuValue = (rule, value, callback) => {
+  if (value === '') {
+    callback(new Error(t(`algorithm['请输入cpu']`) ));
+  } else if (isNaN(value)) {
+    callback(new Error( ));
+  } else {
+    const inputValue = parseFloat(value);
+    if (inputValue < 0 || inputValue > 24) {
+      callback(new Error( t(`algorithm['输入值必须在0到24之间']`) ));
+    } else {
+      callback();
+    }
+  }
+}
+
+const checkmemoryValue = (rule, value, callback) => {
+  if (value === '') {
+    callback(new Error( t(`algorithm['请输入内存']`) ));
+  } else if (isNaN(value)) {
+    callback(new Error( t(`algorithm['请输入数字']`)));
+  } else {
+    const inputValue = parseFloat(value);
+    if (inputValue < 128 || inputValue > 10240) {
+      callback(new Error(t(`algorithm['输入值必须在128到10240之间']`)));
+    } else {
+      callback();
+    }
+  }
+}
+
 const rules = reactive<FormRules<Row>>({
   cpu: [
     { required: true, message: t(`algorithm['请输入cpu']`), trigger: 'blur' },
-    {
-      required: true,
-      pattern: /^[0-9]{0,64}$/,
-      message: t(`algorithm['名称只能包含数字']`),
-      trigger: 'blur'
-    }
+    { validator: checkcpuValue, trigger: 'blur' }
   ],
   memory: [
-  { required: true, message: t(`algorithm['请输入内存']`), trigger: 'blur' },
-    {
-      required: true,
-      pattern: /^[0-9]{0,64}$/,
-      message: t(`algorithm['名称只能包含数字']`),
-      trigger: 'blur'
-    }
+    { required: true, message: t(`algorithm['请输入内存']`), trigger: 'blur' },
+    { validator: checkmemoryValue, trigger: 'blur' }
   ],
 })
 const submitForm = async (formEl: any) => {
