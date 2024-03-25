@@ -97,7 +97,7 @@ const  checkcpuValue = (rule, value, callback) => {
   } else {
     const inputValue = parseFloat(value);
     if (inputValue < 0 || inputValue > 24) {
-      callback(new Error( t(`algorithm['输入值必须在0到24之间']`) ));
+      callback(new Error( t(`algorithm['输入值必须在1到24之间']`) ));
     } else {
       callback();
     }
