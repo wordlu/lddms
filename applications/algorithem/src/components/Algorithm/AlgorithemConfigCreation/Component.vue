@@ -91,9 +91,9 @@ getGpuList()
 
 const  checkcpuValue = (rule, value, callback) => {
   if (value === '') {
-    callback(new Error(t(`algorithm['请输入cpu']`) ));
+    callback(new Error( t(`algorithm['请输入cpu']`) ));
   } else if (isNaN(value)) {
-    callback(new Error( ));
+    callback(new Error( t(`algorithm['请输入数字']`) ));
   } else {
     const inputValue = parseFloat(value);
     if (inputValue < 0 || inputValue > 24) {

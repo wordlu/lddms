@@ -98,6 +98,10 @@ const isJSON = (str: string) => {
 
 const onsave = (edt: string) => {
     if (!policyDetails.value.name) {
+      ElMessage({
+        message: t(`userlist['请输入策略名称']`),
+        type: 'error',
+      })
         return
     } 
 
