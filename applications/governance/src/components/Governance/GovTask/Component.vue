@@ -49,8 +49,8 @@
               <el-button v-for="tag in scope.row.tags" link :key="tag">{{ tag }}</el-button>
             </template>
           </el-table-column> -->
-          <el-table-column property="trigger-id" :label="$t(`overview['触发器']`)" width="150" />
-          <el-table-column property="proposal-id" :label="$t(`overview['方案']`)" width="150" />
+          <el-table-column property="trigger-name" :label="$t(`overview['触发器']`)" width="150" />
+          <el-table-column property="proposal-name" :label="$t(`overview['方案']`)" width="150" />
           <el-table-column property="status" :label="$t(`common['状态']`)" width="120" />
           <el-table-column :label="$t(`common['开始时间']`)">
             <template #default="scope">{{ formatter(scope.row.start, "yyyy-MM-dd hh:mm:ss") }}</template>

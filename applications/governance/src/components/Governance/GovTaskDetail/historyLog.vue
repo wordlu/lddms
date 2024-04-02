@@ -40,6 +40,7 @@ export default {
     line-height: 32px;
     color: #606266;
     text-align: left;
+    white-space: pre-line;
   }
 }
 </style>
