@@ -117,41 +117,9 @@ export default {
               self.loading =false
               this.$router.push({path:'/'})
             })
-            // let notSystem = false;
-            // await this.$systemApi['findclient']('client').then(async res=>{
-            //   res.data.forEach(item => {
-            //     if(item.client_name == _obj.location.host.split('.')[0]){
-            //       systemId = item.client_id;
-            //       notSystem = true
-            //     }
-            //   });
-            //   if(notSystem){
-            //     await this.$store.dispatch('operation/ssrlogin', {
-            //       code:_obj.location.href.split('code=')[1],
-            //       redirect_uri:_obj.location.href.split('?')[0],
-            //       systemId:systemId
-            //     }).then(res=>{
-            //       self.loading =false
-            //       this.$router.push({path:'/'})
-            //     })
-            //   }else{
-            //     Cookies.remove('Token')
-            //     Cookies.remove('refresh_token')
-            //     Cookies.remove('systemId')
-            //     Cookies.remove('roles')
-            //     location.href = this.keycloakInfo.logout
-            //   }
-            // })
           }
         }
       }else{
-        // this.$systemApi['findclient']('client').then(res=>{
-        //   this.options = res.data
-        //   if(res.data.length > 0){
-        //     this.ruleForm.system = res.data[0].client_name
-        //     this.ruleForm.systemId = res.data[0].client_id
-        //   }
-        // })
         this.ruleForm.system = keycloakInfo.client_name
         this.ruleForm.systemId = keycloakInfo.client_id
       }

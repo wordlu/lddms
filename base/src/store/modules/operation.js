@@ -284,11 +284,15 @@ const actions = {
       Cookies.remove('refresh_token',options)
       Cookies.remove('systemId',options)
       Cookies.remove('roles',options)
+      Cookies.remove('frontendArray',options)
+      Cookies.remove('account',options)
 
       Cookies.remove('Token')
       Cookies.remove('refresh_token')
       Cookies.remove('systemId')
       Cookies.remove('roles')
+      Cookies.remove('frontendArray')
+      Cookies.remove('account')
     resolve('logout')
     })
   },
@@ -575,16 +579,16 @@ const actions = {
       })
     })
   },
-  getCommandInfo({ commit, dispatch }){
-    return new Promise(async (resolve,reject) => {
-      $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
-        commit('SET_COMMUNICATIONINFO',res.data)
-        resolve(res.data)
-      }).catch((error)=>{
-        reject(error)
-      })
-    })
-  },
+  // getCommandInfo({ commit, dispatch }){
+  //   return new Promise(async (resolve,reject) => {
+  //     $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
+  //       commit('SET_COMMUNICATIONINFO',res.data)
+  //       resolve(res.data)
+  //     }).catch((error)=>{
+  //       reject(error)
+  //     })
+  //   })
+  // },
   setMicroApps({ commit, dispatch },setApps){
     return new Promise(async resolve => {
 
