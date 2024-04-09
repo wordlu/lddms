@@ -20,23 +20,6 @@
           </div>
         </div>
         <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 9px;"/>
-        <!-- <div class="userSet langs" @click="clickLangs">
-          <span class="account">
-            {{ $i18n.locale }}
-          </span>
-          <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
-          <div class="dropdown" v-if="showLangsDropdown">
-            <div class="dropdown-item" @click="Language('zh')" v-show="$i18n.locale !== 'zh'">
-             zh
-            </div>
-            <div class="dropdown-item"  @click="Language('en')" v-show="$i18n.locale !== 'en'">
-             en
-            </div>
-            <div class="dropdown-item"  @click="Language('jp')" v-show="$i18n.locale !== 'jp'">
-             jp
-            </div>
-          </div>
-        </div> -->
       </div>
     </div>
     <!-- <div class="breadcrumb"> -->

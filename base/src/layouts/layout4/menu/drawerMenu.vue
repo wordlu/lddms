@@ -14,8 +14,8 @@
       :before-close="handleClose">
       <div class="container">
         <div class="col">
-          <div class="category-item" v-for="category in categoryArray" :key="category.title">
-            <div class="title ">{{ category.title }}</div>
+          <div class="category-item" v-for="category in filterActions(categoryArray)" :key="category.title">
+            <div class="title">{{ category.title }}</div>
             <div class="products">
               <div class="item "  v-for="item in category.productArray" :key="item.title" @click="clickdrawerMenu(item.url)">
                 <div class="info">
@@ -49,12 +49,15 @@ export default {
       return [
         {
           title: this.$t(`common['首页']`),
+          menu_policy: 'menuhomepage',
           productArray: [{
             title: this.$t(`Menu['概览']`),
+            menu_policy: 'menulanding',
             url: '/landing/landing'
           }]
         }, {
           title: this.$t(`Menu['系统管理']`),
+          menu_policy: 'menusystemmanagement',
           productArray: [
           // {
           //   title: '工作空间列表',
@@ -62,36 +65,47 @@ export default {
           // }, 
           {
             title: this.$t(`Menu['项目列表']`),
+            menu_policy: 'menulandingprojects',
             url: '/landing/projects'
           }, {
             title: this.$t(`Menu['权限管理']`),
+            menu_policy: 'menudmsshelluserlist',
             url: '/dmsshell/userlist'
           }]
         }, {
           title: this.$t(`Menu['数据治理']`),
+          menu_policy: 'menudatagovernance',
           productArray: [{
             title: this.$t(`Menu['存储管理']`),
+            menu_policy: 'menudatastorestorage',
             url: '/datastore/storage'
           }, {
             title: this.$t(`Menu['标签管理']`),
+            menu_policy: 'menutagLibrarytagLibList',
             url: '/tagLibrary/tagLibList'
           }, {
             title: this.$t(`Menu['治理集成']`),
+            menu_policy: 'menugovernanceoverview',
             url: '/governance/overview'
           }, {
             title: this.$t(`Menu['数据资产管理']`),
+            menu_policy: 'menudataassetoverview',
             url: '/dataasset/overview'
           }]
         }, {
           title: this.$t(`Menu['算法/模型研发']`),
+          menu_policy: 'menualgorithemresearch',
           productArray: [{
             title: this.$t(`Menu['算法库研发']`),
+            menu_policy: 'menualgorithemalgorithempanel',
             url: '/algorithem/algorithempanel'
           },{
             title: this.$t(`Menu['数据编织空间研发']`),
+            menu_policy: 'menulandingwovespaces',
             url: '/landing/wovespaces'
           },{
             title: this.$t(`Menu['数据项目研发']`),
+            menu_policy: 'menulandingdataprojects',
             url: '/landing/dataprojects'
           }]
         },
@@ -99,6 +113,18 @@ export default {
     }
   },
   methods:{
+    filterActions(categoryArray) {
+      const frontendArray = Cookies.get('frontendArray')
+      if (frontendArray) {
+        const targetPolicies = frontendArray.split(',')
+        const filteredData = categoryArray.map(item => ({
+          ...item,
+          productArray: item.productArray.filter(product => targetPolicies.includes(product.menu_policy))
+        })).filter(item => item.productArray.length > 0);
+        return filteredData;
+      }
+      return []
+    },
     Language() {
       if (this.$i18n.locale === 'zh') {
         this.$i18n.locale = 'en'

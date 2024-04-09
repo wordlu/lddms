@@ -365,6 +365,29 @@ const actions = {
       })
     })
   },
+  //获取权限列表
+  getActions(){
+    return new Promise(async (resolve,reject) => {
+      axios({
+        url: `http://${window.server.ssoPrefix}/api/access-policy/action`,
+        method: 'get',
+        headers: {
+          'Ld-Project': 'shell',
+          'Authorization': Cookies.get('Token'),
+        },
+      }).then(res=>{
+        const frontendArray = res.data.frontend
+        if (frontendArray.length > 0) {
+          Cookies.remove('frontendArray')
+          Cookies.set('frontendArray', frontendArray.toString());
+        }
+        resolve(res.data)
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  },
+
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
@@ -532,6 +555,8 @@ const actions = {
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         resolve(accessRoutes)
+        //获取权限列表的请求
+        store.dispatch('operation/getActions')
       }).catch((err)=>{
         const options = {
           domain: window.server.domain,
