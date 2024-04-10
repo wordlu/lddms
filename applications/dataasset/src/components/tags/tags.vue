@@ -1,5 +1,5 @@
 <template>
-  <div class="tags">
+  <div class="tags-overflow">
     <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
       <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
@@ -67,10 +67,12 @@ export default {
 </script>
 
 <style lang="scss">
-.tags{
+.tags-overflow{
   display: flex;
   // justify-content: center;
   // align-items: center;
+  max-height: 90px;
+  overflow: auto;
   flex-wrap: wrap;
   .icon-item{
     border-radius: 8px;

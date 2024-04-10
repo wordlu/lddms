@@ -62,7 +62,8 @@
         </template>
       </el-table-column>
       <el-table-column
-      :render-header="renderHeader"
+        :width="200"
+        :render-header="renderHeader"
         :label="$t(`search['标签']`)">
         <template slot-scope="scope">
           <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
