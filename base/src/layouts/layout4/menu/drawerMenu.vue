@@ -114,9 +114,9 @@ export default {
   },
   methods:{
     filterActions(categoryArray) {
-      const frontendArray = Cookies.get('frontendArray')
-      if (frontendArray) {
-        const targetPolicies = frontendArray.split(',')
+      const shellfrontendArray = Cookies.get('shellfrontendArray')
+      if (shellfrontendArray) {
+        const targetPolicies = shellfrontendArray.split(',')
         const filteredData = categoryArray.map(item => ({
           ...item,
           productArray: item.productArray.filter(product => targetPolicies.includes(product.menu_policy))

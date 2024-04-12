@@ -76,7 +76,7 @@ const state = {
     },{
       // 数据存储
       name: "dataasset",
-      entry: "http://localhost:8095/apps/dataasset",
+      entry: "http://localhost:8096/apps/dataasset",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -382,8 +382,8 @@ const actions = {
       }).then(res=>{
         const frontendArray = res.data.frontend
         if (frontendArray.length > 0) {
-          Cookies.remove('frontendArray')
-          Cookies.set('frontendArray', frontendArray.toString());
+          Cookies.remove('shellfrontendArray')
+          Cookies.set('shellfrontendArray', frontendArray.toString());
         }
         resolve(res.data)
       }).catch(error => {
