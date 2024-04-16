@@ -395,7 +395,8 @@ const actions = {
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
-      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      // const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      const cookie_name = 'manager,general'
       const account = Cookies.get('account')
       // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
