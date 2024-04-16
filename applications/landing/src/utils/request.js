@@ -8,7 +8,7 @@
  
   const service = axios.create({
     baseURL: `http://dms${window.server.domain}/api/shell/models`,
-    withCredentials: true, // 跨域请求时携带cookie
+    withCredentials: false,
     timeout: 6000000,
     headers: {
       'Content-Type': 'application/vnd.api+json'

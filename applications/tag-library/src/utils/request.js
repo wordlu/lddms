@@ -6,7 +6,7 @@
   // create an axios instance
   const service = axios.create({
     // baseurl: process.env.VUE_APP_BASE_API, // url = base url + request url
-    withCredentials: true, // send cookies when cross-domain requests
+    withCredentials: false, // send cookies when cross-domain requests
     timeout: 5000000, // request timeout
     headers: {
       'Content-Type':'application/vnd.api+json'

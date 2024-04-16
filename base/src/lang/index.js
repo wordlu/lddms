@@ -3,7 +3,7 @@ import VueI18n from 'vue-i18n'
 import axios from 'axios'
 import Cookies from 'js-cookie'
 
-axios.defaults.withCredentials = true;
+axios.defaults.withCredentials = false;
 // import elementEnLocale from 'element-ui/lib/locale/lang/en' // element-ui lang
 // import elementZhLocale from 'element-ui/lib/locale/lang/zh-CN'// element-ui lang
 // import elementEsLocale from 'element-ui/lib/locale/lang/es'// element-ui lang

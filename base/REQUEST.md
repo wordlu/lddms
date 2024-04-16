@@ -26,7 +26,7 @@ const JsonApiService = axios.create({
     'Content-Type':'application/vnd.api+json' //jsonAPi 特定请求头
   },
   baseURL:'/api/ld_dms_server', //请求地址url可在配置文件中添加代理(vue.config.js)
-  withCredentials: true, // 跨域请求时允许携带cookie
+  withCredentials: false, // 跨域请求时允许携带cookie
   timeout: 30000, // 请求最大时长
   .... // 特殊需求自行定制
 })

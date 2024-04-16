@@ -544,11 +544,13 @@ const actions = {
             }
           )
         } else{
+          let url = new URL(location.href).searchParams.get('redirectUrl')
+          if (!url) url = '/landing/landing'
           accessRoutes.push(
             {
               path: '/',
               component: layout,
-              redirect: '/dmsshell/userlist',
+              redirect: url,
               hidden:true,
               name:'Dashboard'
             }
@@ -575,23 +577,7 @@ const actions = {
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
         Cookies.remove('roles')
-        // location.href = this.$keycloak.logout
       })
-    })
-  },
-  // getCommandInfo({ commit, dispatch }){
-  //   return new Promise(async (resolve,reject) => {
-  //     $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
-  //       commit('SET_COMMUNICATIONINFO',res.data)
-  //       resolve(res.data)
-  //     }).catch((error)=>{
-  //       reject(error)
-  //     })
-  //   })
-  // },
-  setMicroApps({ commit, dispatch },setApps){
-    return new Promise(async resolve => {
-
     })
   },
   //获取子应用的返回值

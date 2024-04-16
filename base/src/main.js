@@ -56,7 +56,7 @@ require('video.js/dist/video-js.css')
 require('vue-video-player/src/custom-theme.css')
 Vue.use(VideoPlayer)
 
-axios.defaults.withCredentials = true;
+axios.defaults.withCredentials = false;
 Vue.prototype.$axios = axios;
 
 const apiModules = new api('common')

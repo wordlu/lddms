@@ -3,7 +3,7 @@ import VueI18n from 'vue-i18n'
 import axios from 'axios'
 import Cookies from 'js-cookie'
  
-axios.defaults.withCredentials = true;
+axios.defaults.withCredentials = false;
 
 Vue.use(VueI18n);
  

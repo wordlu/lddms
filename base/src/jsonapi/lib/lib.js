@@ -25,7 +25,7 @@ const Utils = class {
         'Content-Type':'application/vnd.api+json'
       },
       baseURL:isAbsoluted ? prefix : `/api${prefix}`,
-      withCredentials: true, // send cookies when cross-domain requests
+      withCredentials: false, // send cookies when cross-domain requests
       timeout: 5000 // request timeout
     })
     

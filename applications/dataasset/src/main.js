@@ -16,7 +16,7 @@ import 'element-ui/lib/theme-chalk/index.css';
 Vue.use(ElementUI);
 Vue.use(fuzzysearch);
 
-axios.defaults.withCredentials = true;
+axios.defaults.withCredentials = false;
 Vue.prototype.$axios = axios;
 
 Vue.config.productionTip = false

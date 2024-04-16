@@ -5,7 +5,7 @@ import Cookies from 'js-cookie'
 let resetTokenExpire = 0
 // create an axios instance
 const service = axios.create({
-  withCredentials: true, // send cookies when cross-domain requests
+  withCredentials: false, // send cookies when cross-domain requests
   timeout: 5000 // request timeout
 })
 
