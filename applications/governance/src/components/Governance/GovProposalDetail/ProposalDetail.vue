@@ -49,25 +49,29 @@ const mdToHtml = (text) => {
 }
 
 const getMDContent = (data) => {
-  if (data.id === "SINA805c9baa") {
-    // 测讯
-    getMdData({ path: 'icon/default/cexun.md'}).then(data => {
-      console.log(data)
-      descriptionMData.value = mdToHtml(data.data)
-    })
-  } else if (data.id === "SINA9a94d661") {
-    // 长安
-    getMdData({ path: 'icon/default/changan.md'}).then(data => {
-      console.log(data)
-      descriptionMData.value = mdToHtml(data.data)
-    })
-  } else if (data.id === "SINAef056b9a") {
-    // 逐鹿
-    getMdData({ path: 'icon/default/zhulu.md'}).then(data => {
-      console.log(data)
-      descriptionMData.value = mdToHtml(data.data)
-    })
-  }
+  // if (data.id === "SINA805c9baa") {
+  //   // 测讯
+  //   getMdData({ path: 'icon/default/cexun.md'}).then(data => {
+  //     console.log(data)
+  //     descriptionMData.value = mdToHtml(data.data)
+  //   })
+  // } else if (data.id === "SINA9a94d661") {
+  //   // 长安
+  //   getMdData({ path: 'icon/default/changan.md'}).then(data => {
+  //     console.log(data)
+  //     descriptionMData.value = mdToHtml(data.data)
+  //   })
+  // } else if (data.id === "SINAef056b9a") {
+  //   // 逐鹿
+  //   getMdData({ path: 'icon/default/zhulu.md'}).then(data => {
+  //     console.log(data)
+  //     descriptionMData.value = mdToHtml(data.data)
+  //   })
+  // }
+
+  getMdData({ path: `icon/default/${data.id}.md`}).then(data => {
+    descriptionMData.value = mdToHtml(data.data)
+  })
 }
 
 </script>

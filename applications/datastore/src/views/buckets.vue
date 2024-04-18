@@ -68,17 +68,17 @@ function formatter(thistime:any, fmt:any) {
       </span>
     </div>
     <div class="buckets-search">
-      <el-input
+      <!-- <el-input
         v-model="input"
         class="w-50 m-2 buckets-search-input"
         :placeholder="$t(`overview['搜索存储器名称']`)"
         :prefix-icon="Search"
         @change="getBuckets"
-      />
+      /> -->
       <div>
         <el-button @click="getBuckets" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"> {{$t(`overview['创建桶']`)}}</el-button>
+        <!-- <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"> {{$t(`overview['创建桶']`)}}</el-button> -->
       </div>
     </div>
 

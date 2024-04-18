@@ -161,20 +161,20 @@ function formatter(thistime:any, fmt:any) {
     </div>
 
     <div class="objects-search">
-      <el-input
+      <!-- <el-input
         v-model="input"
         class="w-50 m-2 objects-search-input"
         :placeholder="$t(`overview['搜索文件名称']`)"
         :prefix-icon="Search"
-      />
+      /> -->
       <div>
         <el-button @click="getObjects" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <!-- <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
         <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['创建文件夹']`)}}</el-button>
         <el-button type="primary">
           {{$t(`overview['上传']`)}}
           <el-icon class="el-icon--right"><Upload /></el-icon>
-        </el-button>
+        </el-button> -->
       </div>
     </div>
 
@@ -186,9 +186,9 @@ function formatter(thistime:any, fmt:any) {
         <div class="pacth">
           /{{ activePath }}
         </div>
-        <div class="copy">
+        <!-- <div class="copy">
           <el-icon><DocumentCopy /></el-icon>
-        </div>
+        </div> -->
       </div>
 
       <div class="objects-list" style="margin-top: 10px;">

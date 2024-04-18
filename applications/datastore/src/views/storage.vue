@@ -63,8 +63,8 @@ getStorages()
 
       <div>
         <el-button @click="getStorages" :icon="Refresh"></el-button>
-        <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
-        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['新建存储']`)}}</el-button>
+        <!-- <el-button color="#EB4747" :icon="Delete" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))"></el-button>
+        <el-button class="createBucket" :icon="Plus" color="#FF7900" @click="openMessageBox($t(`common['系统提示']`),$t(`overview['暂不支持该功能']`))">{{$t(`overview['新建存储']`)}}</el-button> -->
       </div>
     </div>
     <div class="storage-container">
@@ -79,7 +79,7 @@ getStorages()
             </div>
           </div>
 
-          <div class="btn" @mouseenter="onmouseoverBtn($event,item)" @mouseleave="onmouseoutBtn($event,item)">
+          <!-- <div class="btn" @mouseenter="onmouseoverBtn($event,item)" @mouseleave="onmouseoutBtn($event,item)">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M4.16667 11.6663C5.08714 11.6663 5.83333 10.9201 5.83333 9.99967C5.83333 9.0792 5.08714 8.33301 4.16667 8.33301C3.24619 8.33301 2.5 9.0792 2.5 9.99967C2.5 10.9201 3.24619 11.6663 4.16667 11.6663ZM11.6667 9.99967C11.6667 10.9201 10.9205 11.6663 10 11.6663C9.07953 11.6663 8.33333 10.9201 8.33333 9.99967C8.33333 9.0792 9.07953 8.33301 10 8.33301C10.9205 8.33301 11.6667 9.0792 11.6667 9.99967ZM17.5 9.99967C17.5 10.9201 16.7538 11.6663 15.8333 11.6663C14.9129 11.6663 14.1667 10.9201 14.1667 9.99967C14.1667 9.0792 14.9129 8.33301 15.8333 8.33301C16.7538 8.33301 17.5 9.0792 17.5 9.99967Z" :fill="item.svgFill?item.svgFill:'#5A5E72'"/>
             </svg>
@@ -92,7 +92,7 @@ getStorages()
                 {{$t(`common['删除']`)}}
               </div>
             </div>
-          </div>
+          </div> -->
         </div>
 
         <div class="storage-storages-item-info">
