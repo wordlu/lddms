@@ -251,10 +251,10 @@ const editProject = async (rowdata) => {
     })
 
     // 刷新 绑定工作空间
-    if (data.attributes.template === "project-template") { 
-      spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'space-template-label')
-    } else {
+    if (data.attributes.template === "project-template-label") { 
       spaceListFilter.value = spaceList.value.filter(it => it.attributes.template === 'space-template-label')
+    } else {
+      spaceListFilter.value = spaceList.value.filter(it => it.attributes.template !== 'space-template-label')
     }
 
   })
