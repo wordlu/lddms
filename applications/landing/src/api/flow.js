@@ -10,6 +10,14 @@ export function fetchComponentsAction(query) {
   })
 }
 
+// 查询模板
+export function autoDeploymentGet(query) {
+  return request({
+    url: `http://dms${window.server.domain}/api/auto-deployment`,
+    method: 'get',
+  })
+}
+
 // 创建项目
 export function autoDeployment(data){
   return request({

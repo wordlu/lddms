@@ -75,10 +75,7 @@
         </el-form-item>
         <el-form-item :label="$t(`dataprojects['模板名称']`)" prop="template_name">
           <el-select v-model="form.template_name" :placeholder="$t(`common['请选择']`)">
-            <el-option label="space-template-label" value="space-template-label" />
-            <el-option label="space-template-base" value="space-template-base" />
-            <el-option label="space-template-kpi" value="space-template-kpi" />
-            <el-option label="space-template-scene" value="space-template-scene" />
+            <el-option :label="item" :value="item" v-for="item in templateList" :key="item"/>
           </el-select>
         </el-form-item>
         <el-form-item :label="$t(`common['描述']`)" prop="description">
@@ -113,7 +110,7 @@ import { getCurrentInstance, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { Promotion , Delete , Edit } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { fetchComponentsAction, autoDeployment, autoDeploymentDelete } from '@/api/flow'
+import { fetchComponentsAction, autoDeployment, autoDeploymentDelete, autoDeploymentGet } from '@/api/flow'
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 import { useI18n } from 'vue-i18n'
 
@@ -125,6 +122,7 @@ const { t } = useI18n()
 const dialogVisible = ref(false)
 const formLabelWidth = '120px'
 const projectList = ref([])
+const templateList = ref([])
 
 const form = reactive({
   deployment_name: '',
@@ -135,37 +133,6 @@ const form = reactive({
   expiration_time: null,
 })
 const formRef = ref()
-
-// const rules = reactive({
-//   deployment_name: [
-//     { required: true, message:  t(`dataprojects['请输入空间名称']`), trigger: 'blur' },
-//     {
-//       required: true,
-//       pattern: /^[a-z]([-a-z0-9]{0,30})$/,
-//       message: t(`dataprojects['名称需以小写字母开头']`),
-//       trigger: 'blur'
-//     }
-//   ],
-//   template_name: [
-//     { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
-//   ],
-//   description: [
-//     { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
-//   ],
-//   expiration_time: [
-//     { required: true, message: t(`dataprojects['请选择失效时间']`), trigger: 'blur' },
-//   ],
-//   env: [
-//     { 
-//       required: false,
-//       validator: (rule, value, callback) => {
-//         return isJsonString(value)
-//       },
-//       message: t(`dataprojects['请输入JSON字符串']`),
-//       trigger: ['blur', 'change']
-//     }
-//   ],
-// })
 
 const rules = computed(() => {
   return {
@@ -225,6 +192,14 @@ async function getComponentsAction(name) {
 
 const addProject = () => {
   dialogVisible.value = true
+  getTemplates().then(res => {
+    templateList.value = res
+  })
+}
+
+const getTemplates = async() => {
+  const data = await autoDeploymentGet()
+  return data.templates.workspaces
 }
 
 const deleteProject = (data) => {

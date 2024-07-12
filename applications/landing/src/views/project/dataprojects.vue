@@ -75,8 +75,7 @@
         </el-form-item>
         <el-form-item :label="$t(`dataprojects['模板名称']`)" prop="template_name" :rules="rules.template_name" >
           <el-select v-model="form.template_name" :placeholder="$t(`common['请选择']`)" :disabled="isEdit" @change="selectTemplate">
-            <el-option label="project-template" value="project-template" />
-            <el-option label="project-template-label" value="project-template-label" />
+            <el-option :label="item" :value="item" v-for="item in templateList" :key="item"/>
           </el-select>
         </el-form-item>
         <el-form-item :label="$t(`common['描述']`)" prop="description">
@@ -117,7 +116,7 @@ import { getCurrentInstance, reactive, nextTick, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Upload , Delete , Edit ,} from '@element-plus/icons-vue'
-import { fetchComponentsAction, autoDeployment, autoDeploymentPut, autoDeploymentDelete } from '@/api/flow';
+import { fetchComponentsAction, autoDeployment, autoDeploymentPut, autoDeploymentDelete, autoDeploymentGet } from '@/api/flow';
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 import { useI18n } from 'vue-i18n'
 
@@ -132,6 +131,7 @@ const formLabelWidth = '120px'
 const projectList = ref([])
 const spaceList = ref([])
 const spaceListFilter = ref([])
+const templateList = ref([])
 
 const isEdit = ref(false)
 const editData = ref(null)
@@ -243,7 +243,7 @@ const editProject = async (rowdata) => {
     alias: data.attributes.alias
   }
   isEdit.value = true
-  getwovespace().then(res => {
+  getWovespaces().then(res => {
     spaceList.value = res.data
     dialogVisible.value = true
     nextTick(() => {
@@ -322,18 +322,26 @@ async function getComponentsAction(name) {
 
 const addProject = () => {
   isEdit.value = false
-  getwovespace().then(res => {
+  getTemplates().then(res => {
+    templateList.value = res
+  })
+  getWovespaces().then(res => {
     spaceList.value = res.data
     dialogVisible.value = true
   })
 }
 
-const getwovespace = async() => {
+const getWovespaces = async() => {
   const spaces = await findAll('spaces', {
     'status': 'deployed',
     'filter[project]': '',
   })
   return spaces
+}
+
+const getTemplates = async() => {
+  const data = await autoDeploymentGet()
+  return data.templates.projects
 }
 
 const submitForm = async() => {
