@@ -170,7 +170,7 @@ function formatter(thistime:any, fmt:any) {
   .buckets-container{
     box-sizing: border-box;
     padding: 0 24px 50px;
-    height: 79vh;
+    height: 76vh;
     overflow: auto;
     &-item{
       max-width: 1500px;
