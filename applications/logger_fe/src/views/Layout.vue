@@ -1,8 +1,8 @@
 <template>
   <el-container class="h100">
-    <el-header>
+    <!-- <el-header>
       <Header :title="t('common.title')" />
-    </el-header>
+    </el-header> -->
     <el-container class="main-con">
       <!-- 侧边栏菜单 -->
       <el-aside>
@@ -144,7 +144,7 @@ async function getSysSetting() {
   height: 100%;
 }
 .main-con {
-  height: calc(100% - 60px);
+  height: calc(100% - 0px);
 }
 .el-aside {
   background: $bg-color1;

@@ -39,8 +39,8 @@ const state = {
      */
     {
       //mec runner
-      name: "myvueapp",
-      entry: "http://localhost:5173/apps/myvueapp",
+      name: "loggerfe",
+      entry: "http://localhost:8686/apps/loggerfe",
       container: "#Appmicro",
       activeRule: [],
       props:{}

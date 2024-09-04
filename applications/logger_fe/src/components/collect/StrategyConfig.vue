@@ -1,27 +1,29 @@
 <template>
-  <p class="main-tip mb-4">{{ t('collect.setTriggerTip') }}</p>
-  <el-form class="ml-4" label-width="12rem" :model="formData" @submit.prevent>
-    <el-form-item :label="t('collect.triggerMode')" required prop="stratagy">
-      <el-radio-group v-model="formData.stratagy" class="ml-4">
-        <el-radio label="1">{{ t('collect.tagging') }}</el-radio>
-      </el-radio-group>
-    </el-form-item>
-    <el-form-item :label="t('collect.pointTagTime')">
-      <el-input-number
-        v-model="formData.tagging_duration"
-        :min="1"
-        :max="numberLimit"
-        :disabled="collectStore.disableEdit"
-        @change="setDuration"></el-input-number>
-      <span class="ml-2">s</span>
-    </el-form-item>
-    <el-form-item :label="t('collect.enableOrNot')">
-      <el-switch
-        v-model="formData.enable"
-        :disabled="collectStore.disableEdit"
-        @change="setEnable"></el-switch>
-    </el-form-item>
-  </el-form>
+  <div>
+    <p class="main-tip mb-4">{{ t('collect.setTriggerTip') }}</p>
+    <el-form class="ml-4" label-width="12rem" :model="formData" @submit.prevent>
+      <el-form-item :label="t('collect.triggerMode')" required prop="stratagy">
+        <el-radio-group v-model="formData.stratagy" class="ml-4">
+          <el-radio label="1">{{ t('collect.tagging') }}</el-radio>
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item :label="t('collect.pointTagTime')">
+        <el-input-number
+          v-model="formData.tagging_duration"
+          :min="1"
+          :max="numberLimit"
+          :disabled="collectStore.disableEdit"
+          @change="setDuration"></el-input-number>
+        <span class="ml-2">s</span>
+      </el-form-item>
+      <el-form-item :label="t('collect.enableOrNot')">
+        <el-switch
+          v-model="formData.enable"
+          :disabled="collectStore.disableEdit"
+          @change="setEnable"></el-switch>
+      </el-form-item>
+    </el-form>
+  </div>
 </template>
 
 <script lang="ts" setup>

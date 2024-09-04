@@ -1,41 +1,43 @@
 <!-- 左侧侧边栏 -->
 <template>
-  <!-- 是否展开按钮 -->
-  <div class="toggle-button" @click="isCollapse = !isCollapse">|||</div>
-  <!-- 菜单区 -->
-  <el-menu
-    :key="visualizeStore.activePath"
-    :default-active="visualizeStore.activePath"
-    :class="{ collapsed: isCollapse }"
-    :collapse="isCollapse"
-    :unique-opened="true"
-    :collapse-transition="false"
-    router
-    @select="selectMenu">
-    <component
-      :is="item.children ? ElSubMenu : ElMenuItem"
-      v-for="item in props.menuList"
-      :key="item.index"
-      :index="item.index">
-      <Icon v-if="!item.children" class="text-2xl" :icon="item.icon" />
-      <template #title>
-        <Icon v-if="item.children" class="text-2xl" :icon="item.icon" />
-        <span class="ml-3">{{ item.name }}</span>
-      </template>
-      <template v-if="item.children">
-        <component
-          :is="subItem.children ? ElSubMenu : ElMenuItem"
-          v-for="subItem in item.children"
-          :key="subItem.index"
-          :index="subItem.index">
-          <template #title>{{ subItem.name }}</template>
-          <el-menu-item v-for="child in subItem.children" :key="child.index" :index="child.index">
-            {{ child.name }}
-          </el-menu-item>
-        </component>
-      </template>
-    </component>
-  </el-menu>
+  <div>
+    <!-- 是否展开按钮 -->
+    <div class="toggle-button" @click="isCollapse = !isCollapse">|||</div>
+    <!-- 菜单区 -->
+    <el-menu
+      :key="visualizeStore.activePath"
+      :default-active="visualizeStore.activePath"
+      :class="{ collapsed: isCollapse }"
+      :collapse="isCollapse"
+      :unique-opened="true"
+      :collapse-transition="false"
+      router
+      @select="selectMenu">
+      <component
+        :is="item.children ? ElSubMenu : ElMenuItem"
+        v-for="item in props.menuList"
+        :key="item.index"
+        :index="item.index">
+        <Icon v-if="!item.children" class="text-2xl" :icon="item.icon" />
+        <template #title>
+          <Icon v-if="item.children" class="text-2xl" :icon="item.icon" />
+          <span class="ml-3">{{ item.name }}</span>
+        </template>
+        <template v-if="item.children">
+          <component
+            :is="subItem.children ? ElSubMenu : ElMenuItem"
+            v-for="subItem in item.children"
+            :key="subItem.index"
+            :index="subItem.index">
+            <template #title>{{ subItem.name }}</template>
+            <el-menu-item v-for="child in subItem.children" :key="child.index" :index="child.index">
+              {{ child.name }}
+            </el-menu-item>
+          </component>
+        </template>
+      </component>
+    </el-menu>
+  </div>
 </template>
 
 <script setup lang="ts">

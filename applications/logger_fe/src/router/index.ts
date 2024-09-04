@@ -1,76 +1,85 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DeviceRoutes from './devices'
-export const Layout = () => import('@/views/Layout.vue')
+// export const Layout = () => import('@/views/Layout.vue')
+import Layout from '@/views/Layout.vue'
+import mainlayout from '../layout/Component.vue'
+import indexpage from '@/views/Index.vue'
+import visualizationPage from '@/views/Visualization.vue'
+import SystemmanagePage from '@/views/SystemManage.vue'
+import aboutnativePage from '@/views/AboutNative.vue'
+import SystemInfoPage from '@/views/SystemInfo.vue'
+import agreementPage from '../views/Agreement.vue'
 
 const routes = [
   {
-    name: 'root',
-    path: '/',
-    component: Layout,
-    redirect: '/index',
-    meta: {
-      // title: t('common.title'),
-    },
+    path: '/loggerfe',
+    component: mainlayout,
     children: [
       {
-        name: 'index',
-        path: '/index',
-        component: () => import('@/views/Index.vue'),
+        // name: 'root',
+        path: 'root',
+        component: Layout,
+        children: [
+          {
+            path: 'index',
+            component: indexpage,
+          },
+          {
+            // 图像可视化页面
+            path: 'visualization',
+            component: visualizationPage,
+          },
+          {
+            // 系统管理首页
+            path: 'system_manage',
+            component: SystemmanagePage,
+          },
+          {
+            // 关于本机页面
+            path: 'aboutnative',
+            component: aboutnativePage,
+          },
+          ...DeviceRoutes,
+          {
+            // 标签配置页面
+            name: 'tag_index',
+            path: '/tag_index',
+            component: () => import('@/views/TagIndex.vue'),
+          },
+          // {
+          //   // 自动打标策略配置页面
+          //   name: 'tag_auto',
+          //   path: '/tag_auto',
+          //   component: () => import('@/views/TagAutoConfig.vue'),
+          // },
+          {
+            // 系统信息页面
+            path: 'system_info',
+            component: SystemInfoPage,
+          },
+        ],
       },
       {
-        // 图像可视化页面
-        name: 'visualization',
-        path: '/visualization',
-        component: () => import('@/views/Visualization.vue'),
+        path: 'index',
+        component: indexpage,
       },
       {
-        // 系统管理首页
-        name: 'system_manage',
-        path: '/system_manage',
-        component: () => import('@/views/SystemManage.vue'),
+        path: 'agreement',
+        component: agreementPage,
       },
       {
-        // 关于本机页面
-        name: 'aboutnative',
-        path: '/aboutnative',
-        component: () => import('@/views/AboutNative.vue'),
-      },
-      ...DeviceRoutes,
-      {
-        // 标签配置页面
-        name: 'tag_index',
-        path: '/tag_index',
-        component: () => import('@/views/TagIndex.vue'),
-      },
-      // {
-      //   // 自动打标策略配置页面
-      //   name: 'tag_auto',
-      //   path: '/tag_auto',
-      //   component: () => import('@/views/TagAutoConfig.vue'),
-      // },
-      {
-        // 系统信息页面
-        name: 'system_info',
-        path: '/system_info',
-        component: () => import('@/views/SystemInfo.vue'),
+        // 设备注册页 - 配置模板预览页面
+        path: '/template_preview',
+        name: 'template_preview',
+        component: () => import('@/views/devices/register/Preview.vue'),
       },
     ],
-  },
-  {
-    name: 'agreement',
-    path: '/agreement',
-    component: () => import('@/views/Agreement.vue'),
-  },
-  {
-    // 设备注册页 - 配置模板预览页面
-    path: '/template_preview',
-    name: 'template_preview',
-    component: () => import('@/views/devices/register/Preview.vue'),
-  },
+  }
 ]
 
+
 const router = createRouter({
-  history: createWebHistory(import.meta.env.VITE_PUBLIC_PATH),
+  history: createWebHistory(),
   routes,
 })
 

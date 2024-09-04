@@ -1,9 +1,35 @@
+import type { I18n, I18nOptions } from 'vue-i18n'
+import { createI18n } from 'vue-i18n'
+
+async function createI18nOptions(): Promise<I18nOptions> {
+  const locale = localStorage.getItem('lang') || 'zh-CN' // 获取本地语言
+  const defaultLocal = await import(`@/locales/langs/${locale}.ts`) // 加载语言入口文件
+  const message = defaultLocal.default ?? {} // 获取到语言翻译内容
+
+  return {
+    locale,
+    messages: {
+      [locale]: message,
+    },
+    fallbackLocale: 'en',
+    legacy: false, // you must set `false`, to use Composition API
+  }
+}
+
+export const createI18nInstance = async () => {
+  const options = await createI18nOptions()
+  return createI18n(options) as I18n
+}
+
 import { Vector3 } from 'three'
 // import { RegionBoxParamType } from '@/store/types/region_stat'
 import { i18nInstance } from '@/locales'
 
-const t = (i18nInstance?.global as any)?.t
-
+let t = (i18nInstance?.global as any)?.t
+if (!t) {
+  const i18n = await createI18nInstance()
+  t = i18n.global.t
+}
 /**
  * 去抖函数。
  *
@@ -174,12 +200,12 @@ function splitLevelValue(value: string) {
 
 export const menuList = [
   {
-    index: '/index',
+    index: '/loggerfe/root/index',
     icon: 'fluent:gather-20-regular',
     name: t('common.collect'),
   },
   {
-    index: '/visualization',
+    index: '/loggerfe/root/visualization',
     icon: 'dashicons:welcome-view-site',
     name: t('common.visualization'),
   },
@@ -189,12 +215,12 @@ export const menuList = [
     icon: 'ant-design:setting-filled',
     children: [
       {
-        index: '/system_manage',
+        index: '/loggerfe/root/system_manage',
         icon: '',
         name: t('common.sysConfig'),
       },
       {
-        index: '/device_registed',
+        index: '/loggerfe/root/device_registed',
         icon: '',
         name: t('common.deviceRegst'),
       },
@@ -202,32 +228,32 @@ export const menuList = [
         index: 'lidar',
         name: t('common.lidarCfg'),
         children: [
-          { index: '/lidar_index', name: t('common.config') },
-          { index: '/lidar_info', name: t('common.overview') },
+          { index: '/loggerfe/root/lidar_index', name: t('common.config') },
+          { index: '/loggerfe/root/lidar_info', name: t('common.overview') },
         ],
       },
       {
         index: 'camera',
         name: t('common.cameraCfg'),
         children: [
-          { index: '/camera_index', name: t('common.config') },
-          { index: '/camera_info', name: t('common.overview') },
+          { index: '/loggerfe/root/camera_index', name: t('common.config') },
+          { index: '/loggerfe/root/camera_info', name: t('common.overview') },
         ],
       },
       {
         index: 'can',
         name: t('common.canCfg'),
         children: [
-          { index: '/can_index', name: t('common.config') },
-          { index: '/can_info', name: t('common.overview') },
+          { index: '/loggerfe/root/can_index', name: t('common.config') },
+          { index: '/loggerfe/root/can_info', name: t('common.overview') },
         ],
       },
       {
-        index: '/com_index',
+        index: '/loggerfe/root/com_index',
         name: t('common.comCfg'),
       },
       {
-        index: '/tag_index',
+        index: '/loggerfe/root/tag_index',
         name: t('common.tagCfg'),
       },
       // 自动打标功能前后端已完成联调,目前这个功能不要了
@@ -235,11 +261,11 @@ export const menuList = [
       //   index: '/tag_auto',
       //   name: t('common.tagAuto'),
       // },
-      { index: '/system_info', name: t('common.systemInfo') },
+      { index: '/loggerfe/root/system_info', name: t('common.systemInfo') },
     ],
   },
   {
-    index: '/aboutnative',
+    index: '/loggerfe/root/aboutnative',
     icon: 'ant-design:deployment-unit-outlined',
     name: t('common.native'),
   },

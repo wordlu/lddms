@@ -121,7 +121,7 @@ export default {
           {
             title: 'Logger',
             menu_policy: 'menulandingwovespaces',
-            url: '/landing/wovespaces'
+            url: '/loggerfe/root/index'
           },
           {
             title: 'ld_viz',
