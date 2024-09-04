@@ -109,6 +109,26 @@ export default {
             url: '/landing/dataprojects'
           }]
         },
+        {
+          title: '端侧基线产品',
+          menu_policy: 'menualgorithemresearch',
+          productArray: [
+          // {
+          //   title: 'MEC Runner',
+          //   menu_policy: 'menualgorithemalgorithempanel',
+          //   url: '/myvueapp/home'
+          // },
+          {
+            title: 'Logger',
+            menu_policy: 'menulandingwovespaces',
+            url: '/landing/wovespaces'
+          },
+          {
+            title: 'ld_viz',
+            menu_policy: 'menulandingdataprojects',
+            url: '/landing/dataprojects'
+          }]
+        },
       ]
     }
   },

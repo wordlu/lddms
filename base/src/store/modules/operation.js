@@ -34,6 +34,17 @@ const state = {
   communication:'',
   microApp:[],
   registerMicroApps:[
+    /**
+     * 临时添加内容
+     */
+    {
+      //mec runner
+      name: "myvueapp",
+      entry: "http://localhost:5173/apps/myvueapp",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
     {
       //权限管理
       name: "dmsshell",
