@@ -1,0 +1,10 @@
+
+syntax = "proto3";
+package ld_data;
+
+message Image {
+    string name = 1;
+    uint64 timestamp = 2;
+    bool is_bigendian = 3;
+    bytes data = 4;
+}

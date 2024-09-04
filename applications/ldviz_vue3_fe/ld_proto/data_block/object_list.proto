@@ -1,0 +1,24 @@
+
+syntax = "proto3";
+package ld_data;
+message Object {
+    uint32 id = 1;
+    float x = 2;
+    float y = 3;
+    float z = 4;
+    float dim_x = 5;
+    float dim_y = 6;
+    float dim_z = 7;
+    float qua_w = 8;
+    float qua_x = 9;
+    float qua_y = 10;
+    float qua_z = 11;
+    string label = 12;
+    float velocity = 13;
+}
+
+message ObjectList {
+    string name = 1;
+    uint64 timestamp = 2;
+    repeated Object objects = 3;
+}

@@ -1,0 +1,15 @@
+export default {
+  move: '移动',
+  addToArea: '添加到选区',
+  subFromArea: '从选区中减去',
+  intersectArea: '取和选区的交集',
+  selectHelper: '选择辅助器',
+  toolsRange: '范围',
+  toolsApply: '应用',
+  invertArea: '翻转选区',
+  cancelArea: '取消选区',
+  autoPlay: '自动播放',
+  loopPlay: '循环播放',
+  doubleSpeed: '倍速',
+  attribute: '属性',
+}
