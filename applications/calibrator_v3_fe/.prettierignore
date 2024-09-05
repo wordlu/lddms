@@ -1,0 +1,19 @@
+# Ignore artifacts:
+dist
+coverage
+docs
+ld_calibrator
+tsconfig.node.json
+tailwind.config.cjs
+.vite
+.eslintrc.cjs
+.prettierrc.cjs
+.prettierrc.js
+.vscode
+package-lock.json
+package.json
+postcss.config.cjs
+README.md
+stylelint.config.cjs
+tsconfig.json
+.history

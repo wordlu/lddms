@@ -1,0 +1,15 @@
+export default {
+  move: 'move',
+  addToArea: 'add to selected area',
+  subFromArea: 'subtract from selected area',
+  intersectArea: 'intersect with selected area',
+  selectHelper: 'select helper',
+  toolsRange: 'range',
+  toolsApply: 'apply',
+  invertArea: 'invert area',
+  cancelArea: 'cancel area',
+  autoPlay: 'autoPlay',
+  loopPlay: 'loopPlay',
+  doubleSpeed: 'speed',
+  polygon: 'polygon selector',
+}
