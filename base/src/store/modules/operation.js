@@ -38,7 +38,15 @@ const state = {
      * 临时添加内容
      */
     {
-      //mec runner
+      //ld_viz
+      name: "ldvizfe",
+      entry: "http://10.86.24.22:5273/apps/ldvizfe",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      //logger
       name: "loggerfe",
       entry: "http://localhost:8686/apps/loggerfe",
       container: "#Appmicro",

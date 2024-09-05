@@ -1,11 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import mainlayout from '../layout/Component.vue'
+import indexPage from '@/views/Index.vue'
 
 const routes = [
   {
-    name: 'home',
-    path: '/',
-    alias: '/home',
-    component: () => import('@/views/Index.vue'),
+    path: '/ldvizfe',
+    component: mainlayout,
+    children: [{
+      name: 'home',
+      path: 'home',
+      alias: '/home',
+      component: indexPage,
+    },],
   },
 ]
 

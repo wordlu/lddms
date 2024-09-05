@@ -119,14 +119,14 @@ export default {
           //   url: '/myvueapp/home'
           // },
           {
-            title: 'Logger',
+            title: '采集系统',
             menu_policy: 'menulandingwovespaces',
             url: '/loggerfe/root/index'
           },
           {
-            title: 'ld_viz',
+            title: '可视化系统',
             menu_policy: 'menulandingdataprojects',
-            url: '/landing/dataprojects'
+            url: '/ldvizfe/home'
           }]
         },
       ]

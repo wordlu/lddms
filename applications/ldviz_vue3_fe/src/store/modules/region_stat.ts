@@ -23,7 +23,7 @@ try {
   }
 }
 
-const pointCloudStore = usePointCloudStore()
+const pointCloudStore = usePointCloudStore(store)
 
 // 保存统计时每帧的均值
 let xFrameMeans: number[] = []

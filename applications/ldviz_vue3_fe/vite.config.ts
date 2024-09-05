@@ -7,13 +7,18 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import vueI18n from '@intlify/vite-plugin-vue-i18n'
 
+import qiankun from 'vite-plugin-qiankun'
+const packageName = require('./package.json').name;
+const useDevMode = true
+
 // https://vitejs.dev/config/
 export default ({ command, mode }: any): any => {
   if (!command) return
   const root = process.cwd()
   const env = loadEnv(mode, root)
   return {
-    base: env.VITE_PUBLIC_PATH,
+    // base: env.VITE_PUBLIC_PATH,
+    base: `/apps/ldvizfe`,
     resolve: {
       alias: {
         '@': resolve(__dirname, './src'),
@@ -49,6 +54,7 @@ export default ({ command, mode }: any): any => {
     },
     plugins: [
       vue(),
+      qiankun('ldvizfe', {useDevMode}),
       AutoImport({
         resolvers: [ElementPlusResolver()],
       }),
@@ -66,8 +72,15 @@ export default ({ command, mode }: any): any => {
         include: path.resolve(__dirname, './path/to/src/locales/**'),
       }),
     ],
+    output: {
+      library: `${packageName}`,
+      libraryTarget: 'umd', // 把微应用打包成 umd 库格式
+      // jsonpFunction: `webpackJsonp_${packageName}`,
+      chunkLoadingGlobal: `webpackJsonp_${packageName}`
+    },
     build: {
-      target: 'es2020',
+      // target: 'es2020',
+      target: ['edge90', 'chrome90', 'firefox90', 'safari15'],
       outDir: 'ld_viz',
     },
   }
