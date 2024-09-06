@@ -38,9 +38,17 @@ const state = {
      * 临时添加内容
      */
     {
+      //ld_cali
+      name: "ldcalibration",
+      entry: "http://localhost:5173/apps/ldcalibration",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
       //ld_viz
       name: "ldvizfe",
-      entry: "http://10.86.24.22:5273/apps/ldvizfe",
+      entry: "http://localhost:5273/apps/ldvizfe",
       container: "#Appmicro",
       activeRule: [],
       props:{}

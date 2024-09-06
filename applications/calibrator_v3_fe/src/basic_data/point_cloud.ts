@@ -1,14 +1,14 @@
 // import { Result } from TfParamType'./../utils/http/axios'
 import { getLocalStorage } from '@/utils'
 import { PointCloud } from '@/three_controls/basic_three/point_cloud'
-
+import { store } from '@/store'
 import { scene, pcSelector, camera } from '@/basic_data/scene_data'
 import { usePointCloudStore } from '@/store/modules/point_cloud'
 import { Chessboard, TextDisplayParamsType } from '@/three_controls/basic_three/chess_board'
 // import { GridParamType } from '@/store/types/cameraInParam_control'
 import { TfParamType } from '@/components/camera_cali/@types'
 
-const pointCloudStore = usePointCloudStore()
+const pointCloudStore = usePointCloudStore(store)
 
 interface PointInfo {
   x: number

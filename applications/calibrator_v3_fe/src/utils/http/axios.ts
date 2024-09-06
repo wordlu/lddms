@@ -1,6 +1,6 @@
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios'
 import axios from 'axios'
-axios.defaults.withCredentials = true
+axios.defaults.withCredentials = false
 export interface Result<T = any> {
   code: number
   type: 'success' | 'error' | 'warning'

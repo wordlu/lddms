@@ -3,17 +3,33 @@ import App from './App.vue'
 import router from './router'
 import { store } from './store'
 import i18n from '@/locales'
-// import "./styles/element/index.scss";
 import 'element-plus/dist/index.css'
-// import "./styles/element/index.scss";
 import '@/assets/icons'
 import './style.css'
-async function init() {
+
+async function render() {
   const app = createApp(App)
   app.use(router)
   app.use(store)
   await i18n(app)
-  app.mount('#app')
+  app.mount('#ldcalibration')
 }
 
-init()
+if (!window.__POWERED_BY_QIANKUN__) {
+  render();
+}
+
+export async function bootstrap() {
+  console.log('Vite sub-app bootstraped');
+}
+
+export async function mount(props: any) {
+  render();
+}
+
+export async function unmount() {
+  if (app) {
+    app.unmount();
+    app = null;
+  }
+}

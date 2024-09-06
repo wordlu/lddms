@@ -56,22 +56,22 @@ const MenuLidarCali = reactive({
   index: 'lidarCaliNew',
   icon: 'tabler:radar',
   name: t('common.lidar'),
-  path: '/lidar_cali',
+  path: '/ldcalibration/lidar_cali',
   children: [
     {
-      index: '/lidar_cali/lidar',
+      index: '/ldcalibration/lidar_cali/lidar',
       name: `${t('common.lidar')}`,
     },
     {
-      index: '/lidar_cali/gps',
+      index: '/ldcalibration/lidar_cali/gps',
       name: t('common.lidar2Gps'),
     },
     {
-      index: '/lidar_cali/cali_graph',
+      index: '/ldcalibration/lidar_cali/cali_graph',
       name: t('caliGraph.title'),
     },
     {
-      index: '/lidar_cali/roi',
+      index: '/ldcalibration/lidar_cali/roi',
       name: 'ROI',
     },
   ],
@@ -83,52 +83,52 @@ const MenuDoc = reactive({
   name: t('common.document'),
   children: [
     {
-      index: '/doc/pcPrepDoc',
+      index: '/ldcalibration/doc/pcPrepDoc',
       name: t('common.lidar'),
       children: [
         {
-          index: '/doc/pcPrepDoc',
+          index: '/ldcalibration/doc/pcPrepDoc',
           name: t('common.lidarPreprocess'),
         },
         {
-          index: '/doc/docLidarCali',
+          index: '/ldcalibration/doc/docLidarCali',
           name: t('common.lidarCali'),
         },
         {
-          index: '/doc/docLidarAlign',
+          index: '/ldcalibration/doc/docLidarAlign',
           name: t('common.lidarAlign'),
         },
         {
-          index: '/doc/pcLidarGpsDoc',
+          index: '/ldcalibration/doc/pcLidarGpsDoc',
           name: t('common.lidar2Gps'),
         },
       ],
     },
 
     {
-      index: '/doc/pcRoiDoc',
+      index: '/ldcalibration/doc/pcRoiDoc',
       name: 'ROI',
     },
     {
-      index: '/doc/pcCameraCaliDoc',
+      index: '/ldcalibration/doc/pcCameraCaliDoc',
       name: t('common.cameraCali'),
       children: [
         {
-          index: '/doc/cameraIntrinsic',
+          index: '/ldcalibration/doc/cameraIntrinsic',
           name: t('common.in_param'),
         },
         {
-          index: '/doc/cameraExtrinsic',
+          index: '/ldcalibration/doc/cameraExtrinsic',
           name: t('common.ex_param'),
         },
         {
-          index: '/doc/cameraDatamap',
+          index: '/ldcalibration/doc/cameraDatamap',
           name: t('common.dataMap'),
         },
       ],
     },
     {
-      index: '/doc/docDisplay',
+      index: '/ldcalibration/doc/docDisplay',
       name: t('common.displaySettings'),
     },
   ],
@@ -139,26 +139,26 @@ const cameraCaliMenu = reactive({
   index: 'camera_cali',
   icon: 'mingcute:computer-camera-line',
   name: t('common.camera'),
-  path: '/camera_cali',
+  path: '/ldcalibration/camera/cali',
   children: [
     {
       // 内参
-      index: '/camera_cali/intrinsic',
+      index: '/ldcalibration/camera/cali/intrinsic',
       name: t('common.in_param'),
     },
     {
       // 外参
-      index: '/camera_cali/extrinsic',
+      index: '/ldcalibration/camera/cali/extrinsic',
       name: t('common.ex_param'),
     },
     {
       // 数据映射
-      index: '/camera_cali/data_map',
+      index: '/ldcalibration/camera/cali/data_map',
       name: t('common.dataMap'),
     },
     {
       // 数据映射
-      index: '/camera_cali/feature_map',
+      index: '/ldcalibration/camera/cali/feature_map',
       name: t('common.featureMap'),
     },
   ],

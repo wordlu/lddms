@@ -113,11 +113,7 @@ export default {
           title: '端侧基线产品',
           menu_policy: 'menualgorithemresearch',
           productArray: [
-          // {
-          //   title: 'MEC Runner',
-          //   menu_policy: 'menualgorithemalgorithempanel',
-          //   url: '/myvueapp/home'
-          // },
+          
           {
             title: '采集系统',
             menu_policy: 'menulandingwovespaces',
@@ -127,7 +123,12 @@ export default {
             title: '可视化系统',
             menu_policy: 'menulandingdataprojects',
             url: '/ldvizfe/home'
-          }]
+          },
+          {
+            title: '标定系统',
+            menu_policy: 'menualgorithemalgorithempanel',
+            url: '/ldcalibration/lidar_cali/lidar'
+          },]
         },
       ]
     }

@@ -4,8 +4,35 @@ import JSZip from 'jszip'
 import { downloadFile } from '@/utils'
 import { i18nWithout } from '@/locales'
 
-// const { t } = useI18n()
-const { t } = i18nWithout.global
+import type { I18n, I18nOptions } from 'vue-i18n'
+import { createI18n } from 'vue-i18n'
+
+async function createI18nOptions(): Promise<I18nOptions> {
+  const locale = localStorage.getItem('lang') || 'zh-CN' // 获取本地语言
+  const defaultLocal = await import(`../../locales/langs/${locale}.ts`) // 加载语言入口文件
+  const message = defaultLocal.default ?? {} // 获取到语言翻译内容
+
+  return {
+    locale,
+    messages: {
+      [locale]: message,
+    },
+    fallbackLocale: 'en',
+    legacy: false, // you must set `false`, to use Composition API
+  }
+}
+
+export const createI18nInstance = async () => {
+  const options = await createI18nOptions()
+  return createI18n(options) as I18n
+}
+
+let t = (i18nWithout?.global as any)?.t
+if (!t) {
+  const i18n = await createI18nInstance()
+  t = i18n.global.t
+}
+
 
 const zip = new JSZip()
 
