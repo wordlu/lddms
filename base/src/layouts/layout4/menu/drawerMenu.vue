@@ -47,27 +47,25 @@ export default {
   computed: {
     categoryArray() {
       return [
+        // {
+        //   title: this.$t(`common['首页']`),
+        //   menu_policy: 'menuhomepage',
+        //   productArray: [{
+        //     title: this.$t(`Menu['概览']`),
+        //     menu_policy: 'menulanding',
+        //     url: '/landing/landing'
+        //   }]
+        // }, 
         {
-          title: this.$t(`common['首页']`),
-          menu_policy: 'menuhomepage',
-          productArray: [{
-            title: this.$t(`Menu['概览']`),
-            menu_policy: 'menulanding',
-            url: '/landing/landing'
-          }]
-        }, {
           title: this.$t(`Menu['系统管理']`),
           menu_policy: 'menusystemmanagement',
           productArray: [
           // {
-          //   title: '工作空间列表',
-          //   url: '/landing/spaces'
+          //   title: this.$t(`Menu['项目列表']`),
+          //   menu_policy: 'menulandingprojects',
+          //   url: '/landing/projects'
           // }, 
           {
-            title: this.$t(`Menu['项目列表']`),
-            menu_policy: 'menulandingprojects',
-            url: '/landing/projects'
-          }, {
             title: this.$t(`Menu['权限管理']`),
             menu_policy: 'menudmsshelluserlist',
             url: '/dmsshell/userlist'
@@ -92,43 +90,43 @@ export default {
             menu_policy: 'menudataassetoverview',
             url: '/dataasset/overview'
           }]
-        }, {
-          title: this.$t(`Menu['算法/模型研发']`),
-          menu_policy: 'menualgorithemresearch',
-          productArray: [{
-            title: this.$t(`Menu['算法库研发']`),
-            menu_policy: 'menualgorithemalgorithempanel',
-            url: '/algorithem/algorithempanel'
-          },{
-            title: this.$t(`Menu['数据编织空间研发']`),
-            menu_policy: 'menulandingwovespaces',
-            url: '/landing/wovespaces'
-          },{
-            title: this.$t(`Menu['数据项目研发']`),
-            menu_policy: 'menulandingdataprojects',
-            url: '/landing/dataprojects'
-          }]
-        },
+        }, 
+        // {
+        //   title: this.$t(`Menu['算法/模型研发']`),
+        //   menu_policy: 'menualgorithemresearch',
+        //   productArray: [{
+        //     title: this.$t(`Menu['算法库研发']`),
+        //     menu_policy: 'menualgorithemalgorithempanel',
+        //     url: '/algorithem/algorithempanel'
+        //   },{
+        //     title: this.$t(`Menu['数据编织空间研发']`),
+        //     menu_policy: 'menulandingwovespaces',
+        //     url: '/landing/wovespaces'
+        //   },{
+        //     title: this.$t(`Menu['数据项目研发']`),
+        //     menu_policy: 'menulandingdataprojects',
+        //     url: '/landing/dataprojects'
+        //   }]
+        // },
         {
-          title: '端侧基线产品',
+          title: '数据应用开发',
           menu_policy: 'menualgorithemresearch',
           productArray: [
-          
-          {
-            title: '采集系统',
-            menu_policy: 'menulandingwovespaces',
-            url: '/loggerfe/root/index'
-          },
-          {
-            title: '可视化系统',
-            menu_policy: 'menulandingdataprojects',
-            url: '/ldvizfe/home'
-          },
-          {
-            title: '标定系统',
-            menu_policy: 'menualgorithemalgorithempanel',
-            url: '/ldcalibration/lidar_cali/lidar'
-          },]
+            {
+              title: '真值生成',
+              menu_policy: 'menulandingwovespaces',
+              url: '/landing/wovespaces?template=space-template-road-gt-v2'
+            },
+            {
+              title: '感知评测',
+              menu_policy: 'menulandingdataprojects',
+              url: '/landing/wovespaces?template=space-template-road-kpi-v2'
+            },
+            {
+              title: '场景与场景库',
+              menu_policy: 'menualgorithemalgorithempanel',
+              url: '/landing/wovespaces?template=space-template-scene'
+            },]
         },
       ]
     }

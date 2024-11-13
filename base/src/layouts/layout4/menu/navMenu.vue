@@ -111,11 +111,13 @@ export default {
           index: '/governance/proposals',
           title: this.$t(`Menu['治理方案']`),
           type: 'elMenuItem',
-        },{
-          index: '/governance/triggers',
-          title: this.$t(`Menu['触发器']`),
-          type: 'elMenuItem',
-        }]
+        },
+        // {
+        //   index: '/governance/triggers',
+        //   title: this.$t(`Menu['触发器']`),
+        //   type: 'elMenuItem',
+        // }
+        ]
       } else if (window.location.pathname.indexOf('dataasset') > -1) {
         this.subMenu = [
           {

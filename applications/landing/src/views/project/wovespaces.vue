@@ -8,7 +8,10 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg" />
-            <span class="list-header-title">{{$t(`wovespaces['数据编织空间列表']`)}}</span>
+            <!-- <span class="list-header-title">{{$t(`wovespaces['数据编织空间列表']`)}}</span> -->
+             <span class="list-header-title" v-show="route.query.template === 'space-template-road-gt-v2'">真值生成</span>
+             <span class="list-header-title" v-show="route.query.template === 'space-template-road-kpi-v2'">感知评测</span>
+             <span class="list-header-title" v-show="route.query.template === 'space-template-scene'">场景与场景库</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
@@ -65,7 +68,13 @@
       </div>
     </div>
 
-    <el-dialog v-model="dialogVisible" class="add-space-dialog" :title="$t(`wovespaces['创建空间']`)" :width="700">
+    <el-dialog 
+      v-model="dialogVisible"  
+      class="add-space-dialog" 
+      :close-on-click-modal="false" 
+      :before-close="cancel"
+      :title="$t(`wovespaces['创建空间']`)" 
+      :width="700">
       <el-form :model="form" ref="formRef" :label-width="formLabelWidth" :rules="rules">
         <el-form-item :label="$t(`wovespaces['空间名称']`)" prop="deployment_name">
           <el-input v-model="form.deployment_name" autocomplete="off" :placeholder="$t(`dataprojects['名称需以小写字母开头']`)" />
@@ -73,11 +82,11 @@
         <el-form-item :label="$t(`dataprojects['中文名称']`)" prop="alias">
           <el-input v-model="form.alias" :disabled="isEdit" autocomplete="off" :placeholder="$t(`dataprojects['请填写中文名称']`)" />
         </el-form-item>
-        <el-form-item :label="$t(`dataprojects['模板名称']`)" prop="template_name">
+        <!-- <el-form-item :label="$t(`dataprojects['模板名称']`)" prop="template_name">
           <el-select v-model="form.template_name" :placeholder="$t(`common['请选择']`)">
             <el-option :label="item" :value="item" v-for="item in templateList" :key="item"/>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item :label="$t(`common['描述']`)" prop="description">
           <el-input v-model="form.description" autocomplete="off" />
         </el-form-item>
@@ -106,8 +115,8 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance, reactive, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { getCurrentInstance, reactive, computed, watch } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { Promotion , Delete , Edit } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { fetchComponentsAction, autoDeployment, autoDeploymentDelete, autoDeploymentGet } from '@/api/flow'
@@ -117,6 +126,7 @@ import { useI18n } from 'vue-i18n'
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
+const route = useRoute()
 const { t } = useI18n()
 
 const dialogVisible = ref(false)
@@ -145,9 +155,9 @@ const rules = computed(() => {
         trigger: 'blur'
       }
     ],
-    template_name: [
-      { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
-    ],
+    // template_name: [
+    //   { required: true, message: t(`dataprojects['请选择模板']`), trigger: 'change' },
+    // ],
     description: [
       { required: false, message: t(`dataprojects['请输入描述']`), trigger: 'blur' },
     ],
@@ -178,6 +188,10 @@ function isJsonString(str) {
 
 const cancel = (formEl) => {
   dialogVisible.value = false
+  if(formRef.value) {
+    formRef.value.resetFields()
+    return;
+  }
   if (!formEl) return
   formEl.resetFields()
 }
@@ -192,9 +206,9 @@ async function getComponentsAction(name) {
 
 const addProject = () => {
   dialogVisible.value = true
-  getTemplates().then(res => {
-    templateList.value = res
-  })
+  // getTemplates().then(res => {
+  //   templateList.value = res
+  // })
 }
 
 const getTemplates = async() => {
@@ -248,7 +262,7 @@ const creation = () => {
       "category": "workspace",
       "alias": form.alias,
       "deployment_name": form.deployment_name,
-      "template_name": form.template_name,
+      "template_name": route.query.template,
       "description": form.description,
       "expiration_time": formatter(form.expiration_time, "yyyy-MM-dd hh:mm:ss"),
       "avatar": "cexun.ico",
@@ -275,7 +289,8 @@ const creation = () => {
 
 const getList = (type) => {
   findAll('spaces', {
-    'release': false
+    'release': false,
+    'template': route.query.template
   }).then((res) => {
     projectList.value = res.data
     if (type === 'refresh') {
@@ -288,6 +303,12 @@ const getList = (type) => {
     console.log(error)
   })
 }
+
+// 监听template的filter
+watch(() => route.query.template, (newVal, oldVal) => {
+  getList()
+},{ deep: true, immediate: true })
+
 
 async function toProjectInfo(rowdata) {
   await getList()
@@ -345,7 +366,7 @@ function formatter(thistime, fmt) {
   return fmt;
 }
 
-getList()
+// getList()
 </script>
 <script>
 import { h, ref } from 'vue'
