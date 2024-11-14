@@ -573,7 +573,7 @@ const actions = {
           )
         } else{
           let url = new URL(location.href).searchParams.get('redirectUrl')
-          if (!url) url = '/landing/landing'
+          if (!url) url = '/dmsshell/userlist'
           accessRoutes.push(
             {
               path: '/',
