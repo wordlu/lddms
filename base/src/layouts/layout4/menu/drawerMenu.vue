@@ -115,12 +115,12 @@ export default {
             {
               title: '真值生成',
               menu_policy: 'menulandingwovespaces',
-              url: '/landing/wovespaces?template=space-template-road-gt-v2'
+              url: '/landing/wovespaces?template=space-template-gt '
             },
             {
               title: '感知评测',
               menu_policy: 'menulandingdataprojects',
-              url: '/landing/wovespaces?template=space-template-road-kpi-v2'
+              url: '/landing/wovespaces?template=space-template-kpi'
             },
             {
               title: '场景与场景库',
