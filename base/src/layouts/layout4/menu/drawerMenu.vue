@@ -109,27 +109,27 @@ export default {
             url: '/landing/dataprojects'
           }]
         },
-        {
-          title: '端侧基线产品',
-          menu_policy: 'menualgorithemresearch',
-          productArray: [
+        // {
+        //   title: '端侧基线产品',
+        //   menu_policy: 'menualgorithemresearch',
+        //   productArray: [
           
-          {
-            title: '采集系统',
-            menu_policy: 'menulandingwovespaces',
-            url: '/loggerfe/root/index'
-          },
-          {
-            title: '可视化系统',
-            menu_policy: 'menulandingdataprojects',
-            url: '/ldvizfe/home'
-          },
-          {
-            title: '标定系统',
-            menu_policy: 'menualgorithemalgorithempanel',
-            url: '/ldcalibration/lidar_cali/lidar'
-          },]
-        },
+        //   {
+        //     title: '采集系统',
+        //     menu_policy: 'menulandingwovespaces',
+        //     url: '/loggerfe/root/index'
+        //   },
+        //   {
+        //     title: '可视化系统',
+        //     menu_policy: 'menulandingdataprojects',
+        //     url: '/ldvizfe/home'
+        //   },
+        //   {
+        //     title: '标定系统',
+        //     menu_policy: 'menualgorithemalgorithempanel',
+        //     url: '/ldcalibration/lidar_cali/lidar'
+        //   },]
+        // },
       ]
     }
   },
