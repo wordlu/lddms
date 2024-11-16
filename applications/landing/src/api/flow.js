@@ -1,5 +1,14 @@
 import request from '@/utils/request'
 
+//sso登录
+export function ssoLogin(data) {
+  return request({
+    url: `http://${window.server.ssoPrefix}/api/access-policy/login`,
+    method: 'post',
+    data
+  })
+}
+
 export function fetchComponentsAction(query) {
   return request({
     url: `http://${window.server.ssoPrefix}/api/access-policy/action`,

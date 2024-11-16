@@ -119,7 +119,7 @@ import { getCurrentInstance, reactive, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { Promotion , Delete , Edit } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { fetchComponentsAction, autoDeployment, autoDeploymentDelete, autoDeploymentGet } from '@/api/flow'
+import { fetchComponentsAction, autoDeployment, autoDeploymentDelete, autoDeploymentGet, ssoLogin } from '@/api/flow'
 import { findAll, updateItem, deleteItem } from '@/api/jsonApi'
 import { useI18n } from 'vue-i18n'
 
@@ -268,11 +268,21 @@ const creation = () => {
       "avatar": "cexun.ico",
       "env": JSON.parse(form.env),
     }
-    autoDeployment(params).then((res) => {
+    autoDeployment(params).then(async (res) => {
       ElMessage({
         message:  t(`dataprojects['创建成功']`),
         type: 'success',
       })
+      const refresh_token = jsCookie.get('refresh_token')
+      const options = {
+        domain: window.server.domain,
+        path: "/",
+      }
+      const data = await ssoLogin({refresh_token,client_id: window.server.client_name})
+      jsCookie.set('Token', data.access_token, options)
+      jsCookie.set('refresh_token', data.refresh_token, options)
+      jsCookie.set('Token', data.access_token)
+      jsCookie.set('refresh_token', data.refresh_token)
       getList()
       cancel(formRef.value)
     }).catch(err => {
@@ -287,7 +297,7 @@ const creation = () => {
   }
 }
 
-const getList = (type) => {
+const getList = async (type) => {
   findAll('spaces', {
     'release': false,
     'template': route.query.template
