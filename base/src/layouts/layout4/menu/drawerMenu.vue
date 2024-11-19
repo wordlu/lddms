@@ -113,20 +113,26 @@ export default {
           menu_policy: 'menualgorithemresearch',
           productArray: [
             {
-              title: '真值生成',
+              title: '交院应用',
               menu_policy: 'menulandingwovespaces',
-              url: '/landing/wovespaces?template=space-template-gt '
+              url: '/landing/wovespaces '
             },
-            {
-              title: '感知评测',
-              menu_policy: 'menulandingdataprojects',
-              url: '/landing/wovespaces?template=space-template-kpi'
-            },
-            {
-              title: '场景与场景库',
-              menu_policy: 'menualgorithemalgorithempanel',
-              url: '/landing/wovespaces?template=space-template-scene'
-            },]
+            // {
+            //   title: '真值生成',
+            //   menu_policy: 'menulandingwovespaces',
+            //   url: '/landing/wovespaces?template=space-template-gt '
+            // },
+            // {
+            //   title: '感知评测',
+            //   menu_policy: 'menulandingdataprojects',
+            //   url: '/landing/wovespaces?template=space-template-kpi'
+            // },
+            // {
+            //   title: '场景与场景库',
+            //   menu_policy: 'menualgorithemalgorithempanel',
+            //   url: '/landing/wovespaces?template=space-template-scene'
+            // },
+          ]
         },
       ]
     }

@@ -9,9 +9,10 @@
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg" />
             <!-- <span class="list-header-title">{{$t(`wovespaces['数据编织空间列表']`)}}</span> -->
-             <span class="list-header-title" v-show="route.query.template === 'space-template-road-gt-v2'">真值生成</span>
+             <!-- <span class="list-header-title" v-show="route.query.template === 'space-template-road-gt-v2'">真值生成</span>
              <span class="list-header-title" v-show="route.query.template === 'space-template-road-kpi-v2'">感知评测</span>
-             <span class="list-header-title" v-show="route.query.template === 'space-template-scene'">场景与场景库</span>
+             <span class="list-header-title" v-show="route.query.template === 'space-template-scene'">场景与场景库</span> -->
+             <span class="list-header-title">数据应用</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
@@ -55,15 +56,14 @@
             </div>
             <!-- 操作按钮 -->
             <!-- <svg-icon icon-class="projectHomeMore" class="projectHomeMore" style="width:18px;height:3.5px" /> -->
-            <div class="projectHomeMore">
+            <!-- <div class="projectHomeMore">
               <el-icon><Delete @click="deleteProject(item)"/></el-icon>
-              <!-- <el-icon><Edit @click="editProject(item)"/></el-icon> -->
-            </div>
+            </div> -->
           </div>
 
-          <div class="add-project-item" @click="addProject">
+          <!-- <div class="add-project-item" @click="addProject">
             <svg-icon icon-class="projectHomeAdd" style="width:46.67px;height:46.67px" />
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -300,7 +300,7 @@ const creation = () => {
 const getList = async (type) => {
   findAll('spaces', {
     'release': false,
-    'template': route.query.template
+    // 'template': route.query.template
   }).then((res) => {
     projectList.value = res.data
     if (type === 'refresh') {
