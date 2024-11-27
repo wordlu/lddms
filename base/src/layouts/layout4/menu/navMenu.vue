@@ -88,14 +88,14 @@ export default {
               index: '/dmsshell/userlist',
               title: this.$t(`Menu['用户']`),
             },
-            {
-              index: '/dmsshell/rolelist',
-              title: this.$t(`Menu['角色']`),
-            },
-            {
-              index: '/dmsshell/policies',
-              title: this.$t(`Menu['策略']`),
-            }
+            // {
+            //   index: '/dmsshell/rolelist',
+            //   title: this.$t(`Menu['角色']`),
+            // },
+            // {
+            //   index: '/dmsshell/policies',
+            //   title: this.$t(`Menu['策略']`),
+            // }
           ]
         }]
       } else if (window.location.pathname.indexOf('governance') > -1) {
