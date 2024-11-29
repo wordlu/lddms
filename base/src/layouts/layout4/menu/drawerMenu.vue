@@ -117,6 +117,11 @@ export default {
               menu_policy: 'menulandingwovespaces',
               url: '/landing/wovespaces '
             },
+            {
+              title: '路侧实时检视',
+              menu_policy: 'menulandingprojects',
+              url: '/landing/projects?type=roadsideview'
+            },
             // {
             //   title: '真值生成',
             //   menu_policy: 'menulandingwovespaces',

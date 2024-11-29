@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import layout from '../layout'
 import landing from '../views/project/landing'
-import projects from '../views/project/projects'
+// import projects from '../views/project/projects'
+import roadsideview from '../views/roadsideview/index'
 import spaces from '../views/project/spaces'
 import wovespaces from '../views/project/wovespaces'
 import dataprojects from '../views/project/dataprojects'
@@ -20,7 +21,8 @@ const routes = [
       {
         path: 'projects',
         name: 'projects',
-        component: projects
+        // component: projects
+        component: roadsideview,
       },
       {
         path: 'spaces',

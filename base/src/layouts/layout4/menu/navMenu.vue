@@ -76,9 +76,20 @@ export default {
       // const frontendArray = Cookies.get('frontendArray').split(',')
       // // this.subMenu = this.menuList.map(it => it.children).flat()
       // this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
-      
       // @wodelu: TODO-菜单权限
-      if (window.location.pathname.indexOf('dmsshell') > -1) {
+      if (window.location.href.indexOf('type=roadsideview') > -1) {
+        this.subMenu = [{
+          index: '1',
+          title: '路侧视角',
+          type: 'elSubmenu',
+          menuItem: [
+            {
+              index: '/landing/projects?type=roadsideview',
+              title: '交院项目实时 (3杆)',
+            },
+          ]
+        }]
+      }else if (window.location.pathname.indexOf('dmsshell') > -1) {
         this.subMenu = [{
           index: '1',
           title: this.$t(`Menu['访问管理']`),
