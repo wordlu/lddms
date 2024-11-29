@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <el-breadcrumb :separator-icon="ArrowRight">
-      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['系统管理']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/dmsshell/userlist' }">{{$t(`Menu['权限管理']`)}}</el-breadcrumb-item>
       <el-breadcrumb-item>{{$t(`Menu['用户']`)}}</el-breadcrumb-item>
     </el-breadcrumb>
     <div class="panel">
