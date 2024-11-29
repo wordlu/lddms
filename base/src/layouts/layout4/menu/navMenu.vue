@@ -92,7 +92,7 @@ export default {
       }else if (window.location.pathname.indexOf('dmsshell') > -1) {
         this.subMenu = [{
           index: '1',
-          title: this.$t(`Menu['访问管理']`),
+          title: this.$t(`Menu['权限管理']`),
           type: 'elSubmenu',
           menuItem: [
             {

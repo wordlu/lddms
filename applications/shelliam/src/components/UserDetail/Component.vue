@@ -23,9 +23,9 @@
         <el-tab-pane :label="$t(`userlist['角色']`)" name="roles">
           <UserRoles></UserRoles>
         </el-tab-pane>
-        <el-tab-pane :label="$t(`userlist['权限']`)" disabled name="policies">
+        <!-- <el-tab-pane :label="$t(`userlist['权限']`)" disabled name="policies">
           <UserPolicies></UserPolicies>
-        </el-tab-pane>
+        </el-tab-pane> -->
       </el-tabs>
     </div>
   </div>
