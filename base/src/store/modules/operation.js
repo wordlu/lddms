@@ -35,7 +35,7 @@ const state = {
   microApp:[],
   registerMicroApps:[
     /**
-     * 临时添加内容
+     * 临时添加
      */
     {
       //ld_cali
@@ -53,6 +53,7 @@ const state = {
       activeRule: [],
       props:{}
     },
+    /**end */
     {
       //logger
       name: "loggerfe",
@@ -109,6 +110,7 @@ const state = {
       props:{}
     },
     {
+      // 标签库
       name: "tagLibrary",
       entry: "http://localhost:8086/apps/tagLibrary",
       container: "#Appmicro",

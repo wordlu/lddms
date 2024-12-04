@@ -1,8 +1,5 @@
 <template>
   <div id="dms-navMenu" v-show="subMenu.length > 0">
-    <!-- <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
-      <el-menu-item v-for="(sub_item,sub_index) in subMenu" :key="sub_index" :index="sub_item.path" @click="setPath(sub_item)">{{generateTitle(sub_item.meta.title,sub_item.meta)}}</el-menu-item>
-    </el-menu> -->
     <el-menu :default-active="$route.path" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse" :default-openeds="opends">
       <template v-for="(subMenuItem,sub_index) in subMenu" >
         <el-submenu :key="sub_index"  :index="subMenuItem.index" v-if="subMenuItem.type === 'elSubmenu'">
@@ -13,7 +10,14 @@
           <el-menu-item 
             v-for="(subMenuItemData, subMenuIndex) in subMenuItem.menuItem" 
             :key="subMenuIndex"  :index="subMenuItemData.index"
-            @click="setPath(subMenuItemData)">{{ subMenuItemData.title }}</el-menu-item>
+            @click="setPath(subMenuItemData)">
+            {{ subMenuItemData.title }}
+          </el-menu-item>
+          <div v-if="subMenuItem.title === '路侧视角'">
+            <div class="rod" @click="showdetail(1)">杆1</div>
+            <div class="rod" @click="showdetail(2)">杆2</div>
+            <div class="rod" @click="showdetail(3)">杆3</div>
+          </div>
         </el-submenu>
         <el-menu-item 
           v-if="subMenuItem.type === 'elMenuItem'"
@@ -27,12 +31,23 @@
       </template>
     </el-menu>
     <i class="el-icon-menu navMenu-icon" @click="setIsCollapse"></i>
+    <el-dialog
+      :title="detailTitle"
+      :visible.sync="dialogVisible"
+      width="30%"
+      :before-close="handleDetailClose">
+      <span>{{odZjjyPoleContent}}</span>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="handleDetailClose">确 定</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import { mapGetters } from 'vuex'
 import { generateTitle } from '@/utils/i18n'
+import { getOdStreamingInfo } from '@/api/user'
 import Cookies from 'js-cookie'
 export default {
   props:{
@@ -43,8 +58,12 @@ export default {
   data() {
     return {
       isCollapse: false,
+      dialogVisible: false,
+      detailTitle: '标定文件',
+      odZjjyPoleData: {},
       // defaultActive:'',
       subMenu: [],
+      odZjjyPoleContent: [],
       opends: ['1']
     };
   },
@@ -64,8 +83,21 @@ export default {
   created(){
     // this.defaultActive = this.$route.path
     this.getAllMenu()
+    if (this.$route.query.type == "roadsideview") {
+      getOdStreamingInfo().then(res => {
+        this.odZjjyPoleData = res
+      })
+    }
   },
   methods: {
+    handleDetailClose() {
+      this.dialogVisible = false
+    },
+    showdetail(name) {
+      this.detailTitle = `杆${name}标定文件`
+      this.odZjjyPoleContent = name === 1 ?  this.odZjjyPoleData['od-zjjy-pole-1'] : (name === 2 ? this.odZjjyPoleData['od-zjjy-pole-2'] : this.odZjjyPoleData['od-zjjy-pole-3'])
+      this.dialogVisible = true
+    },
     setIsCollapse() {
       this.isCollapse = !this.isCollapse
     },
@@ -92,7 +124,7 @@ export default {
       }else if (window.location.pathname.indexOf('dmsshell') > -1) {
         this.subMenu = [{
           index: '1',
-          title: this.$t(`Menu['权限管理']`),
+          title: this.$t(`Menu['访问管理']`),
           type: 'elSubmenu',
           menuItem: [
             {
@@ -183,6 +215,17 @@ export default {
 #dms-navMenu{
   // width: 200px;
   min-height: 400px;
+  .rod {
+    margin-left: 60px;
+    color: #303133;
+    font-size: 14px;
+    height: 40px;
+    line-height: 40px;
+    cursor: pointer;
+  }
+  .rod:hover {
+    color: #FF7900;
+  }
   .el-menu-vertical-demo {
     height: 100%;
 

@@ -1,6 +1,14 @@
 import request from '@/utils/request'
 import keycloakInfo from '@/utils/setKeycloak'
 
+
+export function getOdStreamingInfo(){
+  return request({
+    url: `/api/od-streaming/info`,
+    method: 'GET'
+  })
+}
+
 //登录
 export function login(data) {
   return request({
