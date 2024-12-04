@@ -19,13 +19,13 @@
         </div>
         <div class="date">{{ $t('overview["数据截止至"]') }}: {{ formatter(projectDate, "yyyy-MM-dd hh:mm:ss") }}</div>
       </div>
-      <div class="data-show-item">
+      <!-- <div class="data-show-item">
         <div class="content">
           <div class="num">{{ sceneSize }}</div>
           <div class="title">{{ $t('overview["总场景数"]') }}</div>
         </div>
         <div class="date">{{ $t('overview["数据截止至"]') }}: {{ formatter(sceneDate, "yyyy-MM-dd hh:mm:ss") }}</div>
-      </div>
+      </div> -->
       <div class="data-show-item">
         <div class="content">
           <div class="num">{{ byteToTB(storeSize) }}</div>

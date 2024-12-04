@@ -8,7 +8,7 @@
         prop="name"
         show-overflow-tooltip
         :render-header="renderHeader"
-        :label="$t(`common['数据集名称']`)"
+        :label="$t(`common['s']`)"
       >
       </el-table-column>
       <el-table-column
@@ -32,7 +32,7 @@
           {{ scope.row.projectflag }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
       :render-header="renderHeader"
         :label="$t(`search['采集车']`)">
         <template slot-scope="scope">
@@ -45,7 +45,7 @@
         <template slot-scope="scope">
           {{ scope.row.drivers?scope.row.drivers.toString():'' }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
       :render-header="renderHeader"
         :label="$t(`search['采集时间']`)">
@@ -61,14 +61,14 @@
           {{ scope.row.prefix }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         :width="200"
         :render-header="renderHeader"
         :label="$t(`search['标签']`)">
         <template slot-scope="scope">
           <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
       :render-header="renderHeader"
         :label="$t(`search['原始数据大小']`)">
