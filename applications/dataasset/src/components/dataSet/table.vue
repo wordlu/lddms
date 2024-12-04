@@ -8,7 +8,7 @@
         prop="name"
         show-overflow-tooltip
         :render-header="renderHeader"
-        :label="$t(`common['s']`)"
+        :label="$t(`common['数据集名称']`)"
       >
       </el-table-column>
       <el-table-column

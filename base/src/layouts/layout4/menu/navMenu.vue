@@ -141,6 +141,18 @@ export default {
             // }
           ]
         }]
+      } else if (window.location.pathname.indexOf('dataasset') > -1) {
+        this.subMenu = [
+          {
+          index: '/dataasset/overview',
+          title: this.$t(`Menu['数据总览']`),
+          type: 'elMenuItem',
+          },
+          {
+          index: '/dataasset/search',
+          title: this.$t(`Menu['数据搜索']`),
+          type: 'elMenuItem',
+        }]
       } else if (window.location.pathname.indexOf('governance') > -1) {
         this.subMenu = [{
           index: '/governance/overview',
@@ -161,18 +173,6 @@ export default {
         //   type: 'elMenuItem',
         // }
         ]
-      } else if (window.location.pathname.indexOf('dataasset') > -1) {
-        this.subMenu = [
-          {
-          index: '/dataasset/overview',
-          title: this.$t(`Menu['数据总览']`),
-          type: 'elMenuItem',
-          },
-          {
-          index: '/dataasset/search',
-          title: this.$t(`Menu['数据搜索']`),
-          type: 'elMenuItem',
-        }]
       } else if (window.location.pathname.indexOf('algorithem') > -1) {
         this.subMenu = [
           {
