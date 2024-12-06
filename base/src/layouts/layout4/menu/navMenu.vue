@@ -13,7 +13,7 @@
             @click="setPath(subMenuItemData)">
             {{ subMenuItemData.title }}
           </el-menu-item>
-          <div v-if="subMenuItem.title === '路侧视角'">
+          <div v-if="subMenuItem.title === '路侧实时检视'">
             <div class="rod" @click="showdetail(1)">杆1</div>
             <div class="rod" @click="showdetail(2)">杆2</div>
             <div class="rod" @click="showdetail(3)">杆3</div>

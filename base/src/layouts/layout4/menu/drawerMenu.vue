@@ -119,7 +119,7 @@ export default {
             //   url: '/landing/wovespaces '
             // },
             {
-              title: '路测真值处理软件',
+              title: '路侧真值处理软件',
               menu_policy: 'menulandingwovespaces',
               url: 'http://jy-gt.dms.172.24.21.15.nip.io/project/projectInfo/jy-gt'
             },
