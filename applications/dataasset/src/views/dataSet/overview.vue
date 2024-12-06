@@ -14,8 +14,8 @@
     <div class="data-show">
       <div class="data-show-item">
         <div class="content">
-          <div class="num">{{ projectSize }}</div>
-          <div class="title">{{ $t('overview["项目个数"]') }}</div>
+          <div class="num">{{ total }}</div>
+          <div class="title">资产个数</div>
         </div>
         <div class="date">{{ $t('overview["数据截止至"]') }}: {{ formatter(projectDate, "yyyy-MM-dd hh:mm:ss") }}</div>
       </div>
@@ -68,6 +68,7 @@ export default {
       sceneDate: null,
       storeDate: null,
       value1: 'size',
+      total:0,
       value2: '项目',
       allData: {
         data: [],
@@ -87,6 +88,7 @@ export default {
   mounted() {
     this.getData()
     this.getChart()
+    this.getList()
     this.allData.initWidth = this.$refs.chartShow.offsetWidth - 24 * 4
   },
   computed: {
@@ -115,6 +117,11 @@ export default {
     },
     selectValue2() {
       this.getChart()
+    },
+    getList(){
+      this.$dataassetApi['findAll']('datasets',this.params).then(res=>{
+        this.total = res.count
+      })
     },
     getData() {
       const paramObject = {

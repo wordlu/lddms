@@ -71,7 +71,8 @@ export default {
             url: '/dmsshell/userlist'
           }]
         }, {
-          title: this.$t(`Menu['数据治理']`),
+          // title: this.$t(`Menu['数据治理']`),
+          title: '大数据管理平台软件',
           menu_policy: 'menudatagovernance',
           productArray: [{
             title: this.$t(`Menu['存储管理']`),

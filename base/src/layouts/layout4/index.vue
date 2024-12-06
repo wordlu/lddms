@@ -19,7 +19,7 @@
             </div>
           </div>
         </div>
-        <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 9px;"/>
+        <!-- <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 9px;"/> -->
       </div>
     </div>
     <!-- <div class="breadcrumb"> -->
