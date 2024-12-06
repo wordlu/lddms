@@ -113,10 +113,25 @@ export default {
           title: '数据应用开发',
           menu_policy: 'menualgorithemresearch',
           productArray: [
+            // {
+            //   title: '交院应用',
+            //   menu_policy: 'menulandingwovespaces',
+            //   url: '/landing/wovespaces '
+            // },
             {
-              title: '交院应用',
+              title: '测评工具',
               menu_policy: 'menulandingwovespaces',
-              url: '/landing/wovespaces '
+              url: 'http://jy-gt.dms.172.24.21.15.nip.io/project/projectInfo/jy-gt'
+            },
+            {
+              title: '场景挖掘软件',
+              menu_policy: 'menulandingwovespaces',
+              url: 'http://jy-scene.dms.172.24.21.15.nip.io/project/projectInfo/jy-scene'
+            },
+            {
+              title: '路测真值处理软件',
+              menu_policy: 'menulandingwovespaces',
+              url: 'http://jy-kpi.dms.172.24.21.15.nip.io/project/projectInfo/jy-kpi'
             },
             {
               title: '路侧实时检视',
@@ -166,7 +181,11 @@ export default {
       }
     },
     clickdrawerMenu(url) {
-      window.history.pushState(null,'',url)
+      if(url.indexOf('http') > -1) {
+        window.open(url)
+      }else {
+        window.history.pushState(null,'',url)
+      }
       this.drawer = false
     },
     handleClose() {
