@@ -288,7 +288,22 @@ export default {
 
 
       func_charts_adapter(paramObject).then(res => {
-        this.allData.data = res.data
+        if (this.value2 == '项目') {
+          const maplist = {
+            "zhejjygt": "浙江交院真值数据治理方案",
+            "zhejjy": "浙江交院原始数据治理方案",
+            "zhejjylde": "浙江交院人工标注数据治理方案"
+          }
+          const data = res.data.map(it => {
+            if (it.projectflag && maplist[it.projectflag]) {
+              it.projectflag = maplist[it.projectflag]
+            }
+            return it
+          })
+          this.allData.data = data
+        } else {
+          this.allData.data = res.data
+        }
       })
     },
     formatter(thistime, fmt) {
