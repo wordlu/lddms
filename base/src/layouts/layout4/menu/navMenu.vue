@@ -112,7 +112,7 @@ export default {
       if (window.location.href.indexOf('type=roadsideview') > -1) {
         this.subMenu = [{
           index: '1',
-          title: '路侧视角',
+          title: '路侧实时检视',
           type: 'elSubmenu',
           menuItem: [
             {
