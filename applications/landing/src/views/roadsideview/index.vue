@@ -1,6 +1,6 @@
 <template>
   <div class="roadsideview">
-    <iframe class="iframe-container" src="http://localhost:5173/pointcloud/roadsidevisualization" frameborder="0"></iframe>
+    <iframe class="iframe-container" src="/pointcloud/roadsidevisualization" frameborder="0"></iframe>
   </div>
 </template>
 <script setup>
