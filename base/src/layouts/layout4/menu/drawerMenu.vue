@@ -46,6 +46,7 @@ export default {
   },
   computed: {
     categoryArray() {
+      const ip = location.origin.split('dms.')[1]
       return [
         // {
         //   title: this.$t(`common['首页']`),
@@ -121,17 +122,17 @@ export default {
             {
               title: '路侧真值处理软件',
               menu_policy: 'menulandingwovespaces',
-              url: 'http://jy-gt.dms.172.24.21.15.nip.io/project/projectInfo/jy-gt'
+              url: `http://jy-gt.dms.${ip}/project/projectInfo/jy-gt`
             },
             {
               title: '场景挖掘软件',
               menu_policy: 'menulandingwovespaces',
-              url: 'http://jy-scene.dms.172.24.21.15.nip.io/project/projectInfo/jy-scene'
+              url: `http://jy-scene.dms.${ip}/project/projectInfo/jy-scene`
             },
             {
               title: '测评工具',
               menu_policy: 'menulandingwovespaces',
-              url: 'http://jy-kpi.dms.172.24.21.15.nip.io/project/projectInfo/jy-kpi'
+              url: `http://jy-kpi.dms.${ip}/project/projectInfo/jy-kpi`
             },
             {
               title: '路侧实时检视',
