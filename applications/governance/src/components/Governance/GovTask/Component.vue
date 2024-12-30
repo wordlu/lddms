@@ -43,22 +43,22 @@
                 scope.row.name }}</el-button>
             </template>
           </el-table-column>
-          <el-table-column property="desc" :label="$t(`overview['任务描述']`)" width="300" />
+          <el-table-column property="desc" :label="$t(`overview['任务描述']`)" />
           <!-- <el-table-column label="任务标签" width="300">
             <template #default="scope">
               <el-button v-for="tag in scope.row.tags" link :key="tag">{{ tag }}</el-button>
             </template>
           </el-table-column> -->
-          <el-table-column property="trigger-name" :label="$t(`overview['触发器']`)" width="150" />
-          <el-table-column property="proposal-name" :label="$t(`overview['方案']`)" width="150" />
-          <el-table-column property="status" :label="$t(`common['状态']`)" width="120" />
+          <el-table-column property="trigger-name" :label="$t(`overview['触发器']`)" />
+          <el-table-column property="proposal-name" :label="$t(`overview['方案']`)" />
+          <el-table-column property="status" :label="$t(`common['状态']`)" />
           <el-table-column :label="$t(`common['开始时间']`)">
             <template #default="scope">{{ formatter(scope.row.start, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
           <el-table-column :label="$t(`common['结束时间']`)">
             <template #default="scope">{{ formatter(scope.row.end, "yyyy-MM-dd hh:mm:ss") }}</template>
           </el-table-column>
-          <el-table-column property="id" label="ID" width="150" />
+          <el-table-column property="id" label="ID" />
         </el-table>
       </div>
     </div>
