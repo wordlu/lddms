@@ -48,35 +48,20 @@ export default {
     categoryArray() {
       const ip = location.origin.split('dms.')[1]
       return [
-        // {
-        //   title: this.$t(`common['首页']`),
-        //   menu_policy: 'menuhomepage',
-        //   productArray: [{
-        //     title: this.$t(`Menu['概览']`),
-        //     menu_policy: 'menulanding',
-        //     url: '/landing/landing'
-        //   }]
-        // }, 
         {
           title: this.$t(`Menu['系统管理']`),
           menu_policy: 'menusystemmanagement',
           productArray: [
-          // {
-          //   title: this.$t(`Menu['项目列表']`),
-          //   menu_policy: 'menulandingprojects',
-          //   url: '/landing/projects'
-          // }, 
           {
             title: this.$t(`Menu['权限管理']`),
             menu_policy: 'menudmsshelluserlist',
             url: '/dmsshell/userlist'
           }]
         }, {
-          // title: this.$t(`Menu['数据治理']`),
           title: '大数据管理平台软件',
           menu_policy: 'menudatagovernance',
           productArray: [{
-            title: this.$t(`Menu['存储管理']`),
+            title: '数据存储管理模块',
             menu_policy: 'menudatastorestorage',
             url: '/datastore/storage'
           }, {
@@ -84,7 +69,7 @@ export default {
             menu_policy: 'menutagLibrarytagLibList',
             url: '/tagLibrary/tagLibList'
           }, {
-            title: this.$t(`Menu['治理集成']`),
+            title: '数据预处理模块',
             menu_policy: 'menugovernanceoverview',
             url: '/governance/overview'
           }, {
@@ -93,44 +78,22 @@ export default {
             url: '/dataasset/overview'
           }]
         }, 
-        // {
-        //   title: this.$t(`Menu['算法/模型研发']`),
-        //   menu_policy: 'menualgorithemresearch',
-        //   productArray: [{
-        //     title: this.$t(`Menu['算法库研发']`),
-        //     menu_policy: 'menualgorithemalgorithempanel',
-        //     url: '/algorithem/algorithempanel'
-        //   },{
-        //     title: this.$t(`Menu['数据编织空间研发']`),
-        //     menu_policy: 'menulandingwovespaces',
-        //     url: '/landing/wovespaces'
-        //   },{
-        //     title: this.$t(`Menu['数据项目研发']`),
-        //     menu_policy: 'menulandingdataprojects',
-        //     url: '/landing/dataprojects'
-        //   }]
-        // },
         {
           title: '数据应用开发',
           menu_policy: 'menualgorithemresearch',
           productArray: [
-            // {
-            //   title: '交院应用',
-            //   menu_policy: 'menulandingwovespaces',
-            //   url: '/landing/wovespaces '
-            // },
             {
-              title: '路侧真值处理软件',
+              title: '数据真值模块',
               menu_policy: 'menulandingwovespaces',
               url: `http://jy-gt.dms.${ip}/project/projectInfo/jy-gt`
             },
             {
-              title: '场景挖掘软件',
+              title: '场景库模块',
               menu_policy: 'menulandingwovespaces',
               url: `http://jy-scene.dms.${ip}/project/projectInfo/jy-scene`
             },
             {
-              title: '测评工具',
+              title: '感知测评模块',
               menu_policy: 'menulandingwovespaces',
               url: `http://jy-kpi.dms.${ip}/project/projectInfo/jy-kpi`
             },
@@ -139,21 +102,6 @@ export default {
               menu_policy: 'menulandingprojects',
               url: '/landing/projects?type=roadsideview'
             },
-            // {
-            //   title: '真值生成',
-            //   menu_policy: 'menulandingwovespaces',
-            //   url: '/landing/wovespaces?template=space-template-gt '
-            // },
-            // {
-            //   title: '感知评测',
-            //   menu_policy: 'menulandingdataprojects',
-            //   url: '/landing/wovespaces?template=space-template-kpi'
-            // },
-            // {
-            //   title: '场景与场景库',
-            //   menu_policy: 'menualgorithemalgorithempanel',
-            //   url: '/landing/wovespaces?template=space-template-scene'
-            // },
           ]
         },
       ]
@@ -264,7 +212,7 @@ export default {
 
             .products {
               float: none;
-              // width: 537px;
+              width: 100%;
               display: flex;
               flex-wrap: wrap;
               align-content: space-between;

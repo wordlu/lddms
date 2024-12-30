@@ -3,7 +3,7 @@
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/governance/overview' }">{{$t(`Menu['治理集成']`)}}</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/governance/tasks' }">{{$t(`Menu['治理任务']`)}}</el-breadcrumb-item>
-      <el-breadcrumb-item>{{$t(`overview['手动触发']`)}}</el-breadcrumb-item>
+      <el-breadcrumb-item>触发任务</el-breadcrumb-item>
     </el-breadcrumb>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="form" status-icon>
       <el-form-item :label="$t(`overview['任务名']`)" prop="name">

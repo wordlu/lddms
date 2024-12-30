@@ -12,7 +12,7 @@
           </div>
           <div class="info-btn-group">
             <el-button type="info" plain class="info-btn" @click="queryGovTasksData(0)">{{$t(`common['刷新']`)}}</el-button>
-            <el-button type="primary" class="info-btn" @click="trigger">{{$t(`overview['手动触发']`)}}</el-button>
+            <el-button type="primary" class="info-btn" @click="trigger">触发任务</el-button>
           </div>
         </div>
       </div>
