@@ -61,14 +61,14 @@
           {{ scope.row.prefix }}
         </template>
       </el-table-column>
-      <!-- <el-table-column
+      <el-table-column
         :width="200"
         :render-header="renderHeader"
         :label="$t(`search['标签']`)">
         <template slot-scope="scope">
           <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
         </template>
-      </el-table-column> -->
+      </el-table-column>
       <el-table-column
       :render-header="renderHeader"
         :label="$t(`search['原始数据大小']`)">

@@ -98,15 +98,15 @@ export default {
               url: `http://jy-kpi.dms.${ip}/project/projectInfo/jy-kpi`
             },
             {
-              title: '路侧实时检视',
+              title: '实时检视',
               menu_policy: 'menulandingprojects',
               url: '/landing/projects?type=roadsideview'
             },
-            {
-              title: '路侧真值模块',
-              menu_policy: 'menulandingwovespaces',
-              url: `http://jy-gt.dms.${ip}/project/projectInfo/jy-gt`
-            },
+            // {
+            //   title: '路侧真值模块',
+            //   menu_policy: 'menulandingwovespaces',
+            //   url: `http://jy-gt.dms.${ip}/project/projectInfo/jy-gt`
+            // },
           ]
         },
       ]

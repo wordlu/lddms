@@ -25,7 +25,7 @@
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
-      <!-- <filterTagsVue 
+      <filterTagsVue 
         :reAllTags="reAllTags"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
@@ -34,7 +34,7 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag" :hasClear="true"/> -->
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
 
     <!-- 列表 -->
