@@ -83,9 +83,9 @@ export default {
           menu_policy: 'menualgorithemresearch',
           productArray: [
             {
-              title: '数据真值模块',
+              title: '单车真值模块',
               menu_policy: 'menulandingwovespaces',
-              url: `http://jy-gt.dms.${ip}/project/projectInfo/jy-gt`
+              url: `http://gt-vehicle.dms.${ip}/project/projectInfo/gt-vehicle`
             },
             {
               title: '场景库模块',
@@ -101,6 +101,11 @@ export default {
               title: '路侧实时检视',
               menu_policy: 'menulandingprojects',
               url: '/landing/projects?type=roadsideview'
+            },
+            {
+              title: '路侧真值模块',
+              menu_policy: 'menulandingwovespaces',
+              url: `http://jy-gt.dms.${ip}/project/projectInfo/jy-gt`
             },
           ]
         },
