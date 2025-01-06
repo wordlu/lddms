@@ -83,7 +83,7 @@ export default {
           menu_policy: 'menualgorithemresearch',
           productArray: [
             {
-              title: '单车真值模块',
+              title: '车端真值处理',
               menu_policy: 'menulandingwovespaces',
               url: `http://gt-vehicle.dms.${ip}/project/projectInfo/gt-vehicle`
             },
