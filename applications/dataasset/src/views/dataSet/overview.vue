@@ -105,10 +105,12 @@ export default {
       }, {
         value: '场景',
         label: this.$t(`overview['场景分布']`),
-      }, {
-        value: '城市',
-        label: this.$t(`overview['城市分布']`),
-      }]
+      }, 
+      // {
+      //   value: '城市',
+      //   label: this.$t(`overview['城市分布']`),
+      // }
+    ]
     }
   },
   methods: {
@@ -290,9 +292,9 @@ export default {
       func_charts_adapter(paramObject).then(res => {
         if (this.value2 == '项目') {
           const maplist = {
-            "zhejjygt": "浙江交院真值数据治理方案",
-            "zhejjy": "浙江交院原始数据治理方案",
-            "zhejjylde": "浙江交院人工标注数据治理方案"
+            "zhejjygt": "真值数据治理方案",
+            "zhejjy": "原始数据治理方案",
+            "zhejjylde": "人工标注数据治理方案"
           }
           const data = res.data.map(it => {
             if (it.projectflag && maplist[it.projectflag]) {
