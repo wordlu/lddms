@@ -13,10 +13,16 @@
             @click="setPath(subMenuItemData)">
             {{ subMenuItemData.title }}
           </el-menu-item>
-          <div v-if="subMenuItem.title === '路侧实时检视'">
-            <div class="rod" @click="showdetail(1)">杆1</div>
-            <div class="rod" @click="showdetail(2)">杆2</div>
-            <div class="rod" @click="showdetail(3)">杆3</div>
+          <div style="display: flex; justify-content: center;" v-if="subMenuItem.title === '实时连接车辆'">
+            <div class="vehicle">
+              <div style="margin-right: 6px;">望京车辆1</div>
+              <el-switch
+                disabled
+                v-model="switchValue"
+                class="ml-2"
+                style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+              />
+            </div>
           </div>
         </el-submenu>
         <el-menu-item 
@@ -49,6 +55,9 @@ import { mapGetters } from 'vuex'
 import { generateTitle } from '@/utils/i18n'
 import { getOdStreamingInfo } from '@/api/user'
 import Cookies from 'js-cookie'
+// import { findItem } from '@/jsonapi/api'
+import axios from 'axios';
+
 export default {
   props:{
     activeRouter:{
@@ -64,7 +73,9 @@ export default {
       // defaultActive:'',
       subMenu: [],
       odZjjyPoleContent: [],
-      opends: ['1']
+      opends: ['1'],
+      switchValue: false,
+      intervalId: null,
     };
   },
   computed: {
@@ -82,6 +93,10 @@ export default {
   },
   created(){
     // this.defaultActive = this.$route.path
+    this.fetchStatus()
+    this.intervalId = setInterval(() => {
+      this.fetchStatus();
+    }, 3000);
     this.getAllMenu()
     if (this.$route.query.type == "roadsideview") {
       getOdStreamingInfo().then(res => {
@@ -89,7 +104,24 @@ export default {
       })
     }
   },
+  beforeDestroy() {
+    // 在组件销毁前清除定时器，防止内存泄漏
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+  },
   methods: {
+    async fetchStatus() {
+      try {
+        await axios.get(`http://loggertrash/api/logger/viewport_status/changcheng`).then(res=>{
+          this.switchValue = res.data.isluanching || false
+        }).catch((err)=>{
+          reject(err)
+        })
+      } catch (error) {
+        console.error('接口调用失败:', error);
+      }
+    },
     handleDetailClose() {
       this.dialogVisible = false
     },
@@ -112,14 +144,14 @@ export default {
       if (window.location.href.indexOf('type=roadsideview') > -1) {
         this.subMenu = [{
           index: '1',
-          title: '路侧实时检视',
+          title: '实时连接车辆',
           type: 'elSubmenu',
-          menuItem: [
-            {
-              index: '/landing/projects?type=roadsideview',
-              title: '交院项目实时 (3杆)',
-            },
-          ]
+          // menuItem: [
+          //   {
+          //     index: '/landing/projects?type=roadsideview',
+          //     title: ' 望京车辆1',
+          //   },
+          // ]
         }]
       }else if (window.location.pathname.indexOf('dmsshell') > -1) {
         this.subMenu = [{
@@ -215,6 +247,16 @@ export default {
 #dms-navMenu{
   // width: 200px;
   min-height: 400px;
+  .vehicle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #303133;
+    font-size: 14px;
+    height: 40px;
+    line-height: 40px;
+    cursor: pointer;
+  }
   .rod {
     margin-left: 60px;
     color: #303133;

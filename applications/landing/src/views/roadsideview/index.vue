@@ -1,6 +1,7 @@
 <template>
   <div class="roadsideview">
-    <iframe class="iframe-container" src="/pointcloud/roadsidevisualization" frameborder="0"></iframe>
+    <!-- <iframe class="iframe-container" src="/pointcloud/roadsidevisualization" frameborder="0"></iframe> -->
+    <iframe class="iframe-container" src="http://loggertrash/pointcloud/realvisualization?allports=[{%22port%22:10101,%22type%22:%22lidar%22},{%22port%22:10102,%22type%22:%22camera%22},{%22port%22:10105,%22type%22:%22perception%22}]&portarray=10101,10102,10105&cloudpointparams={%22color%22:%2200ffff%22,%22size%22:0.01}" frameborder="0"></iframe>
   </div>
 </template>
 <script setup>

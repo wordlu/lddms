@@ -98,7 +98,7 @@ export default {
               url: `http://jy-kpi.dms.${ip}/project/projectInfo/jy-kpi`
             },
             {
-              title: '实时检视',
+              title: '实时连接车辆',
               menu_policy: 'menulandingprojects',
               url: '/landing/projects?type=roadsideview'
             },
