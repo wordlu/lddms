@@ -103,7 +103,7 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id,
-        sort:'-created'
+        sort:'created'
       }
     }
   },
