@@ -9,12 +9,12 @@
         <!-- <span>{{$t(`overview['主数据']`)}}</span> -->
          <span>标签管理</span>
       </div>
-      <div class="btn-add">
+      <!-- <div class="btn-add">
         <el-button type="primary" @click="openAddtagsTrip()">
           <el-icon style="margin-right: 4px;"><Plus /></el-icon>
           {{$t(`common['新增标签']`)}}
         </el-button>
-      </div>
+      </div> -->
     </div>
     
     <!-- 筛选 -->

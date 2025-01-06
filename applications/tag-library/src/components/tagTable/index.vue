@@ -6,6 +6,7 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         label="标签"
+        align="center"
         width="210px">
         <template #default="scope">
           <div class="table-icon">
@@ -28,6 +29,7 @@
       </el-table-column>
       <el-table-column
         prop="updated"
+        align="center"
         label="备注">
         <template #default="scope">
           <!-- {{ scope.row.notes }} -->
@@ -36,12 +38,13 @@
       </el-table-column>
       <el-table-column
         prop="updated"
+        align="center"
         label="时间">
         <template #default="scope">
           {{ formatter(scope.row.created,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         label="操作"
         width="50px">
         <template>
@@ -63,7 +66,7 @@
           </el-dropdown>
 
         </template>
-      </el-table-column>
+      </el-table-column> -->
     </el-table>
 
     <div class="paging">
@@ -280,7 +283,16 @@ export default {
   height: 100%;
   padding-top: 15px;
   .el-table__header-wrapper{
-    display: none;
+    .el-table__header{
+      .el-table__cell .cell{
+        color: #909399;
+        font-family: 'Noto Sans SC';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+      }
+    }
   }
   .table-icon{
     .icon-item{
