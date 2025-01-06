@@ -22,9 +22,9 @@
             <el-tab-pane :label="$t(`overview['输入']`)" name="input">
               <DsInput :details="proposalDetails"></DsInput>
             </el-tab-pane>
-            <el-tab-pane :label="$t(`overview['治理详情']`)"  name="governance">
+            <!-- <el-tab-pane :label="$t(`overview['治理详情']`)"  name="governance">
               <ProposalDetail :details="proposalDetails"></ProposalDetail>
-            </el-tab-pane>
+            </el-tab-pane> -->
             <el-tab-pane :label="$t(`overview['输出']`)" name="output">
               <DsOutput :details="proposalDetails"></DsOutput>
             </el-tab-pane>
