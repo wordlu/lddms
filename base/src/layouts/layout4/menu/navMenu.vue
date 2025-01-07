@@ -85,23 +85,27 @@ export default {
   },
   watch:{
     activeRouter(n,o){
+      console.log(n,o)
       this.getAllMenu()
+      if (this.$route.query.type == "roadsideview") {
+        // getOdStreamingInfo().then(res => {
+        //   this.odZjjyPoleData = res
+        // })
+        this.intervalId = setInterval(() => {
+          this.fetchStatus();
+        }, 3000);
+      }
     },
     '$i18n.locale'(newValue) {
       this.getAllMenu()
     }
   },
   created(){
-    // this.defaultActive = this.$route.path
-    this.fetchStatus()
-    this.intervalId = setInterval(() => {
-      this.fetchStatus();
-    }, 3000);
     this.getAllMenu()
-    if (this.$route.query.type == "roadsideview") {
-      getOdStreamingInfo().then(res => {
-        this.odZjjyPoleData = res
-      })
+    if (this.$route.query.type == "roadsideview" && !this.intervalId) {
+      this.intervalId = setInterval(() => {
+        this.fetchStatus();
+      }, 3000);
     }
   },
   beforeDestroy() {
@@ -113,8 +117,28 @@ export default {
   methods: {
     async fetchStatus() {
       try {
+        if (this.$route.query.type !== "roadsideview") {
+          clearInterval(this.intervalId);
+          return;
+        }
         await axios.get(`http://loggertrash/api/logger/viewport_status/changcheng`).then(res=>{
-          this.switchValue = res.data.isluanching || false
+          this.switchValue = res.data ? res.data.isluanching : false
+          console.log(this.switchValue,'switchValue')
+          if (!this.switchValue) {
+            if(this.$route.query.clear !== 'true') {
+              this.$router.replace({ 
+                path: '/landing/projects', 
+                query: { type: 'roadsideview', clear: 'true', } 
+              });
+            }
+          } else {
+            if(this.$route.query.clear == 'true') {
+              this.$router.replace({ 
+                path: '/landing/projects', 
+                query: { type: 'roadsideview' } 
+              });
+            }
+          }
         }).catch((err)=>{
           reject(err)
         })
