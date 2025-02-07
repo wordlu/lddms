@@ -1,6 +1,16 @@
 import request from '@/utils/request'
 import keycloakInfo from '@/utils/setKeycloak'
 
+
+//获取前端配置
+export function getFrontendConfigs() {
+  return request({
+    url: `http://${window.server.ssoPrefix}/api/ld-frontend-jsonapi/micro_frontend_conf/shell`,
+    method: 'get',
+  })
+}
+
+
 //登录
 export function login(data) {
   return request({

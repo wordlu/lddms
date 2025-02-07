@@ -1,4 +1,4 @@
-import { ssoLogin, login, counters } from '@/api/user'
+import { ssoLogin, login, getFrontendConfigs } from '@/api/user'
 import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
@@ -284,15 +284,15 @@ const actions = {
       })
     })
   },
-  pageCounter({ commit }, pageInfo){
-    const { pageName, pageUrl } = pageInfo
-    return new Promise((resolve, reject) => {
-      counters({name:pageName}).then(response=>{
-      }).catch(error => {
-        reject(error)
-      })
-    })
-  },
+  // pageCounter({ commit }, pageInfo){
+  //   const { pageName, pageUrl } = pageInfo
+  //   return new Promise((resolve, reject) => {
+  //     counters({name:pageName}).then(response=>{
+  //     }).catch(error => {
+  //       reject(error)
+  //     })
+  //   })
+  // },
   // 获取用户信息
   getInfo({ commit, state }) {
     return new Promise((resolve, reject) => {
@@ -422,19 +422,18 @@ const actions = {
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
-      // const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
       const cookie_name = 'manager,general'
       const account = Cookies.get('account')
-      // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
-      $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
-        const client = res.client;
+      getFrontendConfigs().then(async res=>{
+        const client = res;
         const accessRoutes = [];
-        const micro_app = res.client.micro_app;
+        const micro_app = res.apps;
+        const layoutname = res.layout.name;
         let setApps=[];
         let special=[];
         let layout;
         for(let key in state.Layouts){
-          if(key == client.layout[0].layout_name){
+          if(key == layoutname){
             layout = state.Layouts[key];
           }
         }
@@ -442,10 +441,10 @@ const actions = {
           let development;
           let isfind = false;
           setApps[i] = new Object();
-          setApps[i].name = micro_app[i].app_name;
+          setApps[i].name = micro_app[i].name;
           if(process.env.NODE_ENV === 'development'){
             state.registerMicroApps.forEach((item)=>{
-              if(item.name == micro_app[i].app_name){
+              if(item.name == micro_app[i].name){
                 setApps[i].entry = item.entry;
                 development = item;
                 isfind = true;
@@ -456,9 +455,9 @@ const actions = {
           }
           setApps[i].proxy = micro_app[i].proxy;
           setApps[i].container = "#Appmicro";
-          setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
+          setApps[i].activeRule = await setRouterPrefix(micro_app[i].menus);
           setApps[i].props = new Object();
-          setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
+          setApps[i].props.router = await setMicroRouter(micro_app[i].menus,layoutname);
           // 动态生成共享api
           jsonApiStore.prefixs.forEach((item)=>{
             setApps[i].props[`${item.api}`] = new api({alias:item.alias})
@@ -474,7 +473,7 @@ const actions = {
         
         for(let i=0;i<setApps.length;i++){
           for(let j=0;j<special.length;j++){
-            if(setApps[i].name == special[j].page_code.split('_')[1]){
+            if(setApps[i].name == special[j].code.split('_')[1]){
               setApps[i].activeRule.push(`/${special[j].menu_code}${special[j].route.indexOf(':') != -1?special[j].route.split(':')[0]:special[j].route}`)
             }
           }
@@ -485,12 +484,12 @@ const actions = {
         async function setRouterPrefix(menu){
           let activeRule = []
           for(let i=0;i<menu.length;i++){
-            for(let j=0;j<menu[i].page.length;j++){
-              if(menu[i].page[j].page_code.indexOf('_') != -1){
-                menu[i].page[j].menu_code = menu[i].menu_code
-                special.push(menu[i].page[j])
+            for(let j=0;j<menu[i].pages.length;j++){
+              if(menu[i].pages[j].code.indexOf('_') != -1){
+                menu[i].pages[j].menu_code = menu[i].code
+                special.push(menu[i].pages[j])
               }else{
-                activeRule.push(`/${menu[i].menu_code}${menu[i].page[j].route.indexOf(':') != -1?menu[i].page[j].route.split(':')[0]:menu[i].page[j].route}`)
+                activeRule.push(`/${menu[i].code}${menu[i].pages[j].route.indexOf(':') != -1?menu[i].pages[j].route.split(':')[0]:menu[i].pages[j].route}`)
               }
             }
           }
@@ -501,20 +500,20 @@ const actions = {
           let router = []
           
           for(let i=0;i<menu.length;i++){
-            if(menu[i].page.length > 0){
+            if(menu[i].pages.length > 0){
               let tmp ={
-                path:`/${menu[i].menu_code}`,
+                path:`/${menu[i].code}`,
                 meta: {
-                  title: menu[i].menu_code,
-                  icon: menu[i].menu_code,
+                  title: menu[i].code,
+                  icon: menu[i].code,
                   cat: menu[i].cat,
-                  policy: menu[i].menu_policy
+                  policy: menu[i].menuPolicy
                 },
-                name:menu[i].menu_code,
-                children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
+                name:menu[i].code,
+                children:setPage(menu[i].pages,menu[i].code,menu[i].cat)
               }
-              state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
-              state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
+              state.localeData_route_zh.route[menu[i].code] = menu[i].cnname
+              state.localeData_route_en.route[menu[i].code] = menu[i].name
               router.push(tmp)
               setAccessRoutes(JSON.parse(JSON.stringify(tmp)))
             }
@@ -540,13 +539,13 @@ const actions = {
               {
                 path:`/${menu_code}${pages[i].route}`,
                 component_path: `@${pages[i].uri}`,
-                name: `${pages[i].page_code}`,
-                meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false , cat:cat },
+                name: `${pages[i].code}`,
+                meta: { title: pages[i].code, icon: pages[i].code, affix: false , cat:cat },
                 hidden:pages[i].hidden == 1?false:true,
               }
             )
-            state.localeData_route_zh.route[pages[i].page_code] = pages[i].page_cn_name;
-            state.localeData_route_en.route[pages[i].page_code] = pages[i].page_name;
+            state.localeData_route_zh.route[pages[i].code] = pages[i].cnname;
+            state.localeData_route_en.route[pages[i].code] = pages[i].name;
           }
           return pageRouter;
         }
@@ -590,8 +589,9 @@ const actions = {
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         resolve(accessRoutes)
         //获取权限列表的请求
-        store.dispatch('operation/getActions')
+        // store.dispatch('operation/getActions')
       }).catch((err)=>{
+        console.log("err====>",err)
         const options = {
           domain: window.server.domain,
           path: "/",
@@ -608,6 +608,194 @@ const actions = {
       })
     })
   },
+  // getConfigure_sql({ commit, dispatch },systemId){
+  //   return new Promise(async (resolve,reject) => {
+  //     // const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+  //     const cookie_name = 'manager,general'
+  //     const account = Cookies.get('account')
+  //     // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
+  //     $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
+  //       const client = res.client;
+  //       const accessRoutes = [];
+  //       const micro_app = res.client.micro_app;
+  //       let setApps=[];
+  //       let special=[];
+  //       let layout;
+  //       for(let key in state.Layouts){
+  //         if(key == client.layout[0].layout_name){
+  //           layout = state.Layouts[key];
+  //         }
+  //       }
+  //       for(let i=0;i<micro_app.length;i++){
+  //         let development;
+  //         let isfind = false;
+  //         setApps[i] = new Object();
+  //         setApps[i].name = micro_app[i].app_name;
+  //         if(process.env.NODE_ENV === 'development'){
+  //           state.registerMicroApps.forEach((item)=>{
+  //             if(item.name == micro_app[i].app_name){
+  //               setApps[i].entry = item.entry;
+  //               development = item;
+  //               isfind = true;
+  //             }
+  //           })
+  //         }else{
+  //           setApps[i].entry = "/apps" + micro_app[i].entry;
+  //         }
+  //         setApps[i].proxy = micro_app[i].proxy;
+  //         setApps[i].container = "#Appmicro";
+  //         setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
+  //         setApps[i].props = new Object();
+  //         setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
+  //         // 动态生成共享api
+  //         jsonApiStore.prefixs.forEach((item)=>{
+  //           setApps[i].props[`${item.api}`] = new api({alias:item.alias})
+  //         })
+  //         setApps[i].props.pyQt = $pyQt;
+          
+  //         setApps[i].props.menuList = state.menuList;
+  //         setApps[i].props.icons = Vue.prototype.$icons;
+  //         setApps[i].props.filter = Vue.prototype.$filter;
+  //         // 增加显示隐藏设置的config
+  //         setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
+  //       }
+        
+  //       for(let i=0;i<setApps.length;i++){
+  //         for(let j=0;j<special.length;j++){
+  //           if(setApps[i].name == special[j].page_code.split('_')[1]){
+  //             setApps[i].activeRule.push(`/${special[j].menu_code}${special[j].route.indexOf(':') != -1?special[j].route.split(':')[0]:special[j].route}`)
+  //           }
+  //         }
+  //       }
+
+  //       commit('SET_MICROAPP', setApps)
+
+  //       async function setRouterPrefix(menu){
+  //         let activeRule = []
+  //         for(let i=0;i<menu.length;i++){
+  //           for(let j=0;j<menu[i].page.length;j++){
+  //             if(menu[i].page[j].page_code.indexOf('_') != -1){
+  //               menu[i].page[j].menu_code = menu[i].menu_code
+  //               special.push(menu[i].page[j])
+  //             }else{
+  //               activeRule.push(`/${menu[i].menu_code}${menu[i].page[j].route.indexOf(':') != -1?menu[i].page[j].route.split(':')[0]:menu[i].page[j].route}`)
+  //             }
+  //           }
+  //         }
+  //         return activeRule;
+  //       }
+
+  //       async function setMicroRouter(menu){
+  //         let router = []
+          
+  //         for(let i=0;i<menu.length;i++){
+  //           if(menu[i].page.length > 0){
+  //             let tmp ={
+  //               path:`/${menu[i].menu_code}`,
+  //               meta: {
+  //                 title: menu[i].menu_code,
+  //                 icon: menu[i].menu_code,
+  //                 cat: menu[i].cat,
+  //                 policy: menu[i].menu_policy
+  //               },
+  //               name:menu[i].menu_code,
+  //               children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
+  //             }
+  //             state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
+  //             state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
+  //             router.push(tmp)
+  //             setAccessRoutes(JSON.parse(JSON.stringify(tmp)))
+  //           }
+  //         }
+  //         return router;
+  //       }
+
+  //       function setAccessRoutes(tmp){
+  //         tmp.component = layout
+  //         for(let i=0;i<tmp.children.length;i++){
+  //           delete tmp.children[i].component;
+  //         }
+  //         if(tmp.meta.cat == 'menu'){
+  //           state.menuList.push(tmp)
+  //         }
+  //         accessRoutes.push(tmp)
+  //       }
+        
+  //       function setPage(pages,menu_code,cat){
+  //         let pageRouter = []
+  //         for(let i=0;i<pages.length;i++){
+  //           pageRouter.push(
+  //             {
+  //               path:`/${menu_code}${pages[i].route}`,
+  //               component_path: `@${pages[i].uri}`,
+  //               name: `${pages[i].page_code}`,
+  //               meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false , cat:cat },
+  //               hidden:pages[i].hidden == 1?false:true,
+  //             }
+  //           )
+  //           state.localeData_route_zh.route[pages[i].page_code] = pages[i].page_cn_name;
+  //           state.localeData_route_en.route[pages[i].page_code] = pages[i].page_name;
+  //         }
+  //         return pageRouter;
+  //       }
+  //       // @wodelu: TODO
+  //       if(client.client_name == 'daily-report'){
+  //         accessRoutes.push(
+  //           {
+  //             path: '/',
+  //             component: layout,
+  //             redirect: '/dailyReport-role/index',
+  //             hidden:true,
+  //             name:'Dashboard'
+  //           }
+  //         )
+  //       } else if (client.client_name == 'shell' && account === "liangdao.demo") {
+  //         accessRoutes.push(
+  //           {
+  //             path: '/',
+  //             component: layout,
+  //             redirect: '/dataasset/overview',
+  //             hidden:true,
+  //             name:'Dashboard'
+  //           }
+  //         )
+  //       } else{
+  //         let url = new URL(location.href).searchParams.get('redirectUrl')
+  //         if (!url) url = '/dmsshell/userlist'
+  //         accessRoutes.push(
+  //           {
+  //             path: '/',
+  //             component: layout,
+  //             redirect: url,
+  //             hidden:true,
+  //             name:'Dashboard'
+  //           }
+  //         )
+  //       }
+  //       console.log(accessRoutes,'accessRoutes')
+  //       console.log(state.localeData_route_zh,'state.localeData_route_zh')
+  //       await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
+  //       await i18n.mergeLocaleMessage('en', state.localeData_route_en)
+  //       resolve(accessRoutes)
+  //       //获取权限列表的请求
+  //       store.dispatch('operation/getActions')
+  //     }).catch((err)=>{
+  //       const options = {
+  //         domain: window.server.domain,
+  //         path: "/",
+  //       }
+  //       Cookies.remove('Token',options)
+  //       Cookies.remove('refresh_token',options)
+  //       Cookies.remove('systemId',options)
+  //       Cookies.remove('roles',options)
+        
+  //       Cookies.remove('Token')
+  //       Cookies.remove('refresh_token')
+  //       Cookies.remove('systemId')
+  //       Cookies.remove('roles')
+  //     })
+  //   })
+  // },
   //获取子应用的返回值
   getCommunication({ commit, dispatch },info){
     return new Promise(async resolve => {

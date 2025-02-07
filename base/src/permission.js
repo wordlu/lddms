@@ -33,25 +33,31 @@ router.beforeEach(async(to, from, next) => {
   const hasToken = 'Admin-Token'
   const isToken = Cookies.get('Token')
 
-  await axios.get(`/langs/Menu/zh.json`).then(res=>{
-    i18n.mergeLocaleMessage('zh', res.data)
-  })
-  await axios.get(`/langs/Menu/en.json`).then(res=>{
-    i18n.mergeLocaleMessage('en', res.data)
-  })
-  await axios.get(`/langs/Menu/jp.json`).then(res=>{
-    i18n.mergeLocaleMessage('jp', res.data)
-  })
+  function fetchLangsData() {
+    const langsList = ['Menu', 'common',]
+    const locale = ['zh', 'en', 'jp']
+    const apis = langsList.map(it => {
+      const urls = locale.map(item => {
+        return `/langs/${it}/${item}.json`
+      })
+      return urls
+    }).flat()
+    return apis
+  }
+  const apiEndpoints = fetchLangsData()
 
-  await axios.get(`/langs/common/zh.json`).then(res=>{
-    i18n.mergeLocaleMessage('zh', res.data)
-  })
-  await axios.get(`/langs/common/en.json`).then(res=>{
-    i18n.mergeLocaleMessage('en', res.data)
-  })
-  await axios.get(`/langs/common/jp.json`).then(res=>{
-    i18n.mergeLocaleMessage('jp', res.data)
-  })
+  try {
+    const requests = apiEndpoints.map(endpoint => axios.get(endpoint));
+    const responses = await Promise.allSettled(requests);
+    responses.forEach((it, index) => {
+      if (it.status == "fulfilled") {
+        const key = apiEndpoints[index].match(/\/([a-z]{2})\.json$/)[1]
+        i18n.mergeLocaleMessage(key, it.value.data)
+      }
+    })
+  } catch (error) {
+    console.error('多语言文件加载错误：', error);
+  }
 
   if (hasToken && isToken) {
     if (to.path === '/login') {
