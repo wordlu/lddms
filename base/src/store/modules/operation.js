@@ -589,7 +589,7 @@ const actions = {
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         resolve(accessRoutes)
         //获取权限列表的请求
-        // store.dispatch('operation/getActions')
+        store.dispatch('operation/getActions')
       }).catch((err)=>{
         console.log("err====>",err)
         const options = {
