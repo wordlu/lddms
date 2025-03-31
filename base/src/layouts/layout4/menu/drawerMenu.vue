@@ -109,6 +109,23 @@ export default {
             // },
           ]
         },
+        {
+          title: this.$t(`Menu['算法/模型研发']`),
+          menu_policy: 'menualgorithemresearch',
+          productArray: [{
+            title: this.$t(`Menu['算法库研发']`),
+            menu_policy: 'menualgorithemalgorithempanel',
+            url: '/algorithem/algorithempanel'
+          },{
+            title: this.$t(`Menu['数据编织空间研发']`),
+            menu_policy: 'menulandingwovespaces',
+            url: '/landing/wovespaces'
+          },{
+            title: this.$t(`Menu['数据项目研发']`),
+            menu_policy: 'menulandingdataprojects',
+            url: '/landing/dataprojects'
+          }]
+        },
       ]
     }
   },
