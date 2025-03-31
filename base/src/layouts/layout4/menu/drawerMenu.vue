@@ -97,11 +97,11 @@ export default {
               menu_policy: 'menulandingwovespaces',
               url: `http://jy-kpi.dms.${ip}/project/projectInfo/jy-kpi`
             },
-            {
-              title: '实时连接车辆',
-              menu_policy: 'menulandingprojects',
-              url: '/landing/projects?type=roadsideview'
-            },
+            // {
+            //   title: '实时连接车辆',
+            //   menu_policy: 'menulandingprojects',
+            //   url: '/landing/projects?type=roadsideview'
+            // },
             // {
             //   title: '路侧真值模块',
             //   menu_policy: 'menulandingwovespaces',

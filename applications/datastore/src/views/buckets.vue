@@ -27,7 +27,7 @@ const toObjectPage=(objectId:string)=>{
 
 const getBuckets=()=>{
   findAll('buckets',{endpoint:id.value,name:input.value}).then((res: any)=>{
-    buckets.value = res.data.data.filter(it => it.attributes.name == 'datasets')
+    buckets.value = res.data.data.filter(it => it.attributes.name)
   }).catch((err: any)=>{
     console.log(err,'err')
   })
